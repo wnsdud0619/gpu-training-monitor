@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796942250.66,
-  "heartbeat_iso": "2026-12-11T07:37:30+09:00",
-  "heartbeat_display": "12/11 07:37:30",
+  "heartbeat_ts": 1796942270.66,
+  "heartbeat_iso": "2026-12-11T07:37:50+09:00",
+  "heartbeat_display": "12/11 07:37:50",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Completed 5/18] p1_val_ldisc_ls035_k5_s42 -> BF1=0.5841, Dc=12.97",
+  "stage": "[Run 6/18] p1_val_ldisc_ls035_k5_s43 (ep 1/4, step 5/5496)",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -14,26 +14,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-11 07:37:26",
-  "epoch": 5,
+  "updated_at": "2026-12-11 07:37:46",
+  "epoch": 6,
   "total_epochs": 18,
-  "step": 26720,
+  "step": 26726,
   "total_steps": 108880,
-  "progress_pct": 24.54,
-  "elapsed_sec": 27333.7,
+  "progress_pct": 24.55,
+  "elapsed_sec": 27353.7,
   "elapsed_str": "7h 35m",
-  "eta_remaining_sec": 93643.2,
+  "eta_remaining_sec": 93637.0,
   "eta_remaining_str": "26h 00m",
   "eta_at": "12/12 09:38",
-  "eta_full": "2026-12-12 09:38:10",
+  "eta_full": "2026-12-12 09:38:23",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.995,
-    "run_idx": 5.0,
-    "sub_step": 5486.0,
-    "sec_per_step": 1.168,
+    "train_loss": 5.2209,
+    "run_idx": 6.0,
+    "sub_step": 5.0,
+    "sec_per_step": 3.551,
     "val_error": 12.973112,
     "val_bf1_2px": 0.5841,
     "val_dbe_comp": 12.97,
@@ -1001,18 +1001,6 @@
       "ts": 1796916735.33
     },
     {
-      "step": 26529,
-      "epoch": 5,
-      "loss": 1.7729,
-      "ts": 1796941934.07
-    },
-    {
-      "step": 26530,
-      "epoch": 5,
-      "loss": 1.7162,
-      "ts": 1796941944.08
-    },
-    {
       "step": 26530,
       "epoch": 5,
       "loss": 1.8748,
@@ -1119,6 +1107,18 @@
       "epoch": 5,
       "loss": 1.995,
       "ts": 1796942124.2
+    },
+    {
+      "step": 26720,
+      "epoch": 6,
+      "loss": 5.2966,
+      "ts": 1796942256.93
+    },
+    {
+      "step": 26726,
+      "epoch": 6,
+      "loss": 5.2209,
+      "ts": 1796942266.94
     }
   ],
   "val_history": [
@@ -1193,23 +1193,25 @@
     "==> [DONE 3/18] p1_val_ldisc_ls035_k3_s42: Val d1=0.9837 BF1=0.5825 Dc=13.57 FPR_occ=28.24% T-Norm=7.77deg",
     "==> [TRAIN 4/18] p1_val_ldisc_ls035_k3_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k3_s43 --out_root ~/Documents/AdaBins/novelty_",
     "==> [DONE 4/18] p1_val_ldisc_ls035_k3_s43: Val d1=0.9852 BF1=0.5835 Dc=13.32 FPR_occ=27.73% T-Norm=7.82deg",
-    "==> [TRAIN 5/18] p1_val_ldisc_ls035_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k5_s42 --out_root ~/Documents/AdaBins/novelty_"
+    "==> [TRAIN 5/18] p1_val_ldisc_ls035_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k5_s42 --out_root ~/Documents/AdaBins/novelty_",
+    "==> [DONE 5/18] p1_val_ldisc_ls035_k5_s42: Val d1=0.9854 BF1=0.5841 Dc=12.97 FPR_occ=27.94% T-Norm=7.76deg",
+    "==> [TRAIN 6/18] p1_val_ldisc_ls035_k5_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k5_s43 --out_root ~/Documents/AdaBins/novelty_"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 3707,
+    "util_pct": 100.0,
+    "vram_used_mib": 19167,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.62,
+    "vram_used_gb": 18.72,
     "vram_total_gb": 24.0,
-    "vram_pct": 15.1,
-    "temp_c": 46,
-    "power_w": 40,
+    "vram_pct": 78.0,
+    "temp_c": 62,
+    "power_w": 349,
     "power_limit_w": 380,
-    "power_pct": 10.6,
-    "fan_pct": 0
+    "power_pct": 91.9,
+    "fan_pct": 65
   },
   "activity": {
     "independent_gpu_jobs": 1,
