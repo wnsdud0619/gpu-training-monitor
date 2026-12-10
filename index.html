@@ -225,6 +225,15 @@
     .toast {
       font-size: 12px; color: var(--red); margin-top: 8px; min-height: 16px;
     }
+    .activity-alert {
+      display: none; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 600;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.42); color: #fcd34d;
+    }
+    .activity-alert.conflict {
+      background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;
+    }
+    .activity-alert.active { display: flex; }
   </style>
 </head>
 <body>
@@ -240,6 +249,9 @@
         <button class="icon-btn" id="settingsBtn" title="연결 설정">⚙️</button>
       </div>
     </div>
+
+    <!-- Activity / Interference Alert Banner -->
+    <div class="activity-alert" id="activityAlert"></div>
 
     <!-- 1. Hero Progress + Countdown + ETA -->
     <div class="card hero-card">
@@ -557,6 +569,22 @@
         document.getElementById("errPre").textContent = d.error_traceback;
       } else {
         errCard.classList.remove("active");
+      }
+
+      // Activity / GPU Interference Detector
+      const act = d.activity || {};
+      const actEl = document.getElementById("activityAlert");
+      if (act.gpu_conflict) {
+        actEl.className = "activity-alert conflict active";
+        actEl.textContent = `⚠️ 다중 GPU 작업 감지: 독립 GPU 프로세스 ${act.independent_gpu_jobs}개 동시 실행 중 (VRAM 간섭 주의)`;
+      } else if (act.viewer_active) {
+        const parts = [];
+        if (act.anydesk_active) parts.push("AnyDesk 원격화면");
+        if (act.remote_ssh_sessions > 0) parts.push(`SSH 터미널 ${act.remote_ssh_sessions}개`);
+        actEl.className = "activity-alert active";
+        actEl.textContent = `👀 현재 4090 PC 접속 감지: ${parts.join(" · ")} 활성 중`;
+      } else {
+        actEl.className = "activity-alert";
       }
 
       // GPU Gauges
