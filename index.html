@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GPU Monitor" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>RTX 4090 Training Monitor</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-border: #1f2937;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 14px) 14px calc(env(safe-area-inset-bottom, 16px) + 20px);
+      line-height: 1.45;
+    }
+    .container { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Top bar & Heartbeat */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 2px 2px;
+    }
+    .hb-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--card-border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; color: var(--muted);
+    }
+    .hb-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    .hb-dot.warn { background: var(--yellow); animation: none; }
+    .hb-dot.dead { background: var(--red); animation: none; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--card-border); color: var(--muted);
+      border-radius: 11px; padding: 7px 11px; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .hero-card {
+      background: linear-gradient(160deg, #131c31 0%, #0f172a 100%);
+      border-color: #263554;
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .exp-title { font-size: 17px; font-weight: 700; word-break: break-word; }
+    .exp-stage { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .status-badge {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .status-badge.DONE { background: rgba(16, 185, 129, 0.16); color: var(--green); border-color: rgba(16, 185, 129, 0.4); }
+    .status-badge.FAILED { background: rgba(239, 68, 68, 0.18); color: var(--red); border-color: rgba(239, 68, 68, 0.45); }
+
+    /* Giant Progress Gauge */
+    .big-pct-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-top: 16px; margin-bottom: 8px;
+    }
+    .big-pct {
+      font-size: 42px; font-weight: 800; letter-spacing: -1.2px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .ep-chip { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .progress-track {
+      width: 100%; height: 16px; background: #090d16; border-radius: 999px;
+      overflow: hidden; border: 1px solid #1e293b;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #6366f1 0%, #38bdf8 55%, #10b981 100%);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-fill.FAILED { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+
+    .eta-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+    }
+    .eta-box {
+      background: rgba(9, 13, 22, 0.65); border: 1px solid #1e293b;
+      border-radius: 13px; padding: 10px 12px;
+    }
+    .eta-label { font-size: 11.5px; color: var(--muted); }
+    .eta-val { font-size: 18px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .eta-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* Optional Multi-Stage Pipeline Sub-banner */
+    .pipeline-box {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: none;
+    }
+    .pipeline-box.active { display: block; }
+    .pipe-row { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; }
+    .pipe-track { height: 7px; background: #090d16; border-radius: 999px; overflow: hidden; }
+    .pipe-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); width: 0%; transition: width 0.5s ease; }
+
+    /* Section Header */
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .sec-title { font-size: 14px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 6px; }
+    .sec-sub { font-size: 12px; color: var(--muted); }
+
+    /* GPU 2x2 Grid */
+    .gpu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gpu-item {
+      background: #0b111e; border: 1px solid #1e293b; border-radius: 13px; padding: 11px 12px;
+    }
+    .gpu-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .gpu-lbl { font-size: 11.5px; color: var(--muted); }
+    .gpu-num { font-size: 16.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .mini-track { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .mini-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.4s ease; }
+    .mini-fill.good { background: var(--green); }
+    .mini-fill.warn { background: var(--yellow); }
+    .mini-fill.hot { background: var(--red); }
+
+    /* Metrics Chips & Canvas Chart */
+    .metric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: #0b111e; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 4px 9px; font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums;
+    }
+    .chip strong { color: var(--accent); margin-left: 4px; }
+    .chart-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      background: #0b111e; border: 1px solid #1e293b; color: var(--muted);
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: rgba(56, 189, 248, 0.4); font-weight: 600; }
+    .chart-wrap { width: 100%; height: 185px; position: relative; background: #0b111e; border-radius: 12px; border: 1px solid #1e293b; padding: 6px; }
+    canvas { width: 100%; height: 100%; display: block; }
+
+    /* Error Box */
+    .err-card {
+      background: rgba(127, 29, 29, 0.24); border: 1px solid rgba(239, 68, 68, 0.5);
+      display: none;
+    }
+    .err-card.active { display: block; }
+    .err-pre {
+      margin-top: 8px; background: #090d16; padding: 10px; border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px;
+      color: #fca5a5; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow-y: auto;
+    }
+
+    /* Collapsible 30-Line Terminal Viewer */
+    details.log-details summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; font-weight: 700; color: #e2e8f0;
+    }
+    details.log-details summary::-webkit-details-marker { display: none; }
+    .chev { transition: transform 0.2s ease; font-size: 12px; color: var(--muted); }
+    details[open] .chev { transform: rotate(180deg); }
+    .log-box {
+      margin-top: 11px; background: #060910; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: #a7f3d0; max-height: 290px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-all; line-height: 1.5;
+    }
+
+    /* Auth Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 8, 15, 0.86); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px; background: var(--card); border: 1px solid #2d3b55;
+      border-radius: 20px; padding: 20px;
+    }
+    .modal h2 { font-size: 17px; margin-bottom: 6px; }
+    .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; background: #090d16; border: 1px solid #283548; color: var(--text);
+      padding: 10px 12px; border-radius: 11px; font-size: 13.5px; outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-primary {
+      flex: 1; background: linear-gradient(90deg, #0284c7, #2563eb); color: #fff;
+      border: none; padding: 11px; border-radius: 11px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-ghost {
+      background: #1e293b; color: #cbd5e1; border: none; padding: 11px 14px;
+      border-radius: 11px; font-size: 13px; cursor: pointer;
+    }
+    .toast {
+      font-size: 12px; color: var(--red); margin-top: 8px; min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Heartbeat & Actions -->
+    <div class="topbar">
+      <div class="hb-pill" id="hbPill">
+        <span class="hb-dot" id="hbDot"></span>
+        <span id="hbText">연결 대기 중...</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="refreshBtn" title="즉시 새로고침">↻</button>
+        <button class="icon-btn" id="settingsBtn" title="인증 설정">⚙️ 인증</button>
+      </div>
+    </div>
+
+    <!-- 1. Hero Progress + Countdown + ETA -->
+    <div class="card hero-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title" id="expName">학습 상태 불러오는 중...</div>
+          <div class="exp-stage" id="expStage">-</div>
+        </div>
+        <span class="status-badge" id="statusBadge">WAIT</span>
+      </div>
+
+      <div class="big-pct-row">
+        <div class="big-pct" id="bigPct">0.0%</div>
+        <div class="ep-chip" id="epStepText">Epoch - / -</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="eta-grid">
+        <div class="eta-box">
+          <div class="eta-label">남은 예상 시간</div>
+          <div class="eta-val" id="remTimeText">--</div>
+          <div class="eta-sub" id="elapsedText">경과: --</div>
+        </div>
+        <div class="eta-box">
+          <div class="eta-label">예상 종료 시각 (ETA)</div>
+          <div class="eta-val" id="etaClockText">--</div>
+          <div class="eta-sub" id="startedAtText">시작: --</div>
+        </div>
+      </div>
+
+      <!-- Multi-stage pipeline summary (auto-shown when pipeline.enabled is true) -->
+      <div class="pipeline-box" id="pipelineBox">
+        <div class="pipe-row">
+          <span id="pipeTitle">전체 파이프라인 진행률</span>
+          <strong id="pipeMeta">--% (--/-- 단계 · 전체 종료 --)</strong>
+        </div>
+        <div class="pipe-track">
+          <div class="pipe-fill" id="pipeFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Traceback Alert (shown automatically if FAILED) -->
+    <div class="card err-card" id="errCard">
+      <div class="sec-title" style="color:#fca5a5;">🚨 학습 오류 트레이스백 감지</div>
+      <pre class="err-pre" id="errPre"></pre>
+    </div>
+
+    <!-- 3. Real-time GPU Status Card -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">⚡ GPU 실시간 상태 <span id="gpuName" style="color:var(--accent);font-weight:600;">RTX 4090</span></div>
+        <div class="sec-sub" id="gpuFan">Fan --%</div>
+      </div>
+      <div class="gpu-grid">
+        <div class="gpu-item">
+          <div class="gpu-top"><span class="gpu-lbl">코어 사용률</span><span class="gpu-num" id="gpuUtil">--%</span></div>
+          <div class="mini-track"><div class="mini-fill good" id="gpuUtilBar"></div></div>
+        </div>
+        <div class="gpu-item">
+          <div class="gpu-top"><span class="gpu-lbl">VRAM 메모리</span><span class="gpu-num" id="gpuVram">-- GB</span></div>
+          <div class="mini-track"><div class="mini-fill" id="gpuVramBar"></div></div>
+        </div>
+        <div class="gpu-item">
+          <div class="gpu-top"><span class="gpu-lbl">온도</span><span class="gpu-num" id="gpuTemp">--°C</span></div>
+          <div class="mini-track"><div class="mini-fill good" id="gpuTempBar"></div></div>
+        </div>
+        <div class="gpu-item">
+          <div class="gpu-top"><span class="gpu-lbl">소비 전력</span><span class="gpu-num" id="gpuPower">-- W</span></div>
+          <div class="mini-track"><div class="mini-fill" id="gpuPowerBar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Real-time Loss & Validation Chart -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">📈 실시간 학습 · 검증 그래프</div>
+        <div class="chart-tabs">
+          <button class="tab-btn active" id="tabLoss">Train Loss</button>
+          <button class="tab-btn" id="tabVal">Validation</button>
+        </div>
+      </div>
+      <div class="metric-chips" id="metricChips"></div>
+      <div class="chart-wrap">
+        <canvas id="metricChart"></canvas>
+      </div>
+    </div>
+
+    <!-- 5. Collapsible Recent 30-Line Terminal Log Viewer -->
+    <div class="card">
+      <details class="log-details" id="logDetails">
+        <summary>
+          <span>🖥 최근 터미널 로그 (마지막 30줄)</span>
+          <span class="chev">▼ 펼치기</span>
+        </summary>
+        <div class="log-box" id="logBox">(수신된 로그 없음)</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Auth / Source Configuration Modal (localStorage only) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h2>🔐 대시보드 본인 인증 설정</h2>
+      <p>입력한 토큰은 외부로 전송되지 않고 내 스마트폰 브라우저(localStorage)에만 안전하게 보관됩니다.</p>
+      <div class="field">
+        <label>중계 저장소 방식</label>
+        <select id="cfgMode">
+          <option value="gist">비공개 GitHub Gist (권장)</option>
+          <option value="repo">GitHub Repository (비공개/공개)</option>
+        </select>
+      </div>
+      <div class="field" id="gistField">
+        <label>Gist ID</label>
+        <input type="text" id="cfgGistId" placeholder="예: a1b2c3d4e5f6..." autocomplete="off" />
+      </div>
+      <div class="field" id="repoField" style="display:none;">
+        <label>저장소 경로 (아이디/저장소명)</label>
+        <input type="text" id="cfgRepo" placeholder="예: username/gpu-dashboard" autocomplete="off" />
+      </div>
+      <div class="field" id="branchField" style="display:none;">
+        <label>데이터 브랜치명</label>
+        <input type="text" id="cfgBranch" value="telemetry" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>GitHub Personal Access Token (비밀번호 역할)</label>
+        <input type="password" id="cfgToken" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" />
+      </div>
+      <div class="toast" id="authError"></div>
+      <div class="btn-row">
+        <button class="btn-ghost" id="clearBtn" type="button">초기화</button>
+        <button class="btn-primary" id="saveAuthBtn" type="button">저장 후 연결</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Default source metadata (non-secret IDs only; token is NEVER stored in HTML)
+    const DEFAULT_SOURCE = {
+      mode: "repo",
+      gistId: "",
+      repo: "wnsdud0619/gpu-telemetry-private",
+      branch: "main"
+    };
+
+    const LS_KEY = "agy_gpu_monitor_cfg_v1";
+    const POLL_MS = 18000;
+
+    let state = {
+      cfg: loadConfig(),
+      data: null,
+      chartTab: "loss",
+      lastHeartbeatTs: null,
+      etaRemainingAtFetch: null,
+      fetchClientTs: null,
+      pollTimer: null
+    };
+
+    function cleanPlaceholder(val, fallback = "") {
+      if (!val || val.startsWith("__DEFAULT_")) return fallback;
+      return val;
+    }
+
+    function loadConfig() {
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, "") || window.location.search);
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (_) {}
+      return {
+        mode: params.get("mode") || saved.mode || cleanPlaceholder(DEFAULT_SOURCE.mode, "gist"),
+        gistId: params.get("gist") || saved.gistId || cleanPlaceholder(DEFAULT_SOURCE.gistId, ""),
+        repo: params.get("repo") || saved.repo || cleanPlaceholder(DEFAULT_SOURCE.repo, ""),
+        branch: params.get("branch") || saved.branch || cleanPlaceholder(DEFAULT_SOURCE.branch, "telemetry"),
+        token: saved.token || ""
+      };
+    }
+
+    function saveConfig(cfg) {
+      state.cfg = cfg;
+      localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+    }
+
+    function hasValidConfig(cfg) {
+      if (!cfg.token) return false;
+      if (cfg.mode === "repo") return Boolean(cfg.repo);
+      return Boolean(cfg.gistId);
+    }
+
+    function fmtCountdown(sec) {
+      if (sec == null || isNaN(sec) || sec < 0) return "--";
+      const s = Math.max(0, Math.round(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const ss = s % 60;
+      if (h > 0) return `${h}시간 ${String(m).padStart(2, "0")}분`;
+      if (m > 0) return `${m}분 ${String(ss).padStart(2, "0")}초`;
+      return `${ss}초`;
+    }
+
+    async function fetchTelemetry() {
+      const cfg = state.cfg;
+      if (!hasValidConfig(cfg)) {
+        openModal();
+        return;
+      }
+
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      if (cfg.token) headers["Authorization"] = `Bearer ${cfg.token}`;
+
+      try {
+        let payload = null;
+        if (cfg.mode === "repo") {
+          const url = `https://api.github.com/repos/${cfg.repo.trim()}/contents/gpu_telemetry.json?ref=${encodeURIComponent(cfg.branch || "telemetry")}&t=${Date.now()}`;
+          const res = await fetch(url, { headers, cache: "no-store" });
+          if (!res.ok) throw new Error(`GitHub API 오류 (HTTP ${res.status})`);
+          const meta = await res.json();
+          const bin = atob((meta.content || "").replace(/\s/g, ""));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        } else {
+          const url = `https://api.github.com/gists/${cfg.gistId.trim()}?t=${Date.now()}`;
+          const res = await fetch(url, { headers, cache: "no-store" });
+          if (!res.ok) throw new Error(`Gist 조회 실패 (HTTP ${res.status})`);
+          const gist = await res.json();
+          const fileObj = (gist.files && (gist.files["gpu_telemetry.json"] || Object.values(gist.files)[0])) || null;
+          if (!fileObj) throw new Error("Gist 내 gpu_telemetry.json 파일이 없습니다.");
+          payload = JSON.parse(fileObj.content);
+        }
+
+        state.data = payload;
+        state.lastHeartbeatTs = payload.heartbeat_ts || (Date.now() / 1000);
+        state.etaRemainingAtFetch = payload.eta_remaining_sec;
+        state.fetchClientTs = Date.now() / 1000;
+        document.getElementById("authError").textContent = "";
+        closeModal();
+        renderDashboard();
+      } catch (err) {
+        document.getElementById("hbDot").className = "hb-dot dead";
+        document.getElementById("hbText").textContent = `조회 오류: ${err.message}`;
+        document.getElementById("authError").textContent = err.message;
+      }
+    }
+
+    function renderDashboard() {
+      const d = state.data;
+      if (!d) return;
+
+      const st = (d.status || "IDLE").toUpperCase();
+      document.getElementById("expName").textContent = d.experiment_name || "Idle";
+      document.getElementById("expStage").textContent = d.stage || "-";
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = st;
+      badge.className = `status-badge ${st}`;
+
+      const pct = Math.max(0, Math.min(100, Number(d.progress_pct || 0)));
+      document.getElementById("bigPct").textContent = `${pct.toFixed(1)}%`;
+
+      const fill = document.getElementById("progressFill");
+      fill.style.width = `${pct}%`;
+      fill.className = `progress-fill ${st}`;
+
+      let epStr = `Epoch ${d.epoch ?? 0}/${d.total_epochs ?? 0}`;
+      if (d.total_steps) epStr += ` · Step ${Number(d.step || 0).toLocaleString()}/${Number(d.total_steps).toLocaleString()}`;
+      document.getElementById("epStepText").textContent = epStr;
+
+      document.getElementById("etaClockText").textContent = d.eta_at || "--";
+      document.getElementById("elapsedText").textContent = `경과: ${d.elapsed_str || "--"}`;
+      document.getElementById("startedAtText").textContent = `시작: ${(d.started_at || "-").slice(5, 16)}`;
+
+      // Pipeline banner
+      const pipe = d.pipeline || {};
+      const pipeBox = document.getElementById("pipelineBox");
+      if (pipe.enabled) {
+        pipeBox.classList.add("active");
+        const ovPct = Number(pipe.overall_pct || 0);
+        document.getElementById("pipeTitle").textContent = pipe.name || "전체 파이프라인";
+        document.getElementById("pipeMeta").textContent = `${ovPct.toFixed(1)}% (${pipe.done_stages}/${pipe.total_stages} · 종료 ${pipe.overall_eta_at || "--"})`;
+        document.getElementById("pipeFill").style.width = `${Math.min(100, ovPct)}%`;
+      } else {
+        pipeBox.classList.remove("active");
+      }
+
+      // Error traceback card
+      const errCard = document.getElementById("errCard");
+      if (st === "FAILED" && d.error_traceback) {
+        errCard.classList.add("active");
+        document.getElementById("errPre").textContent = d.error_traceback;
+      } else {
+        errCard.classList.remove("active");
+      }
+
+      // GPU Gauges
+      const g = d.gpu || {};
+      if (g.available) {
+        document.getElementById("gpuName").textContent = g.name || "GPU";
+        document.getElementById("gpuFan").textContent = `Fan ${g.fan_pct ?? "--"}%`;
+        document.getElementById("gpuUtil").textContent = `${g.util_pct}%`;
+        document.getElementById("gpuUtilBar").style.width = `${Math.min(100, g.util_pct)}%`;
+
+        document.getElementById("gpuVram").textContent = `${g.vram_used_gb} / ${g.vram_total_gb}G`;
+        document.getElementById("gpuVramBar").style.width = `${Math.min(100, g.vram_pct)}%`;
+
+        const temp = Number(g.temp_c || 0);
+        document.getElementById("gpuTemp").textContent = `${temp}°C`;
+        const tBar = document.getElementById("gpuTempBar");
+        tBar.style.width = `${Math.min(100, temp)}%`;
+        tBar.className = `mini-fill ${temp >= 80 ? "hot" : (temp >= 70 ? "warn" : "good")}`;
+
+        document.getElementById("gpuPower").textContent = `${g.power_w} / ${g.power_limit_w}W`;
+        document.getElementById("gpuPowerBar").style.width = `${Math.min(100, g.power_pct || 0)}%`;
+      }
+
+      // Metric chips
+      const chipsEl = document.getElementById("metricChips");
+      chipsEl.innerHTML = "";
+      const m = d.latest_metrics || {};
+      Object.entries(m).forEach(([k, v]) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.innerHTML = `${k}<strong>${typeof v === "number" ? Number(v).toFixed(4).replace(/\.?0+$/, "") : v}</strong>`;
+        chipsEl.appendChild(span);
+      });
+
+      // Terminal Logs (30 lines)
+      const logs = d.recent_logs || [];
+      const logBox = document.getElementById("logBox");
+      logBox.textContent = logs.length ? logs.join("\n") : "(최근 로그 없음)";
+
+      drawChart();
+      tickSecond();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById("metricChart");
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(240, rect.width - 12);
+      const h = Math.max(140, rect.height - 12);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const d = state.data;
+      const isLoss = state.chartTab === "loss";
+      const rawSeries = d ? (isLoss ? (d.loss_history || []) : (d.val_history || [])) : [];
+      const pts = rawSeries
+        .map((p, idx) => ({
+          xLabel: isLoss ? `s${p.step ?? idx + 1}` : (p.label || `ep${p.epoch ?? idx + 1}`),
+          y: Number(isLoss ? p.loss : p.val_error)
+        }))
+        .filter((p) => !isNaN(p.y));
+
+      if (pts.length === 0) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "12.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(isLoss ? "수집된 Loss 데이터가 아직 없습니다." : "수집된 검증(Val) 데이터가 아직 없습니다.", w / 2, h / 2);
+        return;
+      }
+
+      const padL = 44, padR = 12, padT = 14, padB = 22;
+      const cw = w - padL - padR;
+      const ch = h - padT - padB;
+      let minY = Math.min(...pts.map((p) => p.y));
+      let maxY = Math.max(...pts.map((p) => p.y));
+      if (maxY - minY < 1e-6) { minY -= 0.1; maxY += 0.1; }
+      const spanY = maxY - minY;
+
+      // Grid lines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.13)";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#64748b";
+      ctx.font = "10.5px ui-monospace, monospace";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 3; i++) {
+        const gy = padT + (ch * i) / 3;
+        const val = maxY - (spanY * i) / 3;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(val >= 10 ? 2 : 3), padL - 6, gy + 3.5);
+      }
+
+      const toXY = (i) => {
+        const x = padL + (pts.length === 1 ? cw / 2 : (cw * i) / (pts.length - 1));
+        const y = padT + ch - ((pts[i].y - minY) / spanY) * ch;
+        return [x, y];
+      };
+
+      const strokeCol = isLoss ? "#38bdf8" : "#10b981";
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
+      grad.addColorStop(0, isLoss ? "rgba(56, 189, 248, 0.30)" : "rgba(16, 185, 129, 0.30)");
+      grad.addColorStop(1, "rgba(15, 23, 42, 0.0)");
+
+      // Area fill
+      ctx.beginPath();
+      pts.forEach((_, i) => {
+        const [x, y] = toXY(i);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      if (pts.length > 1) {
+        ctx.lineTo(toXY(pts.length - 1)[0], padT + ch);
+        ctx.lineTo(toXY(0)[0], padT + ch);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Line stroke
+      ctx.beginPath();
+      pts.forEach((_, i) => {
+        const [x, y] = toXY(i);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      // Latest point highlight
+      const [lx, ly] = toXY(pts.length - 1);
+      ctx.beginPath();
+      ctx.arc(lx, ly, 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = strokeCol;
+      ctx.fill();
+
+      // X-axis first/last labels
+      ctx.fillStyle = "#64748b";
+      ctx.textAlign = "left";
+      ctx.fillText(pts[0].xLabel, padL, h - 5);
+      ctx.textAlign = "right";
+      ctx.fillText(pts[pts.length - 1].xLabel, w - padR, h - 5);
+    }
+
+    function tickSecond() {
+      const nowSec = Date.now() / 1000;
+      if (state.lastHeartbeatTs) {
+        const age = Math.max(0, Math.round(nowSec - state.lastHeartbeatTs));
+        const dot = document.getElementById("hbDot");
+        const txt = document.getElementById("hbText");
+        if (age > 120) {
+          dot.className = "hb-dot dead";
+          txt.textContent = `멈춤 주의 · 마지막 업데이트 ${age}초 전`;
+        } else if (age > 55) {
+          dot.className = "hb-dot warn";
+          txt.textContent = `지연 · 마지막 업데이트 ${age}초 전`;
+        } else {
+          dot.className = "hb-dot";
+          txt.textContent = `LIVE · 마지막 업데이트 ${age}초 전`;
+        }
+      }
+      if (state.data) {
+        const st = (state.data.status || "").toUpperCase();
+        if (st === "DONE") {
+          document.getElementById("remTimeText").textContent = "완료됨";
+        } else if (st === "FAILED") {
+          document.getElementById("remTimeText").textContent = "오류 중단";
+        } else if (state.etaRemainingAtFetch != null && state.fetchClientTs != null) {
+          const rem = Math.max(0, state.etaRemainingAtFetch - (nowSec - state.fetchClientTs));
+          document.getElementById("remTimeText").textContent = fmtCountdown(rem);
+        }
+      }
+    }
+
+    function syncModalFields() {
+      const mode = document.getElementById("cfgMode").value;
+      document.getElementById("gistField").style.display = mode === "gist" ? "block" : "none";
+      document.getElementById("repoField").style.display = mode === "repo" ? "block" : "none";
+      document.getElementById("branchField").style.display = mode === "repo" ? "block" : "none";
+    }
+
+    function openModal() {
+      document.getElementById("cfgMode").value = state.cfg.mode || "gist";
+      document.getElementById("cfgGistId").value = state.cfg.gistId || "";
+      document.getElementById("cfgRepo").value = state.cfg.repo || "";
+      document.getElementById("cfgBranch").value = state.cfg.branch || "telemetry";
+      document.getElementById("cfgToken").value = state.cfg.token || "";
+      syncModalFields();
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    document.getElementById("cfgMode").addEventListener("change", syncModalFields);
+    document.getElementById("settingsBtn").addEventListener("click", openModal);
+    document.getElementById("refreshBtn").addEventListener("click", () => fetchTelemetry());
+    document.getElementById("saveAuthBtn").addEventListener("click", () => {
+      saveConfig({
+        mode: document.getElementById("cfgMode").value,
+        gistId: document.getElementById("cfgGistId").value.trim(),
+        repo: document.getElementById("cfgRepo").value.trim(),
+        branch: document.getElementById("cfgBranch").value.trim() || "telemetry",
+        token: document.getElementById("cfgToken").value.trim()
+      });
+      fetchTelemetry();
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      localStorage.removeItem(LS_KEY);
+      state.cfg = loadConfig();
+      document.getElementById("cfgToken").value = "";
+      document.getElementById("authError").textContent = "저장된 토큰이 삭제되었습니다.";
+    });
+
+    document.getElementById("tabLoss").addEventListener("click", () => {
+      state.chartTab = "loss";
+      document.getElementById("tabLoss").classList.add("active");
+      document.getElementById("tabVal").classList.remove("active");
+      drawChart();
+    });
+    document.getElementById("tabVal").addEventListener("click", () => {
+      state.chartTab = "val";
+      document.getElementById("tabVal").classList.add("active");
+      document.getElementById("tabLoss").classList.remove("active");
+      drawChart();
+    });
+    document.getElementById("logDetails").addEventListener("toggle", (e) => {
+      e.target.querySelector(".chev").textContent = e.target.open ? "▲ 접기" : "▼ 펼치기";
+    });
+    window.addEventListener("resize", () => drawChart());
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    setInterval(tickSecond, 1000);
+    setInterval(() => { if (hasValidConfig(state.cfg)) fetchTelemetry(); }, POLL_MS);
+    if (hasValidConfig(state.cfg)) fetchTelemetry(); else openModal();
+  </script>
+</body>
+</html>
