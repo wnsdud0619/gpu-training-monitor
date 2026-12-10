@@ -1,35 +1,36 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796912669.98,
-  "heartbeat_iso": "2026-12-10T23:24:29+09:00",
-  "heartbeat_display": "12/10 23:24:29",
+  "heartbeat_ts": 1796912689.97,
+  "heartbeat_iso": "2026-12-10T23:24:49+09:00",
+  "heartbeat_display": "12/10 23:24:49",
   "experiment_name": "Phase0_Pipeline_Audit",
-  "stage": "Phase 0-3: Timing da2_vitb_base (40 updates)",
+  "stage": "Phase 0-3: Timing da2_vitb_par (40 updates)",
   "config": {
     "git_commit": "996b9f4",
     "eval_precision": "float32"
   },
-  "status": "RUNNING",
+  "status": "DONE",
   "started_at": "2026-12-10 22:44:31",
-  "updated_at": "2026-12-10 23:24:29",
-  "epoch": 12,
+  "updated_at": "2026-12-10 23:24:35",
+  "epoch": 13,
   "total_epochs": 13,
-  "step": 12,
+  "step": 13,
   "total_steps": 13,
-  "progress_pct": 92.31,
-  "elapsed_sec": 2398.9,
-  "elapsed_str": "39m 59s",
-  "eta_remaining_sec": 199.8,
-  "eta_remaining_str": "3m 20s",
-  "eta_at": "12/10 23:27",
-  "eta_full": "2026-12-10 23:27:49",
+  "progress_pct": 100.0,
+  "elapsed_sec": 2404.4,
+  "elapsed_str": "40m 04s",
+  "eta_remaining_sec": 0.0,
+  "eta_remaining_str": "0s",
+  "eta_at": "12/10 23:24",
+  "eta_full": "2026-12-10 23:24:35",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
     "base_nyu_dc_tta": 15.763,
     "par_nyu_dc_tta": 13.765,
-    "train_loss": 0.2896
+    "train_loss": 0.7124,
+    "ulp_pass": 1.0
   },
   "loss_history": [
     {
@@ -79,12 +80,16 @@
       "epoch": 12,
       "loss": 0.2896,
       "ts": 1796912636.67
+    },
+    {
+      "step": 13,
+      "epoch": 13,
+      "loss": 0.7124,
+      "ts": 1796912675.43
     }
   ],
   "val_history": [],
   "recent_logs": [
-    "[2026-12-10 22:44:29] Starting in tmux session 'phase0_audit': python experiments/phase0_master_audit.py",
-    "==> [0-1] Auditing all existing run args.json & progress.json...",
     "Mode: online_eval | Original: 654 | Filtered: 654",
     "==> [0-2a] Fresh float32 re-evaluation of ~/Documents/AdaBins/novelty_v2/runs_v6_d/nyu/m6d_da2_vanilla/final.pt...",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
@@ -111,27 +116,30 @@
     "    convnext_l_par: 0.754 s/step | 5,496 steps ~ 69.9 min | 16,488 steps ~ 3.5 hr | VRAM 12.12 GB",
     "==> [0-3] Timing da2_vitb_base: --arch v6_vanilla --da2_encoder vitb --loss_mode baseline --amp fp16",
     "    da2_vitb_base: 0.2896 s/step | 5,496 steps ~ 27.3 min | 16,488 steps ~ 1.38 hr | VRAM 4.49 GB",
-    "==> [0-3] Timing da2_vitb_par: --arch v8_da2_par --da2_encoder vitb --loss_mode ptloss_v2 --amp fp16"
+    "==> [0-3] Timing da2_vitb_par: --arch v8_da2_par --da2_encoder vitb --loss_mode ptloss_v2 --amp fp16",
+    "    da2_vitb_par: 0.7124 s/step | 5,496 steps ~ 66.1 min | 16,488 steps ~ 3.31 hr | VRAM 8.46 GB",
+    "==> [PHASE 0 RAW AUDIT SAVED] ~/Documents/AdaBins/novelty_v2/results/phase0_raw_audit.json | all_pass=True",
+    "[2026-12-10 23:24:36] Finished with exit_code=0"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 91.0,
-    "vram_used_mib": 10451,
+    "util_pct": 5.0,
+    "vram_used_mib": 228,
     "vram_total_mib": 24564,
-    "vram_used_gb": 10.21,
+    "vram_used_gb": 0.22,
     "vram_total_gb": 24.0,
-    "vram_pct": 42.5,
-    "temp_c": 62,
-    "power_w": 332,
+    "vram_pct": 0.9,
+    "temp_c": 47,
+    "power_w": 19,
     "power_limit_w": 380,
-    "power_pct": 87.3,
-    "fan_pct": 67
+    "power_pct": 5.0,
+    "fan_pct": 65
   },
   "activity": {
-    "independent_gpu_jobs": 1,
-    "compute_procs": 2,
+    "independent_gpu_jobs": 0,
+    "compute_procs": 0,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
