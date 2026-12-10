@@ -237,7 +237,7 @@
       </div>
       <div style="display:flex; gap:6px;">
         <button class="icon-btn" id="refreshBtn" title="즉시 새로고침">↻</button>
-        <button class="icon-btn" id="settingsBtn" title="인증 설정">⚙️ 인증</button>
+        <button class="icon-btn" id="settingsBtn" title="연결 설정">⚙️</button>
       </div>
     </div>
 
@@ -380,16 +380,16 @@
   </div>
 
   <script>
-    // Default source metadata (non-secret IDs only; token is NEVER stored in HTML)
+    // Default public sanitized telemetry source (Zero token required!)
     const DEFAULT_SOURCE = {
       mode: "repo",
       gistId: "",
-      repo: "wnsdud0619/gpu-telemetry-private",
-      branch: "main"
+      repo: "wnsdud0619/gpu-training-monitor",
+      branch: "telemetry"
     };
 
-    const LS_KEY = "agy_gpu_monitor_cfg_v1";
-    const POLL_MS = 18000;
+    const LS_KEY = "agy_gpu_monitor_cfg_v2";
+    const POLL_MS = 25000;
 
     let state = {
       cfg: loadConfig(),
@@ -398,6 +398,7 @@
       lastHeartbeatTs: null,
       etaRemainingAtFetch: null,
       fetchClientTs: null,
+      lastEtag: null,
       pollTimer: null
     };
 
@@ -411,9 +412,9 @@
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (_) {}
       return {
-        mode: params.get("mode") || saved.mode || cleanPlaceholder(DEFAULT_SOURCE.mode, "gist"),
+        mode: params.get("mode") || saved.mode || cleanPlaceholder(DEFAULT_SOURCE.mode, "repo"),
         gistId: params.get("gist") || saved.gistId || cleanPlaceholder(DEFAULT_SOURCE.gistId, ""),
-        repo: params.get("repo") || saved.repo || cleanPlaceholder(DEFAULT_SOURCE.repo, ""),
+        repo: params.get("repo") || saved.repo || cleanPlaceholder(DEFAULT_SOURCE.repo, "wnsdud0619/gpu-training-monitor"),
         branch: params.get("branch") || saved.branch || cleanPlaceholder(DEFAULT_SOURCE.branch, "telemetry"),
         token: saved.token || ""
       };
@@ -421,11 +422,11 @@
 
     function saveConfig(cfg) {
       state.cfg = cfg;
+      state.lastEtag = null;
       localStorage.setItem(LS_KEY, JSON.stringify(cfg));
     }
 
     function hasValidConfig(cfg) {
-      if (!cfg.token) return false;
       if (cfg.mode === "repo") return Boolean(cfg.repo);
       return Boolean(cfg.gistId);
     }
@@ -441,6 +442,13 @@
       return `${ss}초`;
     }
 
+    async function fetchFromRawRepo(repo, branch) {
+      const rawUrl = `https://raw.githubusercontent.com/${repo.trim()}/${encodeURIComponent(branch || "telemetry")}/gpu_telemetry.json?t=${Date.now()}`;
+      const res = await fetch(rawUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`데이터 조회 실패 (HTTP ${res.status})`);
+      return await res.json();
+    }
+
     async function fetchTelemetry() {
       const cfg = state.cfg;
       if (!hasValidConfig(cfg)) {
@@ -448,25 +456,39 @@
         return;
       }
 
-      const headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28"
-      };
-      if (cfg.token) headers["Authorization"] = `Bearer ${cfg.token}`;
-
       try {
         let payload = null;
         if (cfg.mode === "repo") {
-          const url = `https://api.github.com/repos/${cfg.repo.trim()}/contents/gpu_telemetry.json?ref=${encodeURIComponent(cfg.branch || "telemetry")}&t=${Date.now()}`;
-          const res = await fetch(url, { headers, cache: "no-store" });
-          if (!res.ok) throw new Error(`GitHub API 오류 (HTTP ${res.status})`);
-          const meta = await res.json();
-          const bin = atob((meta.content || "").replace(/\s/g, ""));
-          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-          payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+          const repo = cfg.repo.trim();
+          const branch = cfg.branch || "telemetry";
+          const apiHeaders = { "Accept": "application/vnd.github+json" };
+          if (cfg.token) apiHeaders["Authorization"] = `Bearer ${cfg.token}`;
+          if (state.lastEtag) apiHeaders["If-None-Match"] = state.lastEtag;
+
+          const apiUrl = `https://api.github.com/repos/${repo}/contents/gpu_telemetry.json?ref=${encodeURIComponent(branch)}`;
+          const res = await fetch(apiUrl, { headers: apiHeaders, cache: "no-cache" });
+
+          if (res.status === 304 && state.data) {
+            tickSecond();
+            return;
+          } else if (res.ok) {
+            const etag = res.headers.get("etag");
+            if (etag) state.lastEtag = etag;
+            const meta = await res.json();
+            const bin = atob((meta.content || "").replace(/\s/g, ""));
+            const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+            payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+          } else if (!cfg.token && (res.status === 403 || res.status === 429)) {
+            // Seamless tokenless fallback when carrier shared IP hits GitHub API 60/hr limit
+            payload = await fetchFromRawRepo(repo, branch);
+          } else {
+            throw new Error(`GitHub 조회 오류 (HTTP ${res.status})`);
+          }
         } else {
-          const url = `https://api.github.com/gists/${cfg.gistId.trim()}?t=${Date.now()}`;
-          const res = await fetch(url, { headers, cache: "no-store" });
+          const gHeaders = { "Accept": "application/vnd.github+json" };
+          if (cfg.token) gHeaders["Authorization"] = `Bearer ${cfg.token}`;
+          const url = `https://api.github.com/gists/${cfg.gistId.trim()}`;
+          const res = await fetch(url, { headers: gHeaders, cache: "no-store" });
           if (!res.ok) throw new Error(`Gist 조회 실패 (HTTP ${res.status})`);
           const gist = await res.json();
           const fileObj = (gist.files && (gist.files["gpu_telemetry.json"] || Object.values(gist.files)[0])) || null;
@@ -775,8 +797,14 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && hasValidConfig(state.cfg)) fetchTelemetry();
+    });
+
     setInterval(tickSecond, 1000);
-    setInterval(() => { if (hasValidConfig(state.cfg)) fetchTelemetry(); }, POLL_MS);
+    setInterval(() => {
+      if (!document.hidden && hasValidConfig(state.cfg)) fetchTelemetry();
+    }, POLL_MS);
     if (hasValidConfig(state.cfg)) fetchTelemetry(); else openModal();
   </script>
 </body>
