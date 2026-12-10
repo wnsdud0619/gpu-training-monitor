@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796912329.98,
-  "heartbeat_iso": "2026-12-10T23:18:49+09:00",
-  "heartbeat_display": "12/10 23:18:49",
+  "heartbeat_ts": 1796912349.96,
+  "heartbeat_iso": "2026-12-10T23:19:09+09:00",
+  "heartbeat_display": "12/10 23:19:09",
   "experiment_name": "Phase0_Pipeline_Audit",
-  "stage": "Phase 0-3: Timing da2_vitl_base (40 updates)",
+  "stage": "Phase 0-3: Timing da2_vitl_par (40 updates)",
   "config": {
     "git_commit": "996b9f4",
     "eval_precision": "float32"
   },
   "status": "RUNNING",
   "started_at": "2026-12-10 22:44:31",
-  "updated_at": "2026-12-10 23:18:49",
-  "epoch": 5,
+  "updated_at": "2026-12-10 23:19:08",
+  "epoch": 6,
   "total_epochs": 13,
-  "step": 5,
+  "step": 6,
   "total_steps": 13,
-  "progress_pct": 38.46,
-  "elapsed_sec": 2058.9,
-  "elapsed_str": "34m 19s",
-  "eta_remaining_sec": 3294.5,
-  "eta_remaining_str": "54m 54s",
-  "eta_at": "12/11 00:13",
-  "eta_full": "2026-12-11 00:13:44",
+  "progress_pct": 46.15,
+  "elapsed_sec": 2077.6,
+  "elapsed_str": "34m 38s",
+  "eta_remaining_sec": 2030.3,
+  "eta_remaining_str": "33m 50s",
+  "eta_at": "12/10 23:52",
+  "eta_full": "2026-12-10 23:52:58",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
     "base_nyu_dc_tta": 15.763,
     "par_nyu_dc_tta": 13.765,
-    "train_loss": 0.6761
+    "train_loss": 1.1141
   },
   "loss_history": [
     {
@@ -37,6 +37,12 @@
       "epoch": 5,
       "loss": 0.6761,
       "ts": 1796912285.08
+    },
+    {
+      "step": 6,
+      "epoch": 6,
+      "loss": 1.1141,
+      "ts": 1796912348.62
     }
   ],
   "val_history": [],
@@ -61,21 +67,21 @@
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 97.0,
-    "vram_used_mib": 18887,
+    "util_pct": 1.0,
+    "vram_used_mib": 746,
     "vram_total_mib": 24564,
-    "vram_used_gb": 18.44,
+    "vram_used_gb": 0.73,
     "vram_total_gb": 24.0,
-    "vram_pct": 76.9,
-    "temp_c": 63,
-    "power_w": 353,
+    "vram_pct": 3.0,
+    "temp_c": 51,
+    "power_w": 92,
     "power_limit_w": 380,
-    "power_pct": 93.0,
-    "fan_pct": 68
+    "power_pct": 24.2,
+    "fan_pct": 69
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 2,
+    "compute_procs": 1,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
