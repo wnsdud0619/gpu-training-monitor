@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796912549.97,
-  "heartbeat_iso": "2026-12-10T23:22:29+09:00",
-  "heartbeat_display": "12/10 23:22:29",
+  "heartbeat_ts": 1796912569.96,
+  "heartbeat_iso": "2026-12-10T23:22:49+09:00",
+  "heartbeat_display": "12/10 23:22:49",
   "experiment_name": "Phase0_Pipeline_Audit",
-  "stage": "Phase 0-3: Timing udv2_vitl_par (40 updates)",
+  "stage": "Phase 0-3: Timing convnext_l_base (40 updates)",
   "config": {
     "git_commit": "996b9f4",
     "eval_precision": "float32"
   },
   "status": "RUNNING",
   "started_at": "2026-12-10 22:44:31",
-  "updated_at": "2026-12-10 23:22:15",
-  "epoch": 9,
+  "updated_at": "2026-12-10 23:22:43",
+  "epoch": 10,
   "total_epochs": 13,
-  "step": 9,
+  "step": 10,
   "total_steps": 13,
-  "progress_pct": 69.23,
-  "elapsed_sec": 2264.1,
-  "elapsed_str": "37m 44s",
-  "eta_remaining_sec": 709.5,
-  "eta_remaining_str": "11m 49s",
-  "eta_at": "12/10 23:34",
-  "eta_full": "2026-12-10 23:34:04",
+  "progress_pct": 76.92,
+  "elapsed_sec": 2292.3,
+  "elapsed_str": "38m 12s",
+  "eta_remaining_sec": 451.5,
+  "eta_remaining_str": "7m 32s",
+  "eta_at": "12/10 23:30",
+  "eta_full": "2026-12-10 23:30:14",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
     "base_nyu_dc_tta": 15.763,
     "par_nyu_dc_tta": 13.765,
-    "train_loss": 1.319
+    "train_loss": 0.3722
   },
   "loss_history": [
     {
@@ -61,6 +61,12 @@
       "epoch": 9,
       "loss": 1.319,
       "ts": 1796912535.11
+    },
+    {
+      "step": 10,
+      "epoch": 10,
+      "loss": 0.3722,
+      "ts": 1796912563.31
     }
   ],
   "val_history": [],
@@ -85,27 +91,30 @@
     "    da2_vitl_par_valsplit: 1.1185 s/step | 5,496 steps ~ 103.3 min | 16,488 steps ~ 5.17 hr | VRAM 16.59 GB",
     "==> [0-3] Timing udv2_vitl_base: --arch v8_ud_vanilla --loss_mode baseline --amp bf16",
     "    udv2_vitl_base: 0.9489 s/step | 5,496 steps ~ 87.7 min | 16,488 steps ~ 4.4 hr | VRAM 16.52 GB",
-    "==> [0-3] Timing udv2_vitl_par: --arch v8_ud_par --loss_mode ptloss_v2 --amp bf16"
+    "==> [0-3] Timing udv2_vitl_par: --arch v8_ud_par --loss_mode ptloss_v2 --amp bf16",
+    "    udv2_vitl_par: 1.319 s/step | 5,496 steps ~ 121.6 min | 16,488 steps ~ 6.09 hr | VRAM 19.1 GB",
+    "==> [0-3] Timing convnext_l_base: --arch v8_convnext_vanilla --loss_mode baseline --amp fp16",
+    "    convnext_l_base: 0.3722 s/step | 5,496 steps ~ 34.9 min | 16,488 steps ~ 1.75 hr | VRAM 8.16 GB"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 93.0,
-    "vram_used_mib": 9711,
+    "util_pct": 4.0,
+    "vram_used_mib": 746,
     "vram_total_mib": 24564,
-    "vram_used_gb": 9.48,
+    "vram_used_gb": 0.73,
     "vram_total_gb": 24.0,
-    "vram_pct": 39.5,
-    "temp_c": 62,
-    "power_w": 345,
+    "vram_pct": 3.0,
+    "temp_c": 49,
+    "power_w": 19,
     "power_limit_w": 380,
-    "power_pct": 90.8,
+    "power_pct": 5.0,
     "fan_pct": 67
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 2,
+    "compute_procs": 1,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
