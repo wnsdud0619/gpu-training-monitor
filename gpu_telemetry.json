@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796915850.05,
-  "heartbeat_iso": "2026-12-11T00:17:30+09:00",
-  "heartbeat_display": "12/11 00:17:30",
+  "heartbeat_ts": 1796915870.05,
+  "heartbeat_iso": "2026-12-11T00:17:50+09:00",
+  "heartbeat_display": "12/11 00:17:50",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Run 1/18] p1_val_base_s42 (ep 1/4, step 1295/5496)",
+  "stage": "[Run 1/18] p1_val_base_s42 (ep 1/4, step 1325/5496)",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -14,26 +14,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-11 00:17:24",
+  "updated_at": "2026-12-11 00:17:44",
   "epoch": 1,
   "total_epochs": 18,
-  "step": 914,
+  "step": 935,
   "total_steps": 108880,
-  "progress_pct": 0.84,
-  "elapsed_sec": 931.5,
-  "elapsed_str": "15m 31s",
-  "eta_remaining_sec": 107990.7,
+  "progress_pct": 0.86,
+  "elapsed_sec": 951.5,
+  "elapsed_str": "15m 51s",
+  "eta_remaining_sec": 107966.3,
   "eta_remaining_str": "29h 59m",
   "eta_at": "12/12 06:17",
-  "eta_full": "2026-12-12 06:17:15",
+  "eta_full": "2026-12-12 06:17:11",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 2.1024,
+    "train_loss": 1.8805,
     "run_idx": 1.0,
-    "sub_step": 1295.0,
-    "sec_per_step": 0.692
+    "sub_step": 1325.0,
+    "sec_per_step": 0.69
   },
   "loss_history": [
     {
@@ -581,6 +581,18 @@
       "epoch": 1,
       "loss": 2.1024,
       "ts": 1796915844.68
+    },
+    {
+      "step": 925,
+      "epoch": 1,
+      "loss": 2.0854,
+      "ts": 1796915854.69
+    },
+    {
+      "step": 935,
+      "epoch": 1,
+      "loss": 1.8805,
+      "ts": 1796915864.69
     }
   ],
   "val_history": [],
@@ -593,7 +605,7 @@
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 96.0,
+    "util_pct": 97.0,
     "vram_used_mib": 14402,
     "vram_total_mib": 24564,
     "vram_used_gb": 14.06,
