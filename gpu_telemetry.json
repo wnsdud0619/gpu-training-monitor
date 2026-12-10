@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796929230.37,
-  "heartbeat_iso": "2026-12-11T04:00:30+09:00",
-  "heartbeat_display": "12/11 04:00:30",
+  "heartbeat_ts": 1796929250.38,
+  "heartbeat_iso": "2026-12-11T04:00:50+09:00",
+  "heartbeat_display": "12/11 04:00:50",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Eval 3/18] p1_val_ldisc_ls035_k3_s42 float32 on 25-room NYU Val (640 frames + 429 video pairs)",
+  "stage": "[Completed 3/18] p1_val_ldisc_ls035_k3_s42 -> BF1=0.5825, Dc=13.57",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -14,18 +14,18 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-11 04:00:30",
+  "updated_at": "2026-12-11 04:00:45",
   "epoch": 3,
   "total_epochs": 18,
-  "step": 13954,
+  "step": 14080,
   "total_steps": 108880,
-  "progress_pct": 12.82,
-  "elapsed_sec": 14317.1,
+  "progress_pct": 12.93,
+  "elapsed_sec": 14332.1,
   "elapsed_str": "3h 58m",
-  "eta_remaining_sec": 112031.3,
-  "eta_remaining_str": "31h 07m",
-  "eta_at": "12/12 11:07",
-  "eta_full": "2026-12-12 11:07:41",
+  "eta_remaining_sec": 102134.1,
+  "eta_remaining_str": "28h 22m",
+  "eta_at": "12/12 08:22",
+  "eta_full": "2026-12-12 08:22:59",
   "pipeline": {
     "enabled": false
   },
@@ -34,10 +34,10 @@
     "run_idx": 3.0,
     "sub_step": 5487.0,
     "sec_per_step": 1.14,
-    "val_error": 16.178299,
-    "val_bf1_2px": 0.5676,
-    "val_dbe_comp": 16.18,
-    "val_t_norm": 11.44
+    "val_error": 13.574787,
+    "val_bf1_2px": 0.5825,
+    "val_dbe_comp": 13.57,
+    "val_t_norm": 7.77
   },
   "loss_history": [
     {
@@ -1143,6 +1143,17 @@
         "val_t_norm": 11.44
       },
       "ts": 1796922814.05
+    },
+    {
+      "epoch": 3,
+      "step": 14080,
+      "val_error": 13.574787,
+      "metrics": {
+        "val_bf1_2px": 0.5825,
+        "val_dbe_comp": 13.57,
+        "val_t_norm": 7.77
+      },
+      "ts": 1796929241.59
     }
   ],
   "recent_logs": [
@@ -1156,27 +1167,29 @@
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
     "  ck = torch.load(ckpt_path, map_location='cpu')",
     "==> [DONE 2/18] p1_val_base_s43: Val d1=0.9860 BF1=0.5676 Dc=16.18 FPR_occ=29.80% T-Norm=11.44deg",
-    "==> [TRAIN 3/18] p1_val_ldisc_ls035_k3_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k3_s42 --out_root ~/Documents/AdaBins/novelty_"
+    "==> [TRAIN 3/18] p1_val_ldisc_ls035_k3_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k3_s42 --out_root ~/Documents/AdaBins/novelty_",
+    "==> [DONE 3/18] p1_val_ldisc_ls035_k3_s42: Val d1=0.9837 BF1=0.5825 Dc=13.57 FPR_occ=28.24% T-Norm=7.77deg",
+    "==> [TRAIN 4/18] p1_val_ldisc_ls035_k3_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k3_s43 --out_root ~/Documents/AdaBins/novelty_"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 746,
+    "util_pct": 91.0,
+    "vram_used_mib": 16195,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.73,
+    "vram_used_gb": 15.82,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.0,
-    "temp_c": 46,
-    "power_w": 28,
+    "vram_pct": 65.9,
+    "temp_c": 57,
+    "power_w": 263,
     "power_limit_w": 380,
-    "power_pct": 7.3,
-    "fan_pct": 62
+    "power_pct": 69.2,
+    "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
