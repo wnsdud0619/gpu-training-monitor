@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797026852.57,
-  "heartbeat_iso": "2026-12-12T07:07:32+09:00",
-  "heartbeat_display": "12/12 07:07:32",
+  "heartbeat_ts": 1797026872.57,
+  "heartbeat_iso": "2026-12-12T07:07:52+09:00",
+  "heartbeat_display": "12/12 07:07:52",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Eval 18/18] p1_val_alls12_ls070_k5_s43 float32 on 25-room NYU Val (640 frames + 429 video pairs)",
+  "stage": "[Completed 18/18] p1_val_alls12_ls070_k5_s43 -> BF1=0.5898, Dc=11.69",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -12,20 +12,20 @@
     "eval_precision": "float32",
     "split": "nyu_val_25rooms_only"
   },
-  "status": "RUNNING",
+  "status": "DONE",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-12 07:07:19",
+  "updated_at": "2026-12-12 07:07:46",
   "epoch": 18,
   "total_epochs": 18,
-  "step": 108754,
+  "step": 108880,
   "total_steps": 108880,
-  "progress_pct": 99.88,
-  "elapsed_sec": 111926.7,
+  "progress_pct": 100.0,
+  "elapsed_sec": 111953.6,
   "elapsed_str": "31h 05m",
-  "eta_remaining_sec": 68259.5,
-  "eta_remaining_str": "18h 57m",
-  "eta_at": "12/13 02:04",
-  "eta_full": "2026-12-13 02:04:59",
+  "eta_remaining_sec": 0.0,
+  "eta_remaining_str": "0s",
+  "eta_at": "12/12 07:07",
+  "eta_full": "2026-12-12 07:07:46",
   "pipeline": {
     "enabled": false
   },
@@ -34,10 +34,12 @@
     "run_idx": 18.0,
     "sub_step": 5486.0,
     "sec_per_step": 1.17,
-    "val_error": 11.938352,
-    "val_bf1_2px": 0.5855,
-    "val_dbe_comp": 11.94,
-    "val_t_norm": 7.8
+    "val_error": 11.693247,
+    "val_bf1_2px": 0.5898,
+    "val_dbe_comp": 11.69,
+    "val_t_norm": 7.94,
+    "selected_bf1_2px": 0.5871,
+    "selected_dbe_comp": 12.28
   },
   "loss_history": [
     {
@@ -1308,12 +1310,20 @@
         "val_t_norm": 7.8
       },
       "ts": 1797020278.87
+    },
+    {
+      "epoch": 18,
+      "step": 108880,
+      "val_error": 11.693247,
+      "metrics": {
+        "val_bf1_2px": 0.5898,
+        "val_dbe_comp": 11.69,
+        "val_t_norm": 7.94
+      },
+      "ts": 1797026866.66
     }
   ],
   "recent_logs": [
-    "==> [DONE 3/18] p1_val_ldisc_ls035_k3_s42: Val d1=0.9837 BF1=0.5825 Dc=13.57 FPR_occ=28.24% T-Norm=7.77deg",
-    "==> [TRAIN 4/18] p1_val_ldisc_ls035_k3_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k3_s43 --out_root ~/Documents/AdaBins/novelty_",
-    "==> [DONE 4/18] p1_val_ldisc_ls035_k3_s43: Val d1=0.9852 BF1=0.5835 Dc=13.32 FPR_occ=27.73% T-Norm=7.82deg",
     "==> [TRAIN 5/18] p1_val_ldisc_ls035_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k5_s42 --out_root ~/Documents/AdaBins/novelty_",
     "==> [DONE 5/18] p1_val_ldisc_ls035_k5_s42: Val d1=0.9854 BF1=0.5841 Dc=12.97 FPR_occ=27.94% T-Norm=7.76deg",
     "==> [TRAIN 6/18] p1_val_ldisc_ls035_k5_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_ldisc_ls035_k5_s43 --out_root ~/Documents/AdaBins/novelty_",
@@ -1340,27 +1350,30 @@
     "==> [DONE 16/18] p1_val_alls12_ls070_k3_s43: Val d1=0.9859 BF1=0.5893 Dc=11.98 FPR_occ=26.99% T-Norm=7.86deg",
     "==> [TRAIN 17/18] p1_val_alls12_ls070_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls070_k5_s42 --out_root ~/Documents/AdaBins/novel",
     "==> [DONE 17/18] p1_val_alls12_ls070_k5_s42: Val d1=0.9845 BF1=0.5855 Dc=11.94 FPR_occ=27.11% T-Norm=7.80deg",
-    "==> [TRAIN 18/18] p1_val_alls12_ls070_k5_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls070_k5_s43 --out_root ~/Documents/AdaBins/novel"
+    "==> [TRAIN 18/18] p1_val_alls12_ls070_k5_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls070_k5_s43 --out_root ~/Documents/AdaBins/novel",
+    "==> [DONE 18/18] p1_val_alls12_ls070_k5_s43: Val d1=0.9848 BF1=0.5898 Dc=11.69 FPR_occ=26.84% T-Norm=7.94deg",
+    "==> [PHASE 1 COMPLETE] Selected Canonical Config: C7_alls12_ls070_k3 -> ~/Documents/AdaBins/novelty_v2/experiments/PHASE1_REPORT.md",
+    "[2026-12-12 07:07:47] Finished with exit_code=0"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
     "util_pct": 4.0,
-    "vram_used_mib": 746,
+    "vram_used_mib": 229,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.73,
+    "vram_used_gb": 0.22,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.0,
-    "temp_c": 46,
+    "vram_pct": 0.9,
+    "temp_c": 45,
     "power_w": 28,
     "power_limit_w": 380,
-    "power_pct": 7.5,
-    "fan_pct": 62
+    "power_pct": 7.3,
+    "fan_pct": 0
   },
   "activity": {
-    "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "independent_gpu_jobs": 0,
+    "compute_procs": 0,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
