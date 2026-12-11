@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796994271.84,
-  "heartbeat_iso": "2026-12-11T22:04:31+09:00",
-  "heartbeat_display": "12/11 22:04:31",
+  "heartbeat_ts": 1796994291.85,
+  "heartbeat_iso": "2026-12-11T22:04:51+09:00",
+  "heartbeat_display": "12/11 22:04:51",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Completed 13/18] p1_val_alls12_ls035_k5_s42 -> BF1=0.5820, Dc=13.22",
+  "stage": "[Run 14/18] p1_val_alls12_ls035_k5_s43 (ep 1/4, step 5/5496)",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -14,26 +14,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-11 22:04:28",
-  "epoch": 13,
+  "updated_at": "2026-12-11 22:04:48",
+  "epoch": 14,
   "total_epochs": 18,
-  "step": 77280,
+  "step": 77286,
   "total_steps": 108880,
   "progress_pct": 70.98,
-  "elapsed_sec": 79355.0,
+  "elapsed_sec": 79375.0,
   "elapsed_str": "22h 02m",
-  "eta_remaining_sec": 48583.9,
+  "eta_remaining_sec": 48575.2,
   "eta_remaining_str": "13h 29m",
   "eta_at": "12/12 11:34",
-  "eta_full": "2026-12-12 11:34:12",
+  "eta_full": "2026-12-12 11:34:23",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.9633,
-    "run_idx": 13.0,
-    "sub_step": 5486.0,
-    "sec_per_step": 1.168,
+    "train_loss": 5.5039,
+    "run_idx": 14.0,
+    "sub_step": 5.0,
+    "sec_per_step": 3.369,
     "val_error": 13.216563,
     "val_bf1_2px": 0.582,
     "val_dbe_comp": 13.22,
@@ -1003,18 +1003,6 @@
     {
       "step": 77090,
       "epoch": 13,
-      "loss": 1.9302,
-      "ts": 1796993955.14
-    },
-    {
-      "step": 77090,
-      "epoch": 13,
-      "loss": 1.8141,
-      "ts": 1796993965.15
-    },
-    {
-      "step": 77090,
-      "epoch": 13,
       "loss": 1.923,
       "ts": 1796993975.16
     },
@@ -1119,6 +1107,18 @@
       "epoch": 13,
       "loss": 1.9633,
       "ts": 1796994145.27
+    },
+    {
+      "step": 77280,
+      "epoch": 14,
+      "loss": 5.2886,
+      "ts": 1796994278.15
+    },
+    {
+      "step": 77286,
+      "epoch": 14,
+      "loss": 5.5039,
+      "ts": 1796994288.16
     }
   ],
   "val_history": [
@@ -1267,8 +1267,6 @@
     }
   ],
   "recent_logs": [
-    "==> [Phase 1] Loaded 640 val frames and 429 real Kinect video pairs (commit=ff75d5a0cf9d83042a8eeb33c3128774c9ecb0c3).",
-    "==> [TRAIN 1/18] p1_val_base_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_base_s42 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/phase1",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
     "  ck = torch.load(ckpt_path, map_location='cpu')",
     "==> [DONE 1/18] p1_val_base_s42: Val d1=0.9849 BF1=0.5690 Dc=16.69 FPR_occ=29.64% T-Norm=11.43deg",
@@ -1296,23 +1294,25 @@
     "==> [DONE 11/18] p1_val_alls12_ls035_k3_s42: Val d1=0.9852 BF1=0.5812 Dc=13.33 FPR_occ=28.07% T-Norm=7.78deg",
     "==> [TRAIN 12/18] p1_val_alls12_ls035_k3_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls035_k3_s43 --out_root ~/Documents/AdaBins/novel",
     "==> [DONE 12/18] p1_val_alls12_ls035_k3_s43: Val d1=0.9842 BF1=0.5831 Dc=13.09 FPR_occ=27.71% T-Norm=7.88deg",
-    "==> [TRAIN 13/18] p1_val_alls12_ls035_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls035_k5_s42 --out_root ~/Documents/AdaBins/novel"
+    "==> [TRAIN 13/18] p1_val_alls12_ls035_k5_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls035_k5_s42 --out_root ~/Documents/AdaBins/novel",
+    "==> [DONE 13/18] p1_val_alls12_ls035_k5_s42: Val d1=0.9849 BF1=0.5820 Dc=13.22 FPR_occ=27.93% T-Norm=7.78deg",
+    "==> [TRAIN 14/18] p1_val_alls12_ls035_k5_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p1_val_alls12_ls035_k5_s43 --out_root ~/Documents/AdaBins/novel"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 3708,
+    "util_pct": 98.0,
+    "vram_used_mib": 19168,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.62,
+    "vram_used_gb": 18.72,
     "vram_total_gb": 24.0,
-    "vram_pct": 15.1,
-    "temp_c": 45,
-    "power_w": 41,
+    "vram_pct": 78.0,
+    "temp_c": 63,
+    "power_w": 350,
     "power_limit_w": 380,
-    "power_pct": 10.9,
-    "fan_pct": 0
+    "power_pct": 92.1,
+    "fan_pct": 65
   },
   "activity": {
     "independent_gpu_jobs": 1,
