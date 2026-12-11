@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1796948850.81,
-  "heartbeat_iso": "2026-12-11T09:27:30+09:00",
-  "heartbeat_display": "12/11 09:27:30",
+  "heartbeat_ts": 1796948870.81,
+  "heartbeat_iso": "2026-12-11T09:27:50+09:00",
+  "heartbeat_display": "12/11 09:27:50",
   "experiment_name": "Phase1_Canonical_Val_Grid_18Runs",
-  "stage": "[Run 7/18] p1_val_ldisc_ls070_k3_s42 (ep 1/4, step 5/5496)",
+  "stage": "[Run 7/18] p1_val_ldisc_ls070_k3_s42 (ep 1/4, step 20/5496)",
   "config": {
     "git_commit": "ff75d5a0cf",
     "n_runs": 18,
@@ -14,26 +14,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-11 00:01:53",
-  "updated_at": "2026-12-11 09:27:25",
+  "updated_at": "2026-12-11 09:27:44",
   "epoch": 7,
   "total_epochs": 18,
-  "step": 33046,
+  "step": 33063,
   "total_steps": 108880,
-  "progress_pct": 30.35,
-  "elapsed_sec": 33931.9,
+  "progress_pct": 30.37,
+  "elapsed_sec": 33951.7,
   "elapsed_str": "9h 25m",
-  "eta_remaining_sec": 86355.1,
-  "eta_remaining_str": "23h 59m",
-  "eta_at": "12/12 09:26",
-  "eta_full": "2026-12-12 09:26:40",
+  "eta_remaining_sec": 92473.5,
+  "eta_remaining_str": "25h 41m",
+  "eta_at": "12/12 11:08",
+  "eta_full": "2026-12-12 11:08:58",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 5.0571,
+    "train_loss": 4.4956,
     "run_idx": 7.0,
-    "sub_step": 5.0,
-    "sec_per_step": 3.526,
+    "sub_step": 20.0,
+    "sec_per_step": 1.712,
     "val_error": 12.920461,
     "val_bf1_2px": 0.5857,
     "val_dbe_comp": 12.92,
@@ -1003,18 +1003,6 @@
     {
       "step": 32850,
       "epoch": 6,
-      "loss": 1.9743,
-      "ts": 1796948531.83
-    },
-    {
-      "step": 32850,
-      "epoch": 6,
-      "loss": 2.0975,
-      "ts": 1796948541.84
-    },
-    {
-      "step": 32850,
-      "epoch": 6,
       "loss": 1.885,
       "ts": 1796948551.85
     },
@@ -1119,6 +1107,18 @@
       "epoch": 7,
       "loss": 5.0571,
       "ts": 1796948844.9
+    },
+    {
+      "step": 33051,
+      "epoch": 7,
+      "loss": 5.452,
+      "ts": 1796948854.91
+    },
+    {
+      "step": 33063,
+      "epoch": 7,
+      "loss": 4.4956,
+      "ts": 1796948864.92
     }
   ],
   "val_history": [
@@ -1220,11 +1220,11 @@
     "vram_used_gb": 18.42,
     "vram_total_gb": 24.0,
     "vram_pct": 76.8,
-    "temp_c": 59,
-    "power_w": 356,
+    "temp_c": 65,
+    "power_w": 352,
     "power_limit_w": 380,
-    "power_pct": 93.6,
-    "fan_pct": 65
+    "power_pct": 92.7,
+    "fan_pct": 68
   },
   "activity": {
     "independent_gpu_jobs": 1,
