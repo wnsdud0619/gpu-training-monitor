@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797070813.49,
-  "heartbeat_iso": "2026-12-12T19:20:13+09:00",
-  "heartbeat_display": "12/12 19:20:13",
+  "heartbeat_ts": 1797070833.49,
+  "heartbeat_iso": "2026-12-12T19:20:33+09:00",
+  "heartbeat_display": "12/12 19:20:33",
   "experiment_name": "TierA_Canonical_C7_Main_Heads_Phase6",
-  "stage": "[Eval 3/18] p2_da2_base_s44: float32 NYU Test (No-TTA/TTA/Pan) + iBims-1 + DIODE + SUN RGB-D",
+  "stage": "[Run 4/19] p2_da2_ptloss_s42 (ep 1/12, step 0/16488)",
   "config": {
     "git_commit": "ab34260e38",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -14,31 +14,31 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-12 09:01:34",
-  "updated_at": "2026-12-12 19:20:08",
-  "epoch": 3,
+  "updated_at": "2026-12-12 19:20:24",
+  "epoch": 4,
   "total_epochs": 19,
-  "step": 36015,
+  "step": 36750,
   "total_steps": 312780,
-  "progress_pct": 11.51,
-  "elapsed_sec": 37113.8,
+  "progress_pct": 11.75,
+  "elapsed_sec": 37129.8,
   "elapsed_str": "10h 18m",
-  "eta_remaining_sec": 278448.2,
-  "eta_remaining_str": "77h 20m",
-  "eta_at": "12/16 00:40",
-  "eta_full": "2026-12-16 00:40:56",
+  "eta_remaining_sec": 299760.5,
+  "eta_remaining_str": "83h 16m",
+  "eta_at": "12/16 06:36",
+  "eta_full": "2026-12-16 06:36:25",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.4233,
-    "run_idx": 3.0,
-    "sub_step": 16472.0,
-    "sec_per_step": 0.693,
-    "val_error": 15.787338,
-    "nyu_bf1_2px": 0.5496,
-    "nyu_dbe_comp": 15.79,
-    "ibims_pe_plan": 1.628,
-    "pan_tnorm": 7.23
+    "train_loss": 4.8715,
+    "run_idx": 4.0,
+    "sub_step": 0.0,
+    "sec_per_step": 4.682,
+    "val_error": 15.795493,
+    "nyu_bf1_2px": 0.5477,
+    "nyu_dbe_comp": 15.8,
+    "ibims_pe_plan": 1.623,
+    "pan_tnorm": 7.37
   },
   "loss_history": [
     {
@@ -1004,12 +1004,6 @@
     {
       "step": 36382,
       "epoch": 3,
-      "loss": 1.3861,
-      "ts": 1797069721.4
-    },
-    {
-      "step": 36382,
-      "epoch": 3,
       "loss": 1.36,
       "ts": 1797069731.4
     },
@@ -1120,6 +1114,12 @@
       "epoch": 3,
       "loss": 1.4233,
       "ts": 1797069911.52
+    },
+    {
+      "step": 36750,
+      "epoch": 4,
+      "loss": 4.8715,
+      "ts": 1797070824.65
     }
   ],
   "val_history": [
@@ -1146,6 +1146,18 @@
         "pan_tnorm": 7.23
       },
       "ts": 1797058442.53
+    },
+    {
+      "epoch": 3,
+      "step": 36750,
+      "val_error": 15.795493,
+      "metrics": {
+        "nyu_bf1_2px": 0.5477,
+        "nyu_dbe_comp": 15.8,
+        "ibims_pe_plan": 1.623,
+        "pan_tnorm": 7.37
+      },
+      "ts": 1797070814.64
     }
   ],
   "recent_logs": [
@@ -1160,27 +1172,29 @@
     "==> [DONE 1/18] p2_da2_base_s42: NYU(TTA) d1=0.9845 Dc=15.90 BF1=0.5472 N=34.40 Fo=28.30% PanN=7.31 | iBims d1=0.9057 Da=2.148 Dc=11.32 PE=1.658 N=22.54",
     "==> [TRAIN 2/19] p2_da2_base_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_base_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_a",
     "==> [DONE 2/18] p2_da2_base_s43: NYU(TTA) d1=0.9837 Dc=15.79 BF1=0.5496 N=34.39 Fo=28.28% PanN=7.23 | iBims d1=0.8962 Da=2.112 Dc=11.12 PE=1.628 N=22.44",
-    "==> [TRAIN 3/19] p2_da2_base_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_base_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_a"
+    "==> [TRAIN 3/19] p2_da2_base_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_base_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_a",
+    "==> [DONE 3/18] p2_da2_base_s44: NYU(TTA) d1=0.9839 Dc=15.80 BF1=0.5477 N=34.42 Fo=28.47% PanN=7.37 | iBims d1=0.9042 Da=2.159 Dc=10.72 PE=1.623 N=22.51",
+    "==> [TRAIN 4/19] p2_da2_ptloss_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_ptloss_s42 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/ti"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 3.0,
-    "vram_used_mib": 3110,
+    "util_pct": 93.0,
+    "vram_used_mib": 14927,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.04,
+    "vram_used_gb": 14.58,
     "vram_total_gb": 24.0,
-    "vram_pct": 12.7,
-    "temp_c": 37,
-    "power_w": 26,
+    "vram_pct": 60.8,
+    "temp_c": 55,
+    "power_w": 348,
     "power_limit_w": 380,
-    "power_pct": 6.8,
+    "power_pct": 91.5,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
