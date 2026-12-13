@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797167075.54,
-  "heartbeat_iso": "2026-12-13T22:04:35+09:00",
-  "heartbeat_display": "12/13 22:04:35",
+  "heartbeat_ts": 1797167095.53,
+  "heartbeat_iso": "2026-12-13T22:04:55+09:00",
+  "heartbeat_display": "12/13 22:04:55",
   "experiment_name": "TierA_Canonical_C7_Main_Heads_Phase6",
-  "stage": "[Eval 9/18] p2_da2_headonly_s44: float32 NYU Test (No-TTA/TTA/Pan) + iBims-1 + DIODE + SUN RGB-D",
+  "stage": "[Run 10/19] p2_da2_pardepth_s42 (ep 1/12, step 0/16488)",
   "config": {
     "git_commit": "ab34260e38",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -14,31 +14,31 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-12 09:01:34",
-  "updated_at": "2026-12-13 22:04:26",
-  "epoch": 9,
+  "updated_at": "2026-12-13 22:04:47",
+  "epoch": 10,
   "total_epochs": 19,
-  "step": 136191,
+  "step": 137250,
   "total_steps": 312780,
-  "progress_pct": 43.54,
-  "elapsed_sec": 133371.8,
-  "elapsed_str": "37h 02m",
-  "eta_remaining_sec": 172948.3,
-  "eta_remaining_str": "48h 02m",
-  "eta_at": "12/15 22:06",
-  "eta_full": "2026-12-15 22:06:54",
+  "progress_pct": 43.88,
+  "elapsed_sec": 133392.5,
+  "elapsed_str": "37h 03m",
+  "eta_remaining_sec": 258869.8,
+  "eta_remaining_str": "71h 54m",
+  "eta_at": "12/16 21:59",
+  "eta_full": "2026-12-16 21:59:17",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.5711,
-    "run_idx": 9.0,
-    "sub_step": 16476.0,
-    "sec_per_step": 1.084,
-    "val_error": 15.427542,
-    "nyu_bf1_2px": 0.5511,
-    "nyu_dbe_comp": 15.43,
-    "ibims_pe_plan": 1.554,
-    "pan_tnorm": 4.03
+    "train_loss": 4.4597,
+    "run_idx": 10.0,
+    "sub_step": 0.0,
+    "sec_per_step": 5.41,
+    "val_error": 15.400961,
+    "nyu_bf1_2px": 0.5523,
+    "nyu_dbe_comp": 15.4,
+    "ibims_pe_plan": 1.565,
+    "pan_tnorm": 4.04
   },
   "loss_history": [
     {
@@ -1004,12 +1004,6 @@
     {
       "step": 136720,
       "epoch": 9,
-      "loss": 1.0963,
-      "ts": 1797165930.57
-    },
-    {
-      "step": 136720,
-      "epoch": 9,
       "loss": 1.4328,
       "ts": 1797165940.58
     },
@@ -1120,6 +1114,12 @@
       "epoch": 9,
       "loss": 1.5711,
       "ts": 1797166120.7
+    },
+    {
+      "step": 137250,
+      "epoch": 10,
+      "loss": 4.4597,
+      "ts": 1797167087.28
     }
   ],
   "val_history": [
@@ -1218,6 +1218,18 @@
         "pan_tnorm": 4.03
       },
       "ts": 1797148188.56
+    },
+    {
+      "epoch": 9,
+      "step": 137250,
+      "val_error": 15.400961,
+      "metrics": {
+        "nyu_bf1_2px": 0.5523,
+        "nyu_dbe_comp": 15.4,
+        "ibims_pe_plan": 1.565,
+        "pan_tnorm": 4.04
+      },
+      "ts": 1797167077.27
     }
   ],
   "recent_logs": [
@@ -1244,27 +1256,29 @@
     "==> [DONE 7/18] p2_da2_headonly_s42: NYU(TTA) d1=0.9841 Dc=15.19 BF1=0.5520 N=33.83 Fo=28.09% PanN=3.95 | iBims d1=0.9020 Da=2.147 Dc=10.82 PE=1.550 N=21.12",
     "==> [TRAIN 8/19] p2_da2_headonly_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv",
     "==> [DONE 8/18] p2_da2_headonly_s43: NYU(TTA) d1=0.9841 Dc=15.43 BF1=0.5511 N=33.84 Fo=28.36% PanN=4.03 | iBims d1=0.9054 Da=2.157 Dc=10.03 PE=1.554 N=21.27",
-    "==> [TRAIN 9/19] p2_da2_headonly_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv"
+    "==> [TRAIN 9/19] p2_da2_headonly_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv",
+    "==> [DONE 9/18] p2_da2_headonly_s44: NYU(TTA) d1=0.9836 Dc=15.40 BF1=0.5523 N=33.84 Fo=28.28% PanN=4.04 | iBims d1=0.9017 Da=2.182 Dc=9.90 PE=1.565 N=21.17",
+    "==> [TRAIN 10/19] p2_da2_pardepth_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_pardepth_s42 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcs"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 3122,
+    "util_pct": 100.0,
+    "vram_used_mib": 18804,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.05,
+    "vram_used_gb": 18.36,
     "vram_total_gb": 24.0,
-    "vram_pct": 12.7,
-    "temp_c": 37,
-    "power_w": 25,
+    "vram_pct": 76.6,
+    "temp_c": 55,
+    "power_w": 347,
     "power_limit_w": 380,
-    "power_pct": 6.6,
+    "power_pct": 91.4,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
