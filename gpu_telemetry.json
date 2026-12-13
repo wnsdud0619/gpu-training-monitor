@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797148195.12,
-  "heartbeat_iso": "2026-12-13T16:49:55+09:00",
-  "heartbeat_display": "12/13 16:49:55",
+  "heartbeat_ts": 1797148215.13,
+  "heartbeat_iso": "2026-12-13T16:50:15+09:00",
+  "heartbeat_display": "12/13 16:50:15",
   "experiment_name": "TierA_Canonical_C7_Main_Heads_Phase6",
-  "stage": "[Completed 8/18] p2_da2_headonly_s43 -> NYU Dc=15.43, BF1=0.5511",
+  "stage": "[Run 9/19] p2_da2_headonly_s44 (ep 1/12, step 5/16488)",
   "config": {
     "git_commit": "ab34260e38",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -14,26 +14,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-12 09:01:34",
-  "updated_at": "2026-12-13 16:49:48",
-  "epoch": 8,
+  "updated_at": "2026-12-13 16:50:08",
+  "epoch": 9,
   "total_epochs": 19,
-  "step": 119600,
+  "step": 119605,
   "total_steps": 312780,
   "progress_pct": 38.24,
-  "elapsed_sec": 114493.7,
+  "elapsed_sec": 114513.8,
   "elapsed_str": "31h 48m",
   "eta_remaining_sec": 271509.4,
   "eta_remaining_str": "75h 25m",
-  "eta_at": "12/16 20:14",
-  "eta_full": "2026-12-16 20:14:57",
+  "eta_at": "12/16 20:15",
+  "eta_full": "2026-12-16 20:15:17",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.4003,
-    "run_idx": 8.0,
-    "sub_step": 16475.0,
-    "sec_per_step": 1.086,
+    "train_loss": 4.8996,
+    "run_idx": 9.0,
+    "sub_step": 5.0,
+    "sec_per_step": 3.09,
     "val_error": 15.427542,
     "nyu_bf1_2px": 0.5511,
     "nyu_dbe_comp": 15.43,
@@ -1004,18 +1004,6 @@
     {
       "step": 119070,
       "epoch": 8,
-      "loss": 1.4489,
-      "ts": 1797147031.68
-    },
-    {
-      "step": 119070,
-      "epoch": 8,
-      "loss": 1.4756,
-      "ts": 1797147041.69
-    },
-    {
-      "step": 119070,
-      "epoch": 8,
       "loss": 1.3943,
       "ts": 1797147051.7
     },
@@ -1120,6 +1108,18 @@
       "epoch": 8,
       "loss": 1.4003,
       "ts": 1797147221.84
+    },
+    {
+      "step": 119600,
+      "epoch": 9,
+      "loss": 4.4021,
+      "ts": 1797148198.57
+    },
+    {
+      "step": 119605,
+      "epoch": 9,
+      "loss": 4.8996,
+      "ts": 1797148208.58
     }
   ],
   "val_history": [
@@ -1242,22 +1242,24 @@
     "==> [DONE 6/18] p2_da2_ptloss_s44: NYU(TTA) d1=0.9839 Dc=13.28 BF1=0.5601 N=34.29 Fo=25.48% PanN=7.24 | iBims d1=0.9054 Da=2.154 Dc=10.15 PE=1.604 N=22.28",
     "==> [TRAIN 7/19] p2_da2_headonly_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s42 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv",
     "==> [DONE 7/18] p2_da2_headonly_s42: NYU(TTA) d1=0.9841 Dc=15.19 BF1=0.5520 N=33.83 Fo=28.09% PanN=3.95 | iBims d1=0.9020 Da=2.147 Dc=10.82 PE=1.550 N=21.12",
-    "==> [TRAIN 8/19] p2_da2_headonly_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv"
+    "==> [TRAIN 8/19] p2_da2_headonly_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv",
+    "==> [DONE 8/18] p2_da2_headonly_s43: NYU(TTA) d1=0.9841 Dc=15.43 BF1=0.5511 N=33.84 Fo=28.36% PanN=4.03 | iBims d1=0.9054 Da=2.157 Dc=10.03 PE=1.554 N=21.27",
+    "==> [TRAIN 9/19] p2_da2_headonly_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 1.0,
-    "vram_used_mib": 3684,
+    "util_pct": 97.0,
+    "vram_used_mib": 18772,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.6,
+    "vram_used_gb": 18.33,
     "vram_total_gb": 24.0,
-    "vram_pct": 15.0,
-    "temp_c": 38,
-    "power_w": 69,
+    "vram_pct": 76.4,
+    "temp_c": 55,
+    "power_w": 356,
     "power_limit_w": 380,
-    "power_pct": 18.3,
+    "power_pct": 93.7,
     "fan_pct": 0
   },
   "activity": {
