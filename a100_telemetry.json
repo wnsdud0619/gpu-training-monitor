@@ -2,11 +2,11 @@
   "schema_version": 1,
   "server_id": "a100",
   "server_label": "NVIDIA A100 Server (GPU #0 / 4x 80GB)",
-  "heartbeat_ts": 1797332572.85,
-  "heartbeat_iso": "2026-12-15T20:02:52+09:00",
-  "heartbeat_display": "12/15 20:02:52",
+  "heartbeat_ts": 1797332592.85,
+  "heartbeat_iso": "2026-12-15T20:03:12+09:00",
+  "heartbeat_display": "12/15 20:03:12",
   "experiment_name": "DriveCalib_ITSC2027_1xA100",
-  "stage": "Training disjoint_r5: disjoint_r5_dc Ep 2/20 [213/213] loss=2.076 aug=0.58",
+  "stage": "Training disjoint_r5: disjoint_r5_dc Ep 3/20 [1/213] loss=2.065 aug=0.57",
   "config": {
     "target_gpu": 0,
     "total_gpus": 4,
@@ -14,25 +14,25 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-15 19:04:07",
-  "updated_at": "2026-12-15 20:02:49",
-  "epoch": 2,
+  "updated_at": "2026-12-15 20:03:09",
+  "epoch": 3,
   "total_epochs": 20,
-  "step": 213,
+  "step": 1,
   "total_steps": 213,
-  "progress_pct": 16.14,
-  "elapsed_sec": 3525.8,
-  "elapsed_str": "58분 46초",
-  "eta_remaining_sec": 18319.5,
-  "eta_remaining_str": "5시간 05분",
-  "eta_at": "12/16 01:08",
-  "eta_full": "12/16 01:08",
+  "progress_pct": 16.18,
+  "elapsed_sec": 3545.9,
+  "elapsed_str": "59분 06초",
+  "eta_remaining_sec": 18369.2,
+  "eta_remaining_str": "5시간 06분",
+  "eta_at": "12/16 01:09",
+  "eta_full": "12/16 01:09",
   "pipeline": {
     "enabled": true,
     "name": "ITSC 2027 전체 파이프라인 (DriveCalib 학습 + 6대 자율주행 실험 + Figure)",
     "done_stages": 3,
     "total_stages": 11,
-    "overall_pct": 16.14,
-    "overall_eta_at": "12/16 01:08",
+    "overall_pct": 16.18,
+    "overall_eta_at": "12/16 01:09",
     "completed_phases": [
       "[2026-12-15 19:04:09] Phase 0: Single-A100 isolation, Triton correlation, Mask R-CNN v2 & KITTI 3D tracklets verified",
       "[2026-12-15 19:31:03] Trained disjoint_r20 (18 ep) -> Clean64 Et=49.79mm / Er=1.2123deg | 32-Beam Et=118.32mm",
@@ -41,11 +41,11 @@
   },
   "latest_metrics": {
     "Model": "disjoint_r5_dc",
-    "Ep_Loss": 4.0208,
-    "Val_Et_cm": 2.672,
-    "Val_Er_deg": 0.265,
+    "Ep_Loss": 2.6827,
+    "Val_Et_cm": 3.492,
+    "Val_Er_deg": 0.2694,
     "aug_p": 0.58,
-    "Live_Loss": 2.076
+    "Live_Loss": 2.065
   },
   "loss_history": [
     {
@@ -57,8 +57,14 @@
     {
       "step": 2,
       "epoch": 2,
-      "label": "disjoint_r5:E2*",
-      "loss": 2.076
+      "label": "disjoint_r5:E2",
+      "loss": 2.6827
+    },
+    {
+      "step": 3,
+      "epoch": 3,
+      "label": "disjoint_r5:E3*",
+      "loss": 2.065
     }
   ],
   "val_history": [
@@ -66,10 +72,14 @@
       "epoch": 1,
       "label": "disjoint_r5:E1",
       "val_error": 2.672
+    },
+    {
+      "epoch": 2,
+      "label": "disjoint_r5:E2",
+      "val_error": 3.492
     }
   ],
   "recent_logs": [
-    "  [DriveCalib WarmStart] last_bnrecal.tar -> loaded=494, expanded=0, new=14",
     "==============================================================================================",
     "  [Train DriveCalib] disjoint_r10_dc | tr=6834 va=1522 | +-10.0deg/+-1.0m | ep=18 | lr=8e-05 | film=True rel=True",
     "==============================================================================================",
@@ -98,23 +108,24 @@
     "==============================================================================================",
     "  [Train DriveCalib] disjoint_r5_dc | tr=6834 va=2536 | +-5.0deg/+-0.5m | ep=20 | lr=0.00011 | film=True rel=True",
     "==============================================================================================",
-    "  Ep 01/20 (95.6s) | Loss=4.0208 | aug_p=0.58 | Monitor(rawBN): Et=2.672cm Er=0.2650deg"
+    "  Ep 01/20 (95.6s) | Loss=4.0208 | aug_p=0.58 | Monitor(rawBN): Et=2.672cm Er=0.2650deg",
+    "  Ep 02/20 (94.8s) | Loss=2.6827 | aug_p=0.58 | Monitor(rawBN): Et=3.492cm Er=0.2694deg"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "index": 0,
     "name": "A100 80GB PCIe (GPU #0 / 4개 중 1개 사용)",
-    "util_pct": 86.0,
+    "util_pct": 98.0,
     "vram_used_mib": 13353,
     "vram_total_mib": 81920,
     "vram_used_gb": 13.04,
     "vram_total_gb": 80.0,
     "vram_pct": 16.3,
-    "temp_c": 60,
-    "power_w": 95,
+    "temp_c": 59,
+    "power_w": 241,
     "power_limit_w": 300,
-    "power_pct": 31.6,
+    "power_pct": 80.2,
     "fan_pct": null,
     "is_target_gpu": true,
     "busy": true,
@@ -125,16 +136,16 @@
       "available": true,
       "index": 0,
       "name": "A100 80GB PCIe",
-      "util_pct": 86.0,
+      "util_pct": 98.0,
       "vram_used_mib": 13353,
       "vram_total_mib": 81920,
       "vram_used_gb": 13.04,
       "vram_total_gb": 80.0,
       "vram_pct": 16.3,
-      "temp_c": 60,
-      "power_w": 95,
+      "temp_c": 59,
+      "power_w": 241,
       "power_limit_w": 300,
-      "power_pct": 31.6,
+      "power_pct": 80.2,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
