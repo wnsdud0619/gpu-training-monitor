@@ -66,11 +66,13 @@
 
     /* Dual-Server Switcher */
     .srv-switcher {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;
+      width: 100%; overflow: hidden;
       background: #0d1322; border: 1px solid var(--card-border);
       padding: 6px; border-radius: 15px;
     }
     .srv-tab {
+      min-width: 0; width: 100%; overflow: hidden;
       background: transparent; border: 1px solid transparent; color: var(--muted);
       border-radius: 11px; padding: 9px 10px; cursor: pointer; text-align: left;
       display: flex; flex-direction: column; gap: 3px; transition: all 0.18s ease;
@@ -82,10 +84,15 @@
       box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
     }
     .srv-tab-top {
+      min-width: 0; width: 100%;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 13px; font-weight: 700;
     }
+    .srv-tab-top > span:first-child {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .srv-mini-pill {
+      flex-shrink: 0;
       font-size: 10.5px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px;
       background: rgba(148, 163, 184, 0.14); color: var(--muted); font-variant-numeric: tabular-nums;
     }
@@ -93,6 +100,7 @@
     .srv-mini-pill.DONE { background: rgba(16, 185, 129, 0.18); color: var(--green); }
     .srv-mini-pill.FAILED { background: rgba(239, 68, 68, 0.2); color: var(--red); }
     .srv-tab-sub {
+      min-width: 0; width: 100%; display: block;
       font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
@@ -144,9 +152,10 @@
     .progress-fill.FAILED { background: linear-gradient(90deg, #b91c1c, #ef4444); }
 
     .eta-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px;
     }
     .eta-box {
+      min-width: 0;
       background: rgba(9, 13, 22, 0.65); border: 1px solid #1e293b;
       border-radius: 13px; padding: 10px 12px;
     }
@@ -160,7 +169,9 @@
       display: none;
     }
     .pipeline-box.active { display: block; }
-    .pipe-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+    .pipe-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+    .pipe-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pipe-row > strong { flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .pipe-track { height: 7px; background: #090d16; border-radius: 999px; overflow: hidden; }
     .pipe-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); width: 0%; transition: width 0.5s ease; }
     .phase-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
@@ -175,8 +186,9 @@
     .sec-sub { font-size: 12px; color: var(--muted); }
 
     /* GPU 2x2 Grid */
-    .gpu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gpu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
     .gpu-item {
+      min-width: 0;
       background: #0b111e; border: 1px solid #1e293b; border-radius: 13px; padding: 11px 12px;
     }
     .gpu-top { display: flex; justify-content: space-between; align-items: baseline; }
@@ -191,8 +203,9 @@
     /* 4-Slot Multi-GPU Occupancy Card (A100) */
     .multi-gpu-card { display: none; }
     .multi-gpu-card.active { display: block; }
-    .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
     .slot-box {
+      min-width: 0;
       background: #0b111e; border: 1px solid #1e293b; border-radius: 13px; padding: 10px 11px;
     }
     .slot-box.mine {
