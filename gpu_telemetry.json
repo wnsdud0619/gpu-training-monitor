@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797342903.18,
-  "heartbeat_iso": "2026-12-15T22:55:03+09:00",
-  "heartbeat_display": "12/15 22:55:03",
+  "heartbeat_ts": 1797342923.18,
+  "heartbeat_iso": "2026-12-15T22:55:23+09:00",
+  "heartbeat_display": "12/15 22:55:23",
   "experiment_name": "TierA_Canonical_C7_Main_Heads_Phase6",
-  "stage": "Phase 6-4: Measuring Spurious Depth-Edge Density on GT-Planar High-RGB-Texture Regions",
+  "stage": "Phase 6-7: Solving 1-D Numerical Objective Minimizers (Peak Slope & Transition Width)",
   "config": {
     "git_commit": "ab34260e38",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -12,20 +12,20 @@
     "steps_per_run": 16488,
     "eval_precision": "float32"
   },
-  "status": "RUNNING",
+  "status": "DONE",
   "started_at": "2026-12-12 09:01:34",
-  "updated_at": "2026-12-15 22:54:49",
+  "updated_at": "2026-12-15 22:55:20",
   "epoch": 19,
   "total_epochs": 19,
-  "step": 305580,
+  "step": 312780,
   "total_steps": 312780,
-  "progress_pct": 97.7,
-  "elapsed_sec": 309195.0,
+  "progress_pct": 100.0,
+  "elapsed_sec": 309225.4,
   "elapsed_str": "85h 53m",
-  "eta_remaining_sec": 7278.9,
-  "eta_remaining_str": "2h 01m",
-  "eta_at": "12/16 00:56",
-  "eta_full": "2026-12-16 00:56:08",
+  "eta_remaining_sec": 0.0,
+  "eta_remaining_str": "0s",
+  "eta_at": "12/15 22:55",
+  "eta_full": "2026-12-15 22:55:20",
   "pipeline": {
     "enabled": false
   },
@@ -38,7 +38,9 @@
     "nyu_bf1_2px": 0.5626,
     "nyu_dbe_comp": 11.88,
     "ibims_pe_plan": 1.551,
-    "pan_tnorm": 4.54
+    "pan_tnorm": 4.54,
+    "par_3seed_nyu_dc": 12.32,
+    "par_3seed_nyu_bf1": 0.5616
   },
   "loss_history": [
     {
@@ -1341,8 +1343,6 @@
     }
   ],
   "recent_logs": [
-    "==> [DONE 5/18] p2_da2_ptloss_s43: NYU(TTA) d1=0.9836 Dc=13.48 BF1=0.5590 N=34.28 Fo=25.59% PanN=7.22 | iBims d1=0.8980 Da=2.163 Dc=10.48 PE=1.615 N=22.30",
-    "==> [TRAIN 6/19] p2_da2_ptloss_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_ptloss_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/ti",
     "==> [DONE 6/18] p2_da2_ptloss_s44: NYU(TTA) d1=0.9839 Dc=13.28 BF1=0.5601 N=34.29 Fo=25.48% PanN=7.24 | iBims d1=0.9054 Da=2.154 Dc=10.15 PE=1.604 N=22.28",
     "==> [TRAIN 7/19] p2_da2_headonly_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p2_da2_headonly_s42 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsv",
     "==> [DONE 7/18] p2_da2_headonly_s42: NYU(TTA) d1=0.9841 Dc=15.19 BF1=0.5520 N=33.83 Fo=28.09% PanN=3.95 | iBims d1=0.9020 Da=2.147 Dc=10.82 PE=1.550 N=21.12",
@@ -1370,27 +1370,29 @@
     "==> [DONE 18/18] p3_da2_rgbdyspn_s44: NYU(TTA) d1=0.9845 Dc=11.88 BF1=0.5626 N=33.77 Fo=25.34% PanN=4.54 | iBims d1=0.9063 Da=2.184 Dc=8.97 PE=1.551 N=21.14",
     "Mode: online_eval | Original: 654 | Filtered: 654",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
-    "  ck = torch.load(ckpt_path, map_location='cpu')"
+    "  ck = torch.load(ckpt_path, map_location='cpu')",
+    "==> [PHASE 3-3 & PHASE 6 COMPLETE] Saved ~/Documents/AdaBins/novelty_v2/results/phase6_diagnostics.json and ~/Documents/AdaBins/novelty_v2/experiments/TIER_A_REPORT.md",
+    "[2026-12-15 22:55:20] Finished with exit_code=0"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
     "util_pct": 0.0,
-    "vram_used_mib": 757,
+    "vram_used_mib": 237,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.74,
+    "vram_used_gb": 0.23,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.1,
-    "temp_c": 50,
-    "power_w": 71,
+    "vram_pct": 1.0,
+    "temp_c": 47,
+    "power_w": 55,
     "power_limit_w": 380,
-    "power_pct": 18.8,
-    "fan_pct": 69
+    "power_pct": 14.5,
+    "fan_pct": 64
   },
   "activity": {
-    "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "independent_gpu_jobs": 0,
+    "compute_procs": 0,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
