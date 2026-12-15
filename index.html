@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GPU Monitor" />
   <link rel="manifest" href="./manifest.json" />
-  <title>RTX 4090 Training Monitor</title>
+  <title>RTX 4090 &amp; A100 Training Monitor</title>
   <style>
     :root {
       --bg: #090d16;
@@ -63,6 +63,38 @@
       display: inline-flex; align-items: center; gap: 5px;
     }
     .icon-btn:active { transform: scale(0.96); }
+
+    /* Dual-Server Switcher */
+    .srv-switcher {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #0d1322; border: 1px solid var(--card-border);
+      padding: 6px; border-radius: 15px;
+    }
+    .srv-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      border-radius: 11px; padding: 9px 10px; cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 3px; transition: all 0.18s ease;
+    }
+    .srv-tab.active {
+      background: linear-gradient(155deg, #16233d 0%, #111b2e 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
+    }
+    .srv-tab-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 13px; font-weight: 700;
+    }
+    .srv-mini-pill {
+      font-size: 10.5px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14); color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .srv-mini-pill.RUNNING { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .srv-mini-pill.DONE { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+    .srv-mini-pill.FAILED { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+    .srv-tab-sub {
+      font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     /* Cards */
     .card {
@@ -128,13 +160,18 @@
       display: none;
     }
     .pipeline-box.active { display: block; }
-    .pipe-row { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; }
+    .pipe-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
     .pipe-track { height: 7px; background: #090d16; border-radius: 999px; overflow: hidden; }
     .pipe-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); width: 0%; transition: width 0.5s ease; }
+    .phase-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .phase-item {
+      font-size: 11.2px; color: #94a3b8; background: rgba(9, 13, 22, 0.55);
+      border: 1px solid rgba(30, 41, 59, 0.85); border-radius: 8px; padding: 4px 8px;
+    }
 
     /* Section Header */
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
-    .sec-title { font-size: 14px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 6px; }
+    .sec-title { font-size: 14px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .sec-sub { font-size: 12px; color: var(--muted); }
 
     /* GPU 2x2 Grid */
@@ -150,6 +187,24 @@
     .mini-fill.good { background: var(--green); }
     .mini-fill.warn { background: var(--yellow); }
     .mini-fill.hot { background: var(--red); }
+
+    /* 4-Slot Multi-GPU Occupancy Card (A100) */
+    .multi-gpu-card { display: none; }
+    .multi-gpu-card.active { display: block; }
+    .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .slot-box {
+      background: #0b111e; border: 1px solid #1e293b; border-radius: 13px; padding: 10px 11px;
+    }
+    .slot-box.mine {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(155deg, rgba(14, 30, 56, 0.88), rgba(11, 17, 30, 0.95));
+    }
+    .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .slot-tag { font-size: 10.5px; padding: 1.5px 7px; border-radius: 999px; font-weight: 700; }
+    .slot-tag.mine { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+    .slot-tag.idle { background: rgba(16, 185, 129, 0.16); color: var(--green); }
+    .slot-tag.other { background: rgba(245, 158, 11, 0.18); color: var(--yellow); }
+    .slot-meta { font-size: 11.2px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
 
     /* Metrics Chips & Canvas Chart */
     .metric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -250,6 +305,24 @@
       </div>
     </div>
 
+    <!-- Dual-Server Switcher (RTX 4090 / NVIDIA A100) -->
+    <div class="srv-switcher">
+      <button class="srv-tab active" id="srvTab4090" type="button">
+        <div class="srv-tab-top">
+          <span>⚡ RTX 4090</span>
+          <span class="srv-mini-pill" id="pill4090">--</span>
+        </div>
+        <div class="srv-tab-sub" id="sub4090">1x 24GB 워크스테이션</div>
+      </button>
+      <button class="srv-tab" id="srvTabA100" type="button">
+        <div class="srv-tab-top">
+          <span>🚀 A100 서버</span>
+          <span class="srv-mini-pill" id="pillA100">--</span>
+        </div>
+        <div class="srv-tab-sub" id="subA100">GPU #0 전용 (4x 80GB)</div>
+      </button>
+    </div>
+
     <!-- Activity / Interference Alert Banner -->
     <div class="activity-alert" id="activityAlert"></div>
 
@@ -293,6 +366,7 @@
         <div class="pipe-track">
           <div class="pipe-fill" id="pipeFill"></div>
         </div>
+        <div class="phase-list" id="phaseList"></div>
       </div>
     </div>
 
@@ -302,7 +376,16 @@
       <pre class="err-pre" id="errPre"></pre>
     </div>
 
-    <!-- 3. Real-time GPU Status Card -->
+    <!-- 2. 4-Slot Multi-GPU Occupancy Card (Shown automatically for 4x A100) -->
+    <div class="card multi-gpu-card" id="multiGpuCard">
+      <div class="sec-head">
+        <div class="sec-title">🧩 A100 4-GPU 슬롯 점유 현황 <span style="color:var(--green);font-size:12px;font-weight:600;">(1개만 격리 사용)</span></div>
+        <div class="sec-sub" id="multiGpuSub">4x 80GB</div>
+      </div>
+      <div class="slot-grid" id="slotGrid"></div>
+    </div>
+
+    <!-- 3. Real-time Target GPU Status Card -->
     <div class="card">
       <div class="sec-head">
         <div class="sec-title">⚡ GPU 실시간 상태 <span id="gpuName" style="color:var(--accent);font-weight:600;">RTX 4090</span></div>
@@ -380,8 +463,8 @@
         <input type="text" id="cfgBranch" value="telemetry" autocomplete="off" />
       </div>
       <div class="field">
-        <label>GitHub Personal Access Token (비밀번호 역할)</label>
-        <input type="password" id="cfgToken" placeholder="github_pat_... 또는 ghp_..." autocomplete="off" />
+        <label>GitHub Personal Access Token (선택)</label>
+        <input type="password" id="cfgToken" placeholder="공개 저장소는 비워두어도 됩니다" autocomplete="off" />
       </div>
       <div class="toast" id="authError"></div>
       <div class="btn-row">
@@ -392,7 +475,6 @@
   </div>
 
   <script>
-    // Default public sanitized telemetry source (Zero token required!)
     const DEFAULT_SOURCE = {
       mode: "repo",
       gistId: "",
@@ -400,18 +482,35 @@
       branch: "telemetry"
     };
 
+    const SERVERS = {
+      "4090": { file: "gpu_telemetry.json", label: "4090 PC" },
+      "a100": { file: "a100_telemetry.json", label: "A100 서버" }
+    };
+
     const LS_KEY = "agy_gpu_monitor_cfg_v2";
-    const POLL_MS = 25000;
+    const LS_SRV_KEY = "agy_gpu_monitor_active_srv";
+    const POLL_MS = 22000;
+
+    function detectInitialServer() {
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, "") || window.location.search);
+      const fromUrl = (params.get("server") || "").toLowerCase();
+      if (fromUrl === "a100" || fromUrl === "4090") return fromUrl;
+      const saved = localStorage.getItem(LS_SRV_KEY);
+      if (saved === "a100" || saved === "4090") return saved;
+      return "4090";
+    }
 
     let state = {
       cfg: loadConfig(),
+      activeServer: detectInitialServer(),
+      payloads: { "4090": null, "a100": null },
+      etags: { "4090": null, "a100": null },
+      fetchMeta: {
+        "4090": { hbTs: null, etaRem: null, clientTs: null },
+        "a100": { hbTs: null, etaRem: null, clientTs: null }
+      },
       data: null,
-      chartTab: "loss",
-      lastHeartbeatTs: null,
-      etaRemainingAtFetch: null,
-      fetchClientTs: null,
-      lastEtag: null,
-      pollTimer: null
+      chartTab: "loss"
     };
 
     function cleanPlaceholder(val, fallback = "") {
@@ -434,7 +533,7 @@
 
     function saveConfig(cfg) {
       state.cfg = cfg;
-      state.lastEtag = null;
+      state.etags = { "4090": null, "a100": null };
       localStorage.setItem(LS_KEY, JSON.stringify(cfg));
     }
 
@@ -454,11 +553,83 @@
       return `${ss}초`;
     }
 
-    async function fetchFromRawRepo(repo, branch) {
-      const rawUrl = `https://raw.githubusercontent.com/${repo.trim()}/${encodeURIComponent(branch || "telemetry")}/gpu_telemetry.json?t=${Date.now()}`;
+    async function fetchFromRawRepo(repo, branch, fileName) {
+      const rawUrl = `https://raw.githubusercontent.com/${repo.trim()}/${encodeURIComponent(branch || "telemetry")}/${fileName}?t=${Date.now()}`;
       const res = await fetch(rawUrl, { cache: "no-store" });
       if (!res.ok) throw new Error(`데이터 조회 실패 (HTTP ${res.status})`);
       return await res.json();
+    }
+
+    async function fetchSingleServer(srvKey) {
+      const cfg = state.cfg;
+      const fileName = SERVERS[srvKey].file;
+      let payload = null;
+
+      if (cfg.mode === "repo") {
+        const repo = cfg.repo.trim();
+        const branch = cfg.branch || "telemetry";
+        const apiHeaders = { "Accept": "application/vnd.github+json" };
+        if (cfg.token) apiHeaders["Authorization"] = `Bearer ${cfg.token}`;
+        if (state.etags[srvKey]) apiHeaders["If-None-Match"] = state.etags[srvKey];
+
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${fileName}?ref=${encodeURIComponent(branch)}`;
+        const res = await fetch(apiUrl, { headers: apiHeaders, cache: "no-cache" });
+
+        if (res.status === 304 && state.payloads[srvKey]) {
+          return state.payloads[srvKey];
+        } else if (res.ok) {
+          const etag = res.headers.get("etag");
+          if (etag) state.etags[srvKey] = etag;
+          const meta = await res.json();
+          const bin = atob((meta.content || "").replace(/\s/g, ""));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        } else if (!cfg.token && (res.status === 403 || res.status === 429)) {
+          payload = await fetchFromRawRepo(repo, branch, fileName);
+        } else {
+          throw new Error(`${SERVERS[srvKey].label} 조회 오류 (HTTP ${res.status})`);
+        }
+      } else {
+        const gHeaders = { "Accept": "application/vnd.github+json" };
+        if (cfg.token) gHeaders["Authorization"] = `Bearer ${cfg.token}`;
+        const url = `https://api.github.com/gists/${cfg.gistId.trim()}`;
+        const res = await fetch(url, { headers: gHeaders, cache: "no-store" });
+        if (!res.ok) throw new Error(`Gist 조회 실패 (HTTP ${res.status})`);
+        const gist = await res.json();
+        const fileObj = (gist.files && (gist.files[fileName] || gist.files["gpu_telemetry.json"])) || null;
+        if (!fileObj) throw new Error(`Gist 내 ${fileName} 파일이 없습니다.`);
+        payload = JSON.parse(fileObj.content);
+      }
+
+      state.payloads[srvKey] = payload;
+      state.fetchMeta[srvKey] = {
+        hbTs: payload.heartbeat_ts || (Date.now() / 1000),
+        etaRem: payload.eta_remaining_sec,
+        clientTs: Date.now() / 1000
+      };
+      return payload;
+    }
+
+    function updateSwitcherBadges() {
+      [["4090", "pill4090", "sub4090", "1x 24GB"], ["a100", "pillA100", "subA100", "GPU #0 / 4x80GB"]].forEach(([k, pillId, subId, defSub]) => {
+        const p = state.payloads[k];
+        const pill = document.getElementById(pillId);
+        const sub = document.getElementById(subId);
+        if (!p) {
+          pill.textContent = "--";
+          pill.className = "srv-mini-pill";
+          sub.textContent = defSub;
+          return;
+        }
+        const st = (p.status || "IDLE").toUpperCase();
+        const pct = Number(p.progress_pct || 0).toFixed(1);
+        pill.textContent = st === "RUNNING" ? `${pct}%` : st;
+        pill.className = `srv-mini-pill ${st}`;
+        sub.textContent = `${p.experiment_name || defSub} · ETA ${p.eta_at || "--"}`;
+      });
+
+      document.getElementById("srvTab4090").classList.toggle("active", state.activeServer === "4090");
+      document.getElementById("srvTabA100").classList.toggle("active", state.activeServer === "a100");
     }
 
     async function fetchTelemetry() {
@@ -468,57 +639,35 @@
         return;
       }
 
-      try {
-        let payload = null;
-        if (cfg.mode === "repo") {
-          const repo = cfg.repo.trim();
-          const branch = cfg.branch || "telemetry";
-          const apiHeaders = { "Accept": "application/vnd.github+json" };
-          if (cfg.token) apiHeaders["Authorization"] = `Bearer ${cfg.token}`;
-          if (state.lastEtag) apiHeaders["If-None-Match"] = state.lastEtag;
+      const results = await Promise.allSettled([fetchSingleServer("4090"), fetchSingleServer("a100")]);
+      updateSwitcherBadges();
 
-          const apiUrl = `https://api.github.com/repos/${repo}/contents/gpu_telemetry.json?ref=${encodeURIComponent(branch)}`;
-          const res = await fetch(apiUrl, { headers: apiHeaders, cache: "no-cache" });
-
-          if (res.status === 304 && state.data) {
-            tickSecond();
-            return;
-          } else if (res.ok) {
-            const etag = res.headers.get("etag");
-            if (etag) state.lastEtag = etag;
-            const meta = await res.json();
-            const bin = atob((meta.content || "").replace(/\s/g, ""));
-            const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-            payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
-          } else if (!cfg.token && (res.status === 403 || res.status === 429)) {
-            // Seamless tokenless fallback when carrier shared IP hits GitHub API 60/hr limit
-            payload = await fetchFromRawRepo(repo, branch);
-          } else {
-            throw new Error(`GitHub 조회 오류 (HTTP ${res.status})`);
-          }
-        } else {
-          const gHeaders = { "Accept": "application/vnd.github+json" };
-          if (cfg.token) gHeaders["Authorization"] = `Bearer ${cfg.token}`;
-          const url = `https://api.github.com/gists/${cfg.gistId.trim()}`;
-          const res = await fetch(url, { headers: gHeaders, cache: "no-store" });
-          if (!res.ok) throw new Error(`Gist 조회 실패 (HTTP ${res.status})`);
-          const gist = await res.json();
-          const fileObj = (gist.files && (gist.files["gpu_telemetry.json"] || Object.values(gist.files)[0])) || null;
-          if (!fileObj) throw new Error("Gist 내 gpu_telemetry.json 파일이 없습니다.");
-          payload = JSON.parse(fileObj.content);
-        }
-
-        state.data = payload;
-        state.lastHeartbeatTs = payload.heartbeat_ts || (Date.now() / 1000);
-        state.etaRemainingAtFetch = payload.eta_remaining_sec;
-        state.fetchClientTs = Date.now() / 1000;
+      const activeIdx = state.activeServer === "4090" ? 0 : 1;
+      const activeRes = results[activeIdx];
+      if (activeRes.status === "fulfilled" && state.payloads[state.activeServer]) {
+        state.data = state.payloads[state.activeServer];
         document.getElementById("authError").textContent = "";
         closeModal();
         renderDashboard();
-      } catch (err) {
+      } else if (activeRes.status === "rejected") {
+        const msg = activeRes.reason ? activeRes.reason.message : "연결 실패";
         document.getElementById("hbDot").className = "hb-dot dead";
-        document.getElementById("hbText").textContent = `조회 오류: ${err.message}`;
-        document.getElementById("authError").textContent = err.message;
+        document.getElementById("hbText").textContent = `조회 오류: ${msg}`;
+      }
+    }
+
+    function switchServer(srvKey) {
+      state.activeServer = srvKey;
+      localStorage.setItem(LS_SRV_KEY, srvKey);
+      if (history.replaceState) {
+        history.replaceState(null, "", `#server=${srvKey}`);
+      }
+      updateSwitcherBadges();
+      if (state.payloads[srvKey]) {
+        state.data = state.payloads[srvKey];
+        renderDashboard();
+      } else {
+        fetchTelemetry();
       }
     }
 
@@ -541,7 +690,7 @@
       fill.style.width = `${pct}%`;
       fill.className = `progress-fill ${st}`;
 
-      let epStr = `Epoch ${d.epoch ?? 0}/${d.total_epochs ?? 0}`;
+      let epStr = d.total_epochs ? `Epoch ${d.epoch ?? 0}/${d.total_epochs}` : (st === "DONE" ? "전체 완료" : "실행 중");
       if (d.total_steps) epStr += ` · Step ${Number(d.step || 0).toLocaleString()}/${Number(d.total_steps).toLocaleString()}`;
       document.getElementById("epStepText").textContent = epStr;
 
@@ -549,15 +698,24 @@
       document.getElementById("elapsedText").textContent = `경과: ${d.elapsed_str || "--"}`;
       document.getElementById("startedAtText").textContent = `시작: ${(d.started_at || "-").slice(5, 16)}`;
 
-      // Pipeline banner
+      // Pipeline banner + completed phases
       const pipe = d.pipeline || {};
       const pipeBox = document.getElementById("pipelineBox");
+      const phaseList = document.getElementById("phaseList");
+      phaseList.innerHTML = "";
       if (pipe.enabled) {
         pipeBox.classList.add("active");
         const ovPct = Number(pipe.overall_pct || 0);
         document.getElementById("pipeTitle").textContent = pipe.name || "전체 파이프라인";
         document.getElementById("pipeMeta").textContent = `${ovPct.toFixed(1)}% (${pipe.done_stages}/${pipe.total_stages} · 종료 ${pipe.overall_eta_at || "--"})`;
         document.getElementById("pipeFill").style.width = `${Math.min(100, ovPct)}%`;
+        const phases = pipe.completed_phases || [];
+        phases.slice(-4).forEach((ph) => {
+          const div = document.createElement("div");
+          div.className = "phase-item";
+          div.textContent = `✓ ${ph}`;
+          phaseList.appendChild(div);
+        });
       } else {
         pipeBox.classList.remove("active");
       }
@@ -571,27 +729,55 @@
         errCard.classList.remove("active");
       }
 
+      // 4-Slot Multi-GPU Card (shown for A100 4x80GB)
+      const gpusAll = d.gpus_all || [];
+      const multiCard = document.getElementById("multiGpuCard");
+      const slotGrid = document.getElementById("slotGrid");
+      slotGrid.innerHTML = "";
+      if (gpusAll.length > 1) {
+        multiCard.classList.add("active");
+        const idleCnt = gpusAll.filter((x) => !x.busy).length;
+        document.getElementById("multiGpuSub").textContent = `총 ${gpusAll.length}개 중 유휴 ${idleCnt}개`;
+        gpusAll.forEach((gi) => {
+          const box = document.createElement("div");
+          box.className = `slot-box${gi.is_target_gpu ? " mine" : ""}`;
+          const tagCls = gi.is_target_gpu ? "mine" : (gi.busy ? "other" : "idle");
+          const tagTxt = gi.is_target_gpu ? "🎯 내 학습" : (gi.busy ? "타 작업 중" : "🟢 유휴");
+          box.innerHTML = `
+            <div class="slot-head">
+              <span>GPU #${gi.index}</span>
+              <span class="slot-tag ${tagCls}">${tagTxt}</span>
+            </div>
+            <div class="slot-meta">사용률 ${gi.util_pct}% · VRAM ${gi.vram_used_gb}/${gi.vram_total_gb}G · ${gi.temp_c}°C</div>
+          `;
+          slotGrid.appendChild(box);
+        });
+      } else {
+        multiCard.classList.remove("active");
+      }
+
       // Activity / GPU Interference Detector
       const act = d.activity || {};
       const actEl = document.getElementById("activityAlert");
+      const srvLabel = SERVERS[state.activeServer].label;
       if (act.gpu_conflict) {
         actEl.className = "activity-alert conflict active";
-        actEl.textContent = `⚠️ 다중 GPU 작업 감지: 독립 GPU 프로세스 ${act.independent_gpu_jobs}개 동시 실행 중 (VRAM 간섭 주의)`;
+        actEl.textContent = `⚠️ ${srvLabel} 학습 슬롯 중복 감지: 동일 GPU에 독립 프로세스 ${act.independent_gpu_jobs}개 동시 실행 중`;
       } else if (act.viewer_active) {
         const parts = [];
-        if (act.anydesk_active) parts.push("AnyDesk 원격화면");
+        if (act.anydesk_active) parts.push("원격 데스크톱");
         if (act.remote_ssh_sessions > 0) parts.push(`SSH 터미널 ${act.remote_ssh_sessions}개`);
         actEl.className = "activity-alert active";
-        actEl.textContent = `👀 현재 4090 PC 접속 감지: ${parts.join(" · ")} 활성 중`;
+        actEl.textContent = `👀 현재 ${srvLabel} 접속 감지: ${parts.join(" · ")} 활성 중`;
       } else {
         actEl.className = "activity-alert";
       }
 
-      // GPU Gauges
+      // Target GPU Gauges
       const g = d.gpu || {};
       if (g.available) {
         document.getElementById("gpuName").textContent = g.name || "GPU";
-        document.getElementById("gpuFan").textContent = `Fan ${g.fan_pct ?? "--"}%`;
+        document.getElementById("gpuFan").textContent = g.fan_pct != null ? `Fan ${g.fan_pct}%` : "서버 쿨링";
         document.getElementById("gpuUtil").textContent = `${g.util_pct}%`;
         document.getElementById("gpuUtilBar").style.width = `${Math.min(100, g.util_pct)}%`;
 
@@ -645,7 +831,7 @@
       const rawSeries = d ? (isLoss ? (d.loss_history || []) : (d.val_history || [])) : [];
       const pts = rawSeries
         .map((p, idx) => ({
-          xLabel: isLoss ? `s${p.step ?? idx + 1}` : (p.label || `ep${p.epoch ?? idx + 1}`),
+          xLabel: p.label || (isLoss ? `s${p.step ?? idx + 1}` : `ep${p.epoch ?? idx + 1}`),
           y: Number(isLoss ? p.loss : p.val_error)
         }))
         .filter((p) => !isNaN(p.y));
@@ -666,7 +852,6 @@
       if (maxY - minY < 1e-6) { minY -= 0.1; maxY += 0.1; }
       const spanY = maxY - minY;
 
-      // Grid lines
       ctx.strokeStyle = "rgba(148, 163, 184, 0.13)";
       ctx.lineWidth = 1;
       ctx.fillStyle = "#64748b";
@@ -693,7 +878,6 @@
       grad.addColorStop(0, isLoss ? "rgba(56, 189, 248, 0.30)" : "rgba(16, 185, 129, 0.30)");
       grad.addColorStop(1, "rgba(15, 23, 42, 0.0)");
 
-      // Area fill
       ctx.beginPath();
       pts.forEach((_, i) => {
         const [x, y] = toXY(i);
@@ -707,7 +891,6 @@
         ctx.fill();
       }
 
-      // Line stroke
       ctx.beginPath();
       pts.forEach((_, i) => {
         const [x, y] = toXY(i);
@@ -718,14 +901,12 @@
       ctx.lineJoin = "round";
       ctx.stroke();
 
-      // Latest point highlight
       const [lx, ly] = toXY(pts.length - 1);
       ctx.beginPath();
       ctx.arc(lx, ly, 3.8, 0, Math.PI * 2);
       ctx.fillStyle = strokeCol;
       ctx.fill();
 
-      // X-axis first/last labels
       ctx.fillStyle = "#64748b";
       ctx.textAlign = "left";
       ctx.fillText(pts[0].xLabel, padL, h - 5);
@@ -735,19 +916,21 @@
 
     function tickSecond() {
       const nowSec = Date.now() / 1000;
-      if (state.lastHeartbeatTs) {
-        const age = Math.max(0, Math.round(nowSec - state.lastHeartbeatTs));
+      const meta = state.fetchMeta[state.activeServer] || {};
+      if (meta.hbTs) {
+        const age = Math.max(0, Math.round(nowSec - meta.hbTs));
         const dot = document.getElementById("hbDot");
         const txt = document.getElementById("hbText");
+        const srvLabel = SERVERS[state.activeServer].label;
         if (age > 120) {
           dot.className = "hb-dot dead";
-          txt.textContent = `멈춤 주의 · 마지막 업데이트 ${age}초 전`;
+          txt.textContent = `${srvLabel} 지연 주의 · ${age}초 전`;
         } else if (age > 55) {
           dot.className = "hb-dot warn";
-          txt.textContent = `지연 · 마지막 업데이트 ${age}초 전`;
+          txt.textContent = `${srvLabel} 업데이트 · ${age}초 전`;
         } else {
           dot.className = "hb-dot";
-          txt.textContent = `LIVE · 마지막 업데이트 ${age}초 전`;
+          txt.textContent = `LIVE (${srvLabel}) · ${age}초 전`;
         }
       }
       if (state.data) {
@@ -756,9 +939,11 @@
           document.getElementById("remTimeText").textContent = "완료됨";
         } else if (st === "FAILED") {
           document.getElementById("remTimeText").textContent = "오류 중단";
-        } else if (state.etaRemainingAtFetch != null && state.fetchClientTs != null) {
-          const rem = Math.max(0, state.etaRemainingAtFetch - (nowSec - state.fetchClientTs));
+        } else if (meta.etaRem != null && meta.clientTs != null) {
+          const rem = Math.max(0, meta.etaRem - (nowSec - meta.clientTs));
           document.getElementById("remTimeText").textContent = fmtCountdown(rem);
+        } else {
+          document.getElementById("remTimeText").textContent = state.data.eta_remaining_str || "--";
         }
       }
     }
@@ -771,7 +956,7 @@
     }
 
     function openModal() {
-      document.getElementById("cfgMode").value = state.cfg.mode || "gist";
+      document.getElementById("cfgMode").value = state.cfg.mode || "repo";
       document.getElementById("cfgGistId").value = state.cfg.gistId || "";
       document.getElementById("cfgRepo").value = state.cfg.repo || "";
       document.getElementById("cfgBranch").value = state.cfg.branch || "telemetry";
@@ -784,6 +969,8 @@
       document.getElementById("authModal").classList.remove("open");
     }
 
+    document.getElementById("srvTab4090").addEventListener("click", () => switchServer("4090"));
+    document.getElementById("srvTabA100").addEventListener("click", () => switchServer("a100"));
     document.getElementById("cfgMode").addEventListener("change", syncModalFields);
     document.getElementById("settingsBtn").addEventListener("click", openModal);
     document.getElementById("refreshBtn").addEventListener("click", () => fetchTelemetry());
@@ -829,6 +1016,7 @@
       if (!document.hidden && hasValidConfig(state.cfg)) fetchTelemetry();
     });
 
+    updateSwitcherBadges();
     setInterval(tickSecond, 1000);
     setInterval(() => {
       if (!document.hidden && hasValidConfig(state.cfg)) fetchTelemetry();
