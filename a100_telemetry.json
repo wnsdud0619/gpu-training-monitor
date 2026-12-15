@@ -2,11 +2,11 @@
   "schema_version": 1,
   "server_id": "a100",
   "server_label": "NVIDIA A100 Server (GPU #0 / 4x 80GB)",
-  "heartbeat_ts": 1797352473.4,
-  "heartbeat_iso": "2026-12-16T01:34:33+09:00",
-  "heartbeat_display": "12/16 01:34:33",
+  "heartbeat_ts": 1797352493.39,
+  "heartbeat_iso": "2026-12-16T01:34:53+09:00",
+  "heartbeat_display": "12/16 01:34:53",
   "experiment_name": "DriveCalib_ITSC2027_1xA100",
-  "stage": "Training std_r1: std_r1_dc Ep 5/20 [440/490] loss=0.595 aug=0.47",
+  "stage": "Training std_r1: std_r1_dc Ep 6/20 [1/490] loss=0.541 aug=0.45",
   "config": {
     "target_gpu": 0,
     "total_gpus": 4,
@@ -14,16 +14,16 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-15 19:04:07",
-  "updated_at": "2026-12-16 01:34:25",
-  "epoch": 5,
+  "updated_at": "2026-12-16 01:34:45",
+  "epoch": 6,
   "total_epochs": 20,
-  "step": 440,
+  "step": 1,
   "total_steps": 490,
-  "progress_pct": 72.87,
-  "elapsed_sec": 23426.4,
+  "progress_pct": 72.94,
+  "elapsed_sec": 23446.4,
   "elapsed_str": "6시간 30분",
-  "eta_remaining_sec": 8721.8,
-  "eta_remaining_str": "2시간 25분",
+  "eta_remaining_sec": 8698.4,
+  "eta_remaining_str": "2시간 24분",
   "eta_at": "12/16 03:59",
   "eta_full": "12/16 03:59",
   "pipeline": {
@@ -31,7 +31,7 @@
     "name": "ITSC 2027 전체 파이프라인 (DriveCalib 학습 + 6대 자율주행 실험 + Figure)",
     "done_stages": 10,
     "total_stages": 11,
-    "overall_pct": 72.87,
+    "overall_pct": 72.94,
     "overall_eta_at": "12/16 03:59",
     "completed_phases": [
       "[2026-12-15 19:04:09] Phase 0: Single-A100 isolation, Triton correlation, Mask R-CNN v2 & KITTI 3D tracklets verified",
@@ -52,7 +52,7 @@
     "Val_Et_cm": 0.738,
     "Val_Er_deg": 0.0614,
     "aug_p": 0.48,
-    "Live_Loss": 0.595
+    "Live_Loss": 0.541
   },
   "loss_history": [
     {
@@ -68,10 +68,10 @@
       "loss": 0.6207
     },
     {
-      "step": 5,
-      "epoch": 5,
-      "label": "std_r1:E5*",
-      "loss": 0.595
+      "step": 6,
+      "epoch": 6,
+      "label": "std_r1:E6*",
+      "loss": 0.541
     }
   ],
   "val_history": [
@@ -87,7 +87,6 @@
     }
   ],
   "recent_logs": [
-    "  Ep 05/24 (152.0s) | Loss=0.6499 | aug_p=0.54",
     "  Ep 06/24 (149.8s) | Loss=0.4168 | aug_p=0.53",
     "  Ep 07/24 (150.6s) | Loss=0.1941 | aug_p=0.51",
     "  Ep 08/24 (181.3s) | Loss=0.0069 | aug_p=0.49 | Monitor(rawBN): Et=1.106cm Er=0.0975deg",
@@ -116,23 +115,24 @@
     "  Ep 01/20 (206.3s) | Loss=2.2997 | aug_p=0.50 | Monitor(rawBN): Et=0.754cm Er=0.0635deg",
     "  Ep 02/20 (177.8s) | Loss=1.1255 | aug_p=0.50",
     "  Ep 03/20 (179.3s) | Loss=0.8433 | aug_p=0.49",
-    "  Ep 04/20 (209.6s) | Loss=0.6207 | aug_p=0.48 | Monitor(rawBN): Et=0.738cm Er=0.0614deg"
+    "  Ep 04/20 (209.6s) | Loss=0.6207 | aug_p=0.48 | Monitor(rawBN): Et=0.738cm Er=0.0614deg",
+    "  Ep 05/20 (176.8s) | Loss=0.4320 | aug_p=0.47"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "index": 0,
     "name": "A100 80GB PCIe (GPU #0 / 4개 중 1개 사용)",
-    "util_pct": 97.0,
+    "util_pct": 93.0,
     "vram_used_mib": 13603,
     "vram_total_mib": 81920,
     "vram_used_gb": 13.28,
     "vram_total_gb": 80.0,
     "vram_pct": 16.6,
     "temp_c": 59,
-    "power_w": 252,
+    "power_w": 234,
     "power_limit_w": 300,
-    "power_pct": 83.9,
+    "power_pct": 78.0,
     "fan_pct": null,
     "is_target_gpu": true,
     "busy": true,
@@ -143,16 +143,16 @@
       "available": true,
       "index": 0,
       "name": "A100 80GB PCIe",
-      "util_pct": 97.0,
+      "util_pct": 93.0,
       "vram_used_mib": 13603,
       "vram_total_mib": 81920,
       "vram_used_gb": 13.28,
       "vram_total_gb": 80.0,
       "vram_pct": 16.6,
       "temp_c": 59,
-      "power_w": 252,
+      "power_w": 234,
       "power_limit_w": 300,
-      "power_pct": 83.9,
+      "power_pct": 78.0,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -171,7 +171,7 @@
       "temp_c": 34,
       "power_w": 45,
       "power_limit_w": 300,
-      "power_pct": 14.9,
+      "power_pct": 14.8,
       "fan_pct": null,
       "is_target_gpu": false,
       "busy": false,
