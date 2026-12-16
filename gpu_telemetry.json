@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797452885.86,
-  "heartbeat_iso": "2026-12-17T05:28:05+09:00",
-  "heartbeat_display": "12/17 05:28:05",
+  "heartbeat_ts": 1797452905.86,
+  "heartbeat_iso": "2026-12-17T05:28:25+09:00",
+  "heartbeat_display": "12/17 05:28:25",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Completed 12/51] p32_da2_midas_best_s44 -> NYU Dc=15.70, BF1=0.5492",
+  "stage": "[Run 13/51] p32_da2_hu2019_best_s42 (ep 1/12, step 10/16488)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,26 +13,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-17 05:28:02",
-  "epoch": 12,
+  "updated_at": "2026-12-17 05:28:25",
+  "epoch": 13,
   "total_epochs": 51,
-  "step": 76200,
+  "step": 76208,
   "total_steps": 773900,
   "progress_pct": 9.85,
-  "elapsed_sec": 73802.5,
+  "elapsed_sec": 73825.0,
   "elapsed_str": "20h 30m",
   "eta_remaining_sec": 721097.9,
   "eta_remaining_str": "200h 18m",
   "eta_at": "12/25 13:46",
-  "eta_full": "2026-12-25 13:46:20",
+  "eta_full": "2026-12-25 13:46:43",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.414,
-    "run_idx": 12.0,
-    "sub_step": 16474.0,
-    "sec_per_step": 0.713,
+    "train_loss": 4.349,
+    "run_idx": 13.0,
+    "sub_step": 10.0,
+    "sec_per_step": 2.116,
     "val_error": 15.697726,
     "val_bf1_2px": 0.5718,
     "val_dbe_comp": 14.92,
@@ -1004,18 +1004,6 @@
     {
       "step": 75807,
       "epoch": 12,
-      "loss": 1.2492,
-      "ts": 1797451789.36
-    },
-    {
-      "step": 75807,
-      "epoch": 12,
-      "loss": 1.303,
-      "ts": 1797451799.37
-    },
-    {
-      "step": 75807,
-      "epoch": 12,
       "loss": 1.3204,
       "ts": 1797451809.37
     },
@@ -1120,6 +1108,18 @@
       "epoch": 12,
       "loss": 1.414,
       "ts": 1797451979.51
+    },
+    {
+      "step": 76200,
+      "epoch": 13,
+      "loss": 4.5086,
+      "ts": 1797452892.86
+    },
+    {
+      "step": 76208,
+      "epoch": 13,
+      "loss": 4.349,
+      "ts": 1797452902.87
     }
   ],
   "val_history": [
@@ -1248,7 +1248,6 @@
     }
   ],
   "recent_logs": [
-    "Mode: online_eval | Original: 654 | Filtered: 654",
     "==> [TRAIN 1/51] p32_val_midas_w025_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_midas_w025_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
     "  ck = torch.load(ckpt_path, map_location='cpu')",
@@ -1277,27 +1276,28 @@
     "==> [TRAIN 11/51] p32_da2_midas_best_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_midas_best_s43 --out_root ~/Documents/AdaBins/novelty_v2/ru",
     "==> [FULL DONE 11/51] p32_da2_midas_best_s43: NYU(TTA) d1=0.9841 Dc=15.40 BF1=0.5489 N=34.41 Fo=28.36% | iBims d1=0.8956 Da=2.154 Dc=10.92 PE=1.661 N=22.51",
     "==> [TRAIN 12/51] p32_da2_midas_best_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_midas_best_s44 --out_root ~/Documents/AdaBins/novelty_v2/ru",
-    "==> [FULL DONE 12/51] p32_da2_midas_best_s44: NYU(TTA) d1=0.9839 Dc=15.70 BF1=0.5492 N=34.41 Fo=28.33% | iBims d1=0.9070 Da=2.165 Dc=11.44 PE=1.682 N=22.52"
+    "==> [FULL DONE 12/51] p32_da2_midas_best_s44: NYU(TTA) d1=0.9839 Dc=15.70 BF1=0.5492 N=34.41 Fo=28.33% | iBims d1=0.9070 Da=2.165 Dc=11.44 PE=1.682 N=22.52",
+    "==> [TRAIN 13/51] p32_da2_hu2019_best_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_hu2019_best_s42 --out_root ~/Documents/AdaBins/novelty_v2/"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 739,
+    "util_pct": 95.0,
+    "vram_used_mib": 14915,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.72,
+    "vram_used_gb": 14.57,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.0,
-    "temp_c": 35,
-    "power_w": 26,
+    "vram_pct": 60.7,
+    "temp_c": 55,
+    "power_w": 350,
     "power_limit_w": 380,
-    "power_pct": 6.9,
+    "power_pct": 92.2,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
