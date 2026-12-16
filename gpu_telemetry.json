@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797387204.12,
-  "heartbeat_iso": "2026-12-16T11:13:24+09:00",
-  "heartbeat_display": "12/16 11:13:24",
+  "heartbeat_ts": 1797387224.12,
+  "heartbeat_iso": "2026-12-16T11:13:44+09:00",
+  "heartbeat_display": "12/16 11:13:44",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 2/51] p32_val_midas_w050_s42 (ep 4/4, step 5483/5496)",
+  "stage": "[Run 3/51] p32_val_midas_w100_s42 (ep 1/4, step 0/5496)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,29 +13,29 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-16 11:13:19",
-  "epoch": 2,
+  "updated_at": "2026-12-16 11:13:35",
+  "epoch": 3,
   "total_epochs": 51,
-  "step": 8077,
+  "step": 8200,
   "total_steps": 773900,
-  "progress_pct": 1.04,
-  "elapsed_sec": 8118.9,
+  "progress_pct": 1.06,
+  "elapsed_sec": 8134.9,
   "elapsed_str": "2h 15m",
-  "eta_remaining_sec": 765957.0,
-  "eta_remaining_str": "212h 45m",
-  "eta_at": "12/25 07:59",
-  "eta_full": "2026-12-25 07:59:16",
+  "eta_remaining_sec": 765594.0,
+  "eta_remaining_str": "212h 39m",
+  "eta_at": "12/25 07:53",
+  "eta_full": "2026-12-25 07:53:29",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.5069,
-    "run_idx": 2.0,
-    "sub_step": 5483.0,
-    "sec_per_step": 0.709,
-    "val_error": 16.204088,
-    "val_bf1_2px": 0.5692,
-    "val_dbe_comp": 16.2
+    "train_loss": 4.0652,
+    "run_idx": 3.0,
+    "sub_step": 0.0,
+    "sec_per_step": 4.269,
+    "val_error": 17.062389,
+    "val_bf1_2px": 0.5668,
+    "val_dbe_comp": 17.06
   },
   "loss_history": [
     {
@@ -999,12 +999,6 @@
       "ts": 1797380902.23
     },
     {
-      "step": 8002,
-      "epoch": 2,
-      "loss": 1.3666,
-      "ts": 1797386896.42
-    },
-    {
       "step": 8009,
       "epoch": 2,
       "loss": 1.4968,
@@ -1117,6 +1111,12 @@
       "epoch": 2,
       "loss": 1.5069,
       "ts": 1797387086.56
+    },
+    {
+      "step": 8200,
+      "epoch": 3,
+      "loss": 4.0652,
+      "ts": 1797387215.25
     }
   ],
   "val_history": [
@@ -1129,6 +1129,16 @@
         "val_dbe_comp": 16.2
       },
       "ts": 1797383153.69
+    },
+    {
+      "epoch": 2,
+      "step": 8200,
+      "val_error": 17.062389,
+      "metrics": {
+        "val_bf1_2px": 0.5668,
+        "val_dbe_comp": 17.06
+      },
+      "ts": 1797387205.24
     }
   ],
   "recent_logs": [
@@ -1140,27 +1150,29 @@
     "==> [VAL DONE 1/51] p32_val_midas_w025_s42 (w=0.25): Val(TTA) d1=0.9851 Dc=16.20 BF1=0.5692 Fo=29.76% TNorm=11.45",
     "==> [TRAIN 2/51] p32_val_midas_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_midas_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
-    "  ck = torch.load(ckpt_path, map_location='cpu')"
+    "  ck = torch.load(ckpt_path, map_location='cpu')",
+    "==> [VAL DONE 2/51] p32_val_midas_w050_s42 (w=0.50): Val(TTA) d1=0.9850 Dc=17.06 BF1=0.5668 Fo=29.67% TNorm=11.39",
+    "==> [TRAIN 3/51] p32_val_midas_w100_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_midas_w100_s42 --out_root ~/Documents/AdaBins/novelty_v2/run"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 755,
+    "util_pct": 92.0,
+    "vram_used_mib": 14934,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.74,
+    "vram_used_gb": 14.58,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.1,
-    "temp_c": 45,
-    "power_w": 26,
+    "vram_pct": 60.8,
+    "temp_c": 62,
+    "power_w": 353,
     "power_limit_w": 380,
-    "power_pct": 6.8,
-    "fan_pct": 0
+    "power_pct": 92.8,
+    "fan_pct": 65
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
