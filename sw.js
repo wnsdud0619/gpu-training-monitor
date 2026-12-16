@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gpu-monitor-pwa-v5';
+const CACHE_NAME = 'gpu-monitor-pwa-v6';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
