@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797407124.52,
-  "heartbeat_iso": "2026-12-16T16:45:24+09:00",
-  "heartbeat_display": "12/16 16:45:24",
+  "heartbeat_ts": 1797407144.52,
+  "heartbeat_iso": "2026-12-16T16:45:44+09:00",
+  "heartbeat_display": "12/16 16:45:44",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 7/51] p32_val_egssi_w050_s42 (ep 4/4, step 5486/5496)",
+  "stage": "[Val Done 7/51] p32_val_egssi_w050_s42 -> Val BF1=0.5720, Dc=16.24",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,18 +13,18 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-16 16:45:14",
+  "updated_at": "2026-12-16 16:45:44",
   "epoch": 7,
   "total_epochs": 51,
-  "step": 28577,
+  "step": 28700,
   "total_steps": 773900,
-  "progress_pct": 3.69,
-  "elapsed_sec": 28033.6,
+  "progress_pct": 3.71,
+  "elapsed_sec": 28063.7,
   "elapsed_str": "7h 47m",
-  "eta_remaining_sec": 744558.2,
-  "eta_remaining_str": "206h 49m",
-  "eta_at": "12/25 07:34",
-  "eta_full": "2026-12-25 07:34:32",
+  "eta_remaining_sec": 744216.3,
+  "eta_remaining_str": "206h 43m",
+  "eta_at": "12/25 07:29",
+  "eta_full": "2026-12-25 07:29:20",
   "pipeline": {
     "enabled": false
   },
@@ -33,9 +33,9 @@
     "run_idx": 7.0,
     "sub_step": 5486.0,
     "sec_per_step": 0.68,
-    "val_error": 14.747325,
-    "val_bf1_2px": 0.5735,
-    "val_dbe_comp": 14.75
+    "val_error": 16.238133,
+    "val_bf1_2px": 0.572,
+    "val_dbe_comp": 16.24
   },
   "loss_history": [
     {
@@ -1179,6 +1179,16 @@
         "val_dbe_comp": 14.75
       },
       "ts": 1797403167.72
+    },
+    {
+      "epoch": 7,
+      "step": 28700,
+      "val_error": 16.238133,
+      "metrics": {
+        "val_bf1_2px": 0.572,
+        "val_dbe_comp": 16.24
+      },
+      "ts": 1797407142.72
     }
   ],
   "recent_logs": [
@@ -1200,7 +1210,9 @@
     "==> [VAL DONE 5/51] p32_val_hu2019_w100_s42 (w=1.00): Val(TTA) d1=0.9853 Dc=15.72 BF1=0.5713 Fo=29.08% TNorm=10.47",
     "==> [TRAIN 6/51] p32_val_hu2019_w200_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_hu2019_w200_s42 --out_root ~/Documents/AdaBins/novelty_v2/r",
     "==> [VAL DONE 6/51] p32_val_hu2019_w200_s42 (w=2.00): Val(TTA) d1=0.9850 Dc=14.75 BF1=0.5735 Fo=28.97% TNorm=9.90",
-    "==> [TRAIN 7/51] p32_val_egssi_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run"
+    "==> [TRAIN 7/51] p32_val_egssi_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
+    "==> [VAL DONE 7/51] p32_val_egssi_w050_s42 (w=0.50): Val(TTA) d1=0.9845 Dc=16.24 BF1=0.5720 Fo=29.38% TNorm=11.26",
+    "==> [TRAIN 8/51] p32_val_egssi_w100_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w100_s42 --out_root ~/Documents/AdaBins/novelty_v2/run"
   ],
   "error_traceback": null,
   "gpu": {
@@ -1212,11 +1224,11 @@
     "vram_used_gb": 0.75,
     "vram_total_gb": 24.0,
     "vram_pct": 3.1,
-    "temp_c": 46,
-    "power_w": 27,
+    "temp_c": 45,
+    "power_w": 26,
     "power_limit_w": 380,
-    "power_pct": 7.1,
-    "fan_pct": 63
+    "power_pct": 6.8,
+    "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
