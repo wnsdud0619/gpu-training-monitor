@@ -2,11 +2,11 @@
   "schema_version": 1,
   "server_id": "a100",
   "server_label": "NVIDIA A100 Server (GPU #0 / 4x 80GB)",
-  "heartbeat_ts": 1797397854.55,
-  "heartbeat_iso": "2026-12-16T14:10:54+09:00",
-  "heartbeat_display": "12/16 14:10:54",
+  "heartbeat_ts": 1797397874.91,
+  "heartbeat_iso": "2026-12-16T14:11:14+09:00",
+  "heartbeat_display": "12/16 14:11:14",
   "experiment_name": "ITSC2027_OptionB_Refinement_1xA100",
-  "stage": "Stage 2/2 (Bounded Multiplicative FiLM): std_r2_full_v2 Ep 2/8 [320/952] loss=1.477 aug=0.62",
+  "stage": "Stage 2/2 (Bounded Multiplicative FiLM): std_r2_full_v2 Ep 2/8 [400/952] loss=1.752 aug=0.62",
   "config": {
     "target_gpu": 0,
     "total_gpus": 4,
@@ -14,16 +14,16 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 13:06:29",
-  "updated_at": "2026-12-16 14:10:46",
+  "updated_at": "2026-12-16 14:11:08",
   "epoch": 2,
   "total_epochs": 8,
-  "step": 320,
+  "step": 400,
   "total_steps": 952,
-  "progress_pct": 41.91,
-  "elapsed_sec": 3865.6,
+  "progress_pct": 42.13,
+  "elapsed_sec": 3885.9,
   "elapsed_str": "1시간 04분",
-  "eta_remaining_sec": 5357.9,
-  "eta_remaining_str": "1시간 29분",
+  "eta_remaining_sec": 5337.7,
+  "eta_remaining_str": "1시간 28분",
   "eta_at": "12/16 15:40",
   "eta_full": "12/16 15:40",
   "pipeline": {
@@ -31,7 +31,7 @@
     "name": "ITSC 2027 전체 파이프라인 (DriveCalib 학습 + 6대 자율주행 실험 + Figure)",
     "done_stages": 2,
     "total_stages": 11,
-    "overall_pct": 41.91,
+    "overall_pct": 42.13,
     "overall_eta_at": "12/16 15:40",
     "completed_phases": [
       "[2026-12-16 13:06:32] Phase 0: Single-A100 GPU #0 isolation, legacy backward-compat & Bounded-FiLM B=1/B=4 verified",
@@ -44,7 +44,7 @@
     "Val_Et_cm": 0.855,
     "Val_Er_deg": 0.0766,
     "aug_p": 0.62,
-    "Live_Loss": 1.477
+    "Live_Loss": 1.752
   },
   "loss_history": [
     {
@@ -57,7 +57,7 @@
       "step": 2,
       "epoch": 2,
       "label": "std_r2_full_v2:E2*",
-      "loss": 1.477
+      "loss": 1.752
     }
   ],
   "val_history": [
@@ -110,10 +110,10 @@
     "vram_used_gb": 13.36,
     "vram_total_gb": 80.0,
     "vram_pct": 16.7,
-    "temp_c": 59,
-    "power_w": 244,
+    "temp_c": 58,
+    "power_w": 213,
     "power_limit_w": 300,
-    "power_pct": 81.4,
+    "power_pct": 71.0,
     "fan_pct": null,
     "is_target_gpu": true,
     "busy": true,
@@ -130,10 +130,10 @@
       "vram_used_gb": 13.36,
       "vram_total_gb": 80.0,
       "vram_pct": 16.7,
-      "temp_c": 59,
-      "power_w": 244,
+      "temp_c": 58,
+      "power_w": 213,
       "power_limit_w": 300,
-      "power_pct": 81.4,
+      "power_pct": 71.0,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
