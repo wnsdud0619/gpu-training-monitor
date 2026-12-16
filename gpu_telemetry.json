@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797440425.49,
-  "heartbeat_iso": "2026-12-17T02:00:25+09:00",
-  "heartbeat_display": "12/17 02:00:25",
+  "heartbeat_ts": 1797440445.5,
+  "heartbeat_iso": "2026-12-17T02:00:45+09:00",
+  "heartbeat_display": "12/17 02:00:45",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 12/51] p32_da2_midas_best_s44 (ep 1/12, step 335/16488)",
+  "stage": "[Run 12/51] p32_da2_midas_best_s44 (ep 1/12, step 360/16488)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,15 +13,15 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-17 02:00:20",
+  "updated_at": "2026-12-17 02:00:40",
   "epoch": 12,
   "total_epochs": 51,
-  "step": 63366,
+  "step": 63386,
   "total_steps": 773900,
   "progress_pct": 8.19,
-  "elapsed_sec": 61339.9,
+  "elapsed_sec": 61359.9,
   "elapsed_str": "17h 02m",
-  "eta_remaining_sec": 757126.7,
+  "eta_remaining_sec": 757106.7,
   "eta_remaining_str": "210h 18m",
   "eta_at": "12/25 20:19",
   "eta_full": "2026-12-25 20:19:06",
@@ -29,10 +29,10 @@
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 2.8998,
+    "train_loss": 2.622,
     "run_idx": 12.0,
-    "sub_step": 335.0,
-    "sec_per_step": 0.711,
+    "sub_step": 360.0,
+    "sec_per_step": 0.71,
     "val_error": 15.395391,
     "val_bf1_2px": 0.5718,
     "val_dbe_comp": 14.92,
@@ -1002,18 +1002,6 @@
       "ts": 1797380902.23
     },
     {
-      "step": 63152,
-      "epoch": 12,
-      "loss": 3.0997,
-      "ts": 1797440230.1
-    },
-    {
-      "step": 63164,
-      "epoch": 12,
-      "loss": 3.2825,
-      "ts": 1797440240.11
-    },
-    {
       "step": 63175,
       "epoch": 12,
       "loss": 3.1611,
@@ -1120,6 +1108,18 @@
       "epoch": 12,
       "loss": 2.8998,
       "ts": 1797440420.25
+    },
+    {
+      "step": 63374,
+      "epoch": 12,
+      "loss": 3.2607,
+      "ts": 1797440430.26
+    },
+    {
+      "step": 63386,
+      "epoch": 12,
+      "loss": 2.622,
+      "ts": 1797440440.27
     }
   ],
   "val_history": [
@@ -1272,16 +1272,16 @@
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 91.0,
+    "util_pct": 90.0,
     "vram_used_mib": 14919,
     "vram_total_mib": 24564,
     "vram_used_gb": 14.57,
     "vram_total_gb": 24.0,
     "vram_pct": 60.7,
-    "temp_c": 62,
+    "temp_c": 64,
     "power_w": 356,
     "power_limit_w": 380,
-    "power_pct": 93.7,
+    "power_pct": 93.6,
     "fan_pct": 71
   },
   "activity": {
