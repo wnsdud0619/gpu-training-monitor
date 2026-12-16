@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797465346.26,
-  "heartbeat_iso": "2026-12-17T08:55:46+09:00",
-  "heartbeat_display": "12/17 08:55:46",
+  "heartbeat_ts": 1797465366.25,
+  "heartbeat_iso": "2026-12-17T08:56:06+09:00",
+  "heartbeat_display": "12/17 08:56:06",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Eval 13/51] p32_da2_hu2019_best_s42: float32 NYU + iBims-1 + DIODE + SUN RGB-D",
+  "stage": "[Run 14/51] p32_da2_hu2019_best_s43 (ep 1/12, step 0/16488)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,32 +13,32 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-17 08:55:32",
-  "epoch": 13,
+  "updated_at": "2026-12-17 08:56:02",
+  "epoch": 14,
   "total_epochs": 51,
-  "step": 88514,
+  "step": 89300,
   "total_steps": 773900,
-  "progress_pct": 11.44,
-  "elapsed_sec": 86251.8,
-  "elapsed_str": "23h 57m",
-  "eta_remaining_sec": 681942.4,
-  "eta_remaining_str": "189h 25m",
-  "eta_at": "12/25 06:21",
-  "eta_full": "2026-12-25 06:21:14",
+  "progress_pct": 11.54,
+  "elapsed_sec": 86282.6,
+  "elapsed_str": "23h 58m",
+  "eta_remaining_sec": 711435.4,
+  "eta_remaining_str": "197h 37m",
+  "eta_at": "12/25 14:33",
+  "eta_full": "2026-12-25 14:33:18",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.5616,
-    "run_idx": 13.0,
-    "sub_step": 16471.0,
-    "sec_per_step": 0.698,
-    "val_error": 15.697726,
+    "train_loss": 4.6785,
+    "run_idx": 14.0,
+    "sub_step": 0.0,
+    "sec_per_step": 4.243,
+    "val_error": 14.891659,
     "val_bf1_2px": 0.5718,
     "val_dbe_comp": 14.92,
-    "nyu_bf1_2px": 0.5492,
-    "nyu_dbe_comp": 15.7,
-    "ibims_pe_plan": 1.682
+    "nyu_bf1_2px": 0.5487,
+    "nyu_dbe_comp": 14.89,
+    "ibims_pe_plan": 1.621
   },
   "loss_history": [
     {
@@ -1004,12 +1004,6 @@
     {
       "step": 88907,
       "epoch": 13,
-      "loss": 1.6751,
-      "ts": 1797464261.31
-    },
-    {
-      "step": 88907,
-      "epoch": 13,
       "loss": 1.8603,
       "ts": 1797464271.32
     },
@@ -1120,6 +1114,12 @@
       "epoch": 13,
       "loss": 1.5616,
       "ts": 1797464451.45
+    },
+    {
+      "step": 89300,
+      "epoch": 14,
+      "loss": 4.6785,
+      "ts": 1797465362.94
     }
   ],
   "val_history": [
@@ -1245,11 +1245,20 @@
         "ibims_pe_plan": 1.682
       },
       "ts": 1797452882.85
+    },
+    {
+      "epoch": 13,
+      "step": 89300,
+      "val_error": 14.891659,
+      "metrics": {
+        "nyu_bf1_2px": 0.5487,
+        "nyu_dbe_comp": 14.89,
+        "ibims_pe_plan": 1.621
+      },
+      "ts": 1797465352.93
     }
   ],
   "recent_logs": [
-    "==> [TRAIN 1/51] p32_val_midas_w025_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_midas_w025_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
-    "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
     "  ck = torch.load(ckpt_path, map_location='cpu')",
     "==> [VAL DONE 1/51] p32_val_midas_w025_s42 (w=0.25): Val(TTA) d1=0.9851 Dc=16.20 BF1=0.5692 Fo=29.76% TNorm=11.45",
     "==> [TRAIN 2/51] p32_val_midas_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_midas_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
@@ -1277,27 +1286,29 @@
     "==> [FULL DONE 11/51] p32_da2_midas_best_s43: NYU(TTA) d1=0.9841 Dc=15.40 BF1=0.5489 N=34.41 Fo=28.36% | iBims d1=0.8956 Da=2.154 Dc=10.92 PE=1.661 N=22.51",
     "==> [TRAIN 12/51] p32_da2_midas_best_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_midas_best_s44 --out_root ~/Documents/AdaBins/novelty_v2/ru",
     "==> [FULL DONE 12/51] p32_da2_midas_best_s44: NYU(TTA) d1=0.9839 Dc=15.70 BF1=0.5492 N=34.41 Fo=28.33% | iBims d1=0.9070 Da=2.165 Dc=11.44 PE=1.682 N=22.52",
-    "==> [TRAIN 13/51] p32_da2_hu2019_best_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_hu2019_best_s42 --out_root ~/Documents/AdaBins/novelty_v2/"
+    "==> [TRAIN 13/51] p32_da2_hu2019_best_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_hu2019_best_s42 --out_root ~/Documents/AdaBins/novelty_v2/",
+    "==> [FULL DONE 13/51] p32_da2_hu2019_best_s42: NYU(TTA) d1=0.9843 Dc=14.89 BF1=0.5487 N=33.95 Fo=27.66% | iBims d1=0.9022 Da=2.133 Dc=10.08 PE=1.621 N=21.74",
+    "==> [TRAIN 14/51] p32_da2_hu2019_best_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_da2_hu2019_best_s43 --out_root ~/Documents/AdaBins/novelty_v2/"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 3127,
+    "util_pct": 100.0,
+    "vram_used_mib": 14893,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.05,
+    "vram_used_gb": 14.54,
     "vram_total_gb": 24.0,
-    "vram_pct": 12.7,
-    "temp_c": 35,
-    "power_w": 26,
+    "vram_pct": 60.6,
+    "temp_c": 46,
+    "power_w": 349,
     "power_limit_w": 380,
-    "power_pct": 6.8,
+    "power_pct": 92.0,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
