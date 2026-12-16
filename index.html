@@ -19,6 +19,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #6366f1;
+      --purple: #a78bfa;
       --green: #10b981;
       --yellow: #f59e0b;
       --red: #ef4444;
@@ -33,7 +34,7 @@
       padding: env(safe-area-inset-top, 14px) 14px calc(env(safe-area-inset-bottom, 16px) + 20px);
       line-height: 1.45;
     }
-    .container { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .container { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 
     /* Top bar & Heartbeat */
     .topbar {
@@ -121,26 +122,27 @@
     .exp-stage { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .status-badge {
       font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px;
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
       background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .status-badge.DONE { background: rgba(16, 185, 129, 0.16); color: var(--green); border-color: rgba(16, 185, 129, 0.4); }
     .status-badge.FAILED { background: rgba(239, 68, 68, 0.18); color: var(--red); border-color: rgba(239, 68, 68, 0.45); }
+    .status-badge.IDLE { background: rgba(148, 163, 184, 0.14); color: var(--muted); border-color: rgba(148, 163, 184, 0.3); }
 
     /* Giant Progress Gauge */
     .big-pct-row {
       display: flex; align-items: baseline; justify-content: space-between;
-      margin-top: 16px; margin-bottom: 8px;
+      margin-top: 15px; margin-bottom: 8px; gap: 8px;
     }
     .big-pct {
-      font-size: 42px; font-weight: 800; letter-spacing: -1.2px;
+      font-size: 40px; font-weight: 800; letter-spacing: -1.2px;
       background: linear-gradient(90deg, #38bdf8, #34d399);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      line-height: 1;
+      line-height: 1; font-variant-numeric: tabular-nums;
     }
-    .ep-chip { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .ep-chip { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
     .progress-track {
-      width: 100%; height: 16px; background: #090d16; border-radius: 999px;
+      width: 100%; height: 15px; background: #090d16; border-radius: 999px;
       overflow: hidden; border: 1px solid #1e293b;
     }
     .progress-fill {
@@ -152,7 +154,7 @@
     .progress-fill.FAILED { background: linear-gradient(90deg, #b91c1c, #ef4444); }
 
     .eta-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 13px;
     }
     .eta-box {
       min-width: 0;
@@ -160,8 +162,8 @@
       border-radius: 13px; padding: 10px 12px;
     }
     .eta-label { font-size: 11.5px; color: var(--muted); }
-    .eta-val { font-size: 18px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .eta-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .eta-val { font-size: 17px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .eta-sub { font-size: 11px; color: var(--muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
 
     /* Optional Multi-Stage Pipeline Sub-banner */
     .pipeline-box {
@@ -178,12 +180,110 @@
     .phase-item {
       font-size: 11.2px; color: #94a3b8; background: rgba(9, 13, 22, 0.55);
       border: 1px solid rgba(30, 41, 59, 0.85); border-radius: 8px; padding: 4px 8px;
+      word-break: break-word;
     }
 
     /* Section Header */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 8px; }
     .sec-title { font-size: 14px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .sec-sub { font-size: 12px; color: var(--muted); }
+    .sec-sub { font-size: 12px; color: var(--muted); flex-shrink: 0; }
+
+    /* Multi-Job Per-GPU Progress & ETA Card */
+    .jobs-card { display: none; }
+    .jobs-card.active { display: block; }
+    .jobs-list { display: flex; flex-direction: column; gap: 10px; }
+    .job-card {
+      background: #0b111e; border: 1px solid #1e293b; border-radius: 14px; padding: 12px 13px;
+      cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .job-card:hover { border-color: rgba(56, 189, 248, 0.42); }
+    .job-card.selected {
+      border-color: rgba(56, 189, 248, 0.78);
+      background: linear-gradient(160deg, rgba(16, 33, 61, 0.9), rgba(11, 17, 30, 0.96));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 6px 18px rgba(2, 132, 199, 0.16);
+    }
+    .job-card.done-card { opacity: 0.76; }
+    .job-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .job-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .gpu-pill {
+      flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 7px;
+      background: rgba(56, 189, 248, 0.18); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+    .gpu-pill.g0 { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.38); }
+    .gpu-pill.g1 { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border-color: rgba(56, 189, 248, 0.38); }
+    .gpu-pill.g2 { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.38); }
+    .gpu-pill.g3 { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.38); }
+    .job-name {
+      font-size: 13.5px; font-weight: 700; color: #f1f5f9;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .job-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .job-pct { font-size: 15px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .job-pct.DONE { color: var(--green); }
+    .job-pct.FAILED { color: var(--red); }
+    .job-st-pill {
+      font-size: 10px; font-weight: 700; padding: 1.5px 6px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+    }
+    .job-st-pill.DONE { background: rgba(16, 185, 129, 0.16); color: var(--green); }
+    .job-st-pill.FAILED { background: rgba(239, 68, 68, 0.18); color: var(--red); }
+    .job-stage {
+      font-size: 11.5px; color: var(--muted); margin-top: 4px;
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+    }
+    .job-stage > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .job-bar-track {
+      height: 7px; background: #060910; border-radius: 999px; overflow: hidden;
+      border: 1px solid #1e293b; margin-top: 7px;
+    }
+    .job-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1 0%, #38bdf8 60%, #10b981 100%);
+      transition: width 0.5s ease;
+    }
+    .job-bar-fill.DONE { background: var(--green); }
+    .job-bar-fill.FAILED { background: var(--red); }
+    .job-bar-fill.indeterminate {
+      width: 38% !important;
+      background: linear-gradient(90deg, rgba(245,158,11,0.3), #f59e0b, rgba(245,158,11,0.3));
+      animation: slideBar 1.8s ease-in-out infinite;
+    }
+    @keyframes slideBar {
+      0% { transform: translateX(-80%); }
+      100% { transform: translateX(280%); }
+    }
+    .job-eta-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .job-eta-cell {
+      background: rgba(6, 9, 16, 0.7); border: 1px solid rgba(30, 41, 59, 0.9);
+      border-radius: 10px; padding: 6px 9px; min-width: 0;
+    }
+    .job-eta-lbl { font-size: 10.5px; color: var(--muted); }
+    .job-eta-val {
+      font-size: 13.5px; font-weight: 700; color: #f8fafc; margin-top: 1px;
+      font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .job-eta-val.rem-accent { color: #7dd3fc; }
+    .job-eta-sub {
+      font-size: 10.5px; color: var(--muted); margin-top: 1px; font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .job-metrics-strip {
+      margin-top: 7px; font-size: 11px; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .reset-sel-btn {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .inspect-banner {
+      display: none; font-size: 11.5px; color: #7dd3fc; margin-bottom: 8px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 9px; padding: 5px 10px; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .inspect-banner.active { display: flex; }
 
     /* GPU 2x2 Grid */
     .gpu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
@@ -193,7 +293,7 @@
     }
     .gpu-top { display: flex; justify-content: space-between; align-items: baseline; }
     .gpu-lbl { font-size: 11.5px; color: var(--muted); }
-    .gpu-num { font-size: 16.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .gpu-num { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .mini-track { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .mini-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.4s ease; }
     .mini-fill.good { background: var(--green); }
@@ -207,17 +307,27 @@
     .slot-box {
       min-width: 0;
       background: #0b111e; border: 1px solid #1e293b; border-radius: 13px; padding: 10px 11px;
+      cursor: pointer; transition: border-color 0.16s ease;
     }
     .slot-box.mine {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(155deg, rgba(14, 30, 56, 0.88), rgba(11, 17, 30, 0.95));
+      border-color: rgba(56, 189, 248, 0.48);
+      background: linear-gradient(155deg, rgba(14, 30, 56, 0.85), rgba(11, 17, 30, 0.95));
     }
+    .slot-box.selected { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
     .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
-    .slot-tag { font-size: 10.5px; padding: 1.5px 7px; border-radius: 999px; font-weight: 700; }
+    .slot-tag { font-size: 10px; padding: 1.5px 7px; border-radius: 999px; font-weight: 700; }
     .slot-tag.mine { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
     .slot-tag.idle { background: rgba(16, 185, 129, 0.16); color: var(--green); }
     .slot-tag.other { background: rgba(245, 158, 11, 0.18); color: var(--yellow); }
-    .slot-meta { font-size: 11.2px; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .slot-job {
+      font-size: 11.2px; color: #e2e8f0; font-weight: 600; margin-top: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .slot-eta {
+      font-size: 10.8px; color: #7dd3fc; margin-top: 2px; font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .slot-meta { font-size: 10.8px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
 
     /* Metrics Chips & Canvas Chart */
     .metric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -247,7 +357,7 @@
       color: #fca5a5; white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow-y: auto;
     }
 
-    /* Collapsible 30-Line Terminal Viewer */
+    /* Collapsible Terminal Viewer */
     details.log-details summary {
       list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
       font-size: 14px; font-weight: 700; color: #e2e8f0;
@@ -290,9 +400,7 @@
       background: #1e293b; color: #cbd5e1; border: none; padding: 11px 14px;
       border-radius: 11px; font-size: 13px; cursor: pointer;
     }
-    .toast {
-      font-size: 12px; color: var(--red); margin-top: 8px; min-height: 16px;
-    }
+    .toast { font-size: 12px; color: var(--red); margin-top: 8px; min-height: 16px; }
     .activity-alert {
       display: none; align-items: center; gap: 8px;
       padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 600;
@@ -332,14 +440,14 @@
           <span>🚀 A100 서버</span>
           <span class="srv-mini-pill" id="pillA100">--</span>
         </div>
-        <div class="srv-tab-sub" id="subA100">GPU #0 전용 (4x 80GB)</div>
+        <div class="srv-tab-sub" id="subA100">4x 80GB 멀티 GPU</div>
       </div>
     </div>
 
     <!-- Activity / Interference Alert Banner -->
     <div class="activity-alert" id="activityAlert"></div>
 
-    <!-- 1. Hero Progress + Countdown + ETA -->
+    <!-- 1. Hero Overall Progress + Countdown + ETA -->
     <div class="card hero-card">
       <div class="exp-header">
         <div>
@@ -359,12 +467,12 @@
 
       <div class="eta-grid">
         <div class="eta-box">
-          <div class="eta-label">남은 예상 시간</div>
+          <div class="eta-label" id="remTimeLabel">남은 예상 시간</div>
           <div class="eta-val" id="remTimeText">--</div>
           <div class="eta-sub" id="elapsedText">경과: --</div>
         </div>
         <div class="eta-box">
-          <div class="eta-label">예상 종료 시각 (ETA)</div>
+          <div class="eta-label" id="etaClockLabel">예상 종료 시각 (ETA)</div>
           <div class="eta-val" id="etaClockText">--</div>
           <div class="eta-sub" id="startedAtText">시작: --</div>
         </div>
@@ -383,22 +491,34 @@
       </div>
     </div>
 
+    <!-- 2. NEW: Multi-Job Per-GPU Progress & Individual ETA Card -->
+    <div class="card jobs-card" id="jobsCard">
+      <div class="sec-head">
+        <div class="sec-title">📋 작업별 진행률 · 남은 시간</div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="sec-sub" id="jobsSub">0개 작업</span>
+          <button class="reset-sel-btn" id="resetJobSelBtn" style="display:none;" type="button">전체 요약</button>
+        </div>
+      </div>
+      <div class="jobs-list" id="jobsList"></div>
+    </div>
+
     <!-- Error Traceback Alert (shown automatically if FAILED) -->
     <div class="card err-card" id="errCard">
       <div class="sec-title" style="color:#fca5a5;">🚨 학습 오류 트레이스백 감지</div>
       <pre class="err-pre" id="errPre"></pre>
     </div>
 
-    <!-- 2. 4-Slot Multi-GPU Occupancy Card (Shown automatically for 4x A100) -->
+    <!-- 3. 4-Slot Multi-GPU Occupancy Card (Shown automatically for 4x A100) -->
     <div class="card multi-gpu-card" id="multiGpuCard">
       <div class="sec-head">
-        <div class="sec-title">🧩 A100 4-GPU 슬롯 점유 현황 <span style="color:var(--green);font-size:12px;font-weight:600;">(1개만 격리 사용)</span></div>
+        <div class="sec-title">🧩 A100 4-GPU 슬롯 현황 <span id="multiGpuMode" style="color:var(--accent);font-size:12px;font-weight:600;"></span></div>
         <div class="sec-sub" id="multiGpuSub">4x 80GB</div>
       </div>
       <div class="slot-grid" id="slotGrid"></div>
     </div>
 
-    <!-- 3. Real-time Target GPU Status Card -->
+    <!-- 4. Real-time GPU Status Card -->
     <div class="card">
       <div class="sec-head">
         <div class="sec-title">⚡ GPU 실시간 상태 <span id="gpuName" style="color:var(--accent);font-weight:600;">RTX 4090</span></div>
@@ -424,8 +544,12 @@
       </div>
     </div>
 
-    <!-- 4. Real-time Loss & Validation Chart -->
+    <!-- 5. Real-time Loss & Validation Chart -->
     <div class="card">
+      <div class="inspect-banner" id="inspectBanner">
+        <span id="inspectBannerText">선택 작업 표시 중</span>
+        <button class="reset-sel-btn" id="inspectResetBtn" type="button">전체 보기</button>
+      </div>
       <div class="sec-head">
         <div class="sec-title">📈 실시간 학습 · 검증 그래프</div>
         <div class="chart-tabs">
@@ -439,11 +563,11 @@
       </div>
     </div>
 
-    <!-- 5. Collapsible Recent 30-Line Terminal Log Viewer -->
+    <!-- 6. Collapsible Recent Terminal Log Viewer -->
     <div class="card">
       <details class="log-details" id="logDetails">
         <summary>
-          <span>🖥 최근 터미널 로그 (마지막 30줄)</span>
+          <span id="logTitle">🖥 최근 터미널 로그 (마지막 30줄)</span>
           <span class="chev">▼ 펼치기</span>
         </summary>
         <div class="log-box" id="logBox">(수신된 로그 없음)</div>
@@ -519,9 +643,10 @@
       payloads: { "4090": null, "a100": null },
       etags: { "4090": null, "a100": null },
       fetchMeta: {
-        "4090": { hbTs: null, etaRem: null, clientTs: null },
-        "a100": { hbTs: null, etaRem: null, clientTs: null }
+        "4090": { hbTs: null, etaRem: null, elapsedSec: null, clientTs: null },
+        "a100": { hbTs: null, etaRem: null, elapsedSec: null, clientTs: null }
       },
+      selectedJobId: { "4090": null, "a100": null },
       data: null,
       chartTab: "loss"
     };
@@ -555,12 +680,22 @@
       return Boolean(cfg.gistId);
     }
 
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function fmtCountdown(sec) {
       if (sec == null || isNaN(sec) || sec < 0) return "--";
       const s = Math.max(0, Math.round(sec));
-      const h = Math.floor(s / 3600);
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
       const m = Math.floor((s % 3600) / 60);
       const ss = s % 60;
+      if (d > 0) return `${d}일 ${h}시간 ${String(m).padStart(2, "0")}분`;
       if (h > 0) return `${h}시간 ${String(m).padStart(2, "0")}분`;
       if (m > 0) return `${m}분 ${String(ss).padStart(2, "0")}초`;
       return `${ss}초`;
@@ -618,13 +753,14 @@
       state.fetchMeta[srvKey] = {
         hbTs: payload.heartbeat_ts || (Date.now() / 1000),
         etaRem: payload.eta_remaining_sec,
+        elapsedSec: payload.elapsed_sec,
         clientTs: Date.now() / 1000
       };
       return payload;
     }
 
     function updateSwitcherBadges() {
-      [["4090", "pill4090", "sub4090", "1x 24GB"], ["a100", "pillA100", "subA100", "GPU #0 / 4x80GB"]].forEach(([k, pillId, subId, defSub]) => {
+      [["4090", "pill4090", "sub4090", "1x 24GB"], ["a100", "pillA100", "subA100", "4x 80GB 멀티 GPU"]].forEach(([k, pillId, subId, defSub]) => {
         const p = state.payloads[k];
         const pill = document.getElementById(pillId);
         const sub = document.getElementById(subId);
@@ -636,9 +772,17 @@
         }
         const st = (p.status || "IDLE").toUpperCase();
         const pct = Number(p.progress_pct || 0).toFixed(1);
-        pill.textContent = st === "RUNNING" ? `${pct}%` : st;
-        pill.className = `srv-mini-pill ${st}`;
-        sub.textContent = `${p.experiment_name || defSub} · ETA ${p.eta_at || "--"}`;
+        const jobs = Array.isArray(p.jobs) ? p.jobs : [];
+        const runCnt = jobs.filter((j) => (j.status || "").toUpperCase() === "RUNNING").length;
+        if (runCnt > 1) {
+          pill.textContent = `${runCnt}작업 · ${pct}%`;
+          pill.className = "srv-mini-pill RUNNING";
+          sub.textContent = `${p.experiment_name || defSub} · 종료 ${p.eta_at || "--"}`;
+        } else {
+          pill.textContent = st === "RUNNING" ? `${pct}%` : st;
+          pill.className = `srv-mini-pill ${st}`;
+          sub.textContent = `${p.experiment_name || defSub} · ETA ${p.eta_at || "--"}`;
+        }
       });
 
       document.getElementById("srvTab4090").classList.toggle("active", state.activeServer === "4090");
@@ -684,16 +828,55 @@
       }
     }
 
+    function selectJob(jobId) {
+      const cur = state.selectedJobId[state.activeServer];
+      state.selectedJobId[state.activeServer] = (cur === jobId) ? null : jobId;
+      renderDashboard();
+    }
+
+    function getSelectedJob(d) {
+      const jobs = Array.isArray(d && d.jobs) ? d.jobs : [];
+      const selId = state.selectedJobId[state.activeServer];
+      if (!selId) return null;
+      const found = jobs.find((j) => j.job_id === selId) || null;
+      if (!found) state.selectedJobId[state.activeServer] = null;
+      return found;
+    }
+
+    function renderGpuCard(g) {
+      if (!g || !g.available) return;
+      document.getElementById("gpuName").textContent = g.name || "GPU";
+      document.getElementById("gpuFan").textContent = g.fan_pct != null ? `Fan ${g.fan_pct}%` : "서버 쿨링";
+      document.getElementById("gpuUtil").textContent = `${g.util_pct}%`;
+      document.getElementById("gpuUtilBar").style.width = `${Math.min(100, g.util_pct || 0)}%`;
+
+      document.getElementById("gpuVram").textContent = `${g.vram_used_gb} / ${g.vram_total_gb}G`;
+      document.getElementById("gpuVramBar").style.width = `${Math.min(100, g.vram_pct || 0)}%`;
+
+      const temp = Number(g.temp_c || 0);
+      document.getElementById("gpuTemp").textContent = `${temp}°C`;
+      const tBar = document.getElementById("gpuTempBar");
+      tBar.style.width = `${Math.min(100, temp)}%`;
+      tBar.className = `mini-fill ${temp >= 80 ? "hot" : (temp >= 70 ? "warn" : "good")}`;
+
+      document.getElementById("gpuPower").textContent = `${g.power_w} / ${g.power_limit_w}W`;
+      document.getElementById("gpuPowerBar").style.width = `${Math.min(100, g.power_pct || 0)}%`;
+    }
+
     function renderDashboard() {
       const d = state.data;
       if (!d) return;
+
+      const jobs = Array.isArray(d.jobs) ? d.jobs : [];
+      const runningJobs = jobs.filter((j) => (j.status || "").toUpperCase() === "RUNNING");
+      const selJob = getSelectedJob(d);
 
       const st = (d.status || "IDLE").toUpperCase();
       document.getElementById("expName").textContent = d.experiment_name || "Idle";
       document.getElementById("expStage").textContent = d.stage || "-";
 
       const badge = document.getElementById("statusBadge");
-      badge.textContent = st;
+      badge.textContent = runningJobs.length > 1 ? `RUNNING (${runningJobs.length}개)` : st;
       badge.className = `status-badge ${st}`;
 
       const pct = Math.max(0, Math.min(100, Number(d.progress_pct || 0)));
@@ -703,10 +886,17 @@
       fill.style.width = `${pct}%`;
       fill.className = `progress-fill ${st}`;
 
-      let epStr = d.total_epochs ? `Epoch ${d.epoch ?? 0}/${d.total_epochs}` : (st === "DONE" ? "전체 완료" : "실행 중");
-      if (d.total_steps) epStr += ` · Step ${Number(d.step || 0).toLocaleString()}/${Number(d.total_steps).toLocaleString()}`;
+      let epStr = "";
+      if (runningJobs.length > 1 && d.pipeline && d.pipeline.enabled) {
+        epStr = `전체 ${d.pipeline.done_stages ?? 0}/${d.pipeline.total_stages ?? 0} 완료 · ${runningJobs.length}개 동시 실행`;
+      } else {
+        epStr = d.total_epochs ? `Epoch ${d.epoch ?? 0}/${d.total_epochs}` : (st === "DONE" ? "전체 완료" : "실행 중");
+        if (d.total_steps) epStr += ` · Step ${Number(d.step || 0).toLocaleString()}/${Number(d.total_steps).toLocaleString()}`;
+      }
       document.getElementById("epStepText").textContent = epStr;
 
+      document.getElementById("remTimeLabel").textContent = runningJobs.length > 1 ? "전체 큐 남은 예상 시간" : "남은 예상 시간";
+      document.getElementById("etaClockLabel").textContent = runningJobs.length > 1 ? "전체 예상 종료 시각 (ETA)" : "예상 종료 시각 (ETA)";
       document.getElementById("etaClockText").textContent = d.eta_at || "--";
       document.getElementById("elapsedText").textContent = `경과: ${d.elapsed_str || "--"}`;
       document.getElementById("startedAtText").textContent = `시작: ${(d.started_at || "-").slice(5, 16)}`;
@@ -733,35 +923,125 @@
         pipeBox.classList.remove("active");
       }
 
+      // 2. Multi-Job Per-GPU Progress & Individual ETA Card
+      const jobsCard = document.getElementById("jobsCard");
+      const jobsList = document.getElementById("jobsList");
+      const resetSelBtn = document.getElementById("resetJobSelBtn");
+      jobsList.innerHTML = "";
+      if (jobs.length > 0) {
+        jobsCard.classList.add("active");
+        document.getElementById("jobsSub").textContent = `실행 중 ${runningJobs.length}개 / 총 ${jobs.length}개`;
+        resetSelBtn.style.display = selJob ? "inline-block" : "none";
+
+        jobs.forEach((jb) => {
+          const jst = (jb.status || "IDLE").toUpperCase();
+          const gIdx = (jb.gpu_indices && jb.gpu_indices.length) ? jb.gpu_indices[0] : 0;
+          const isSel = selJob && selJob.job_id === jb.job_id;
+          const hasPct = jb.progress_pct != null && !isNaN(Number(jb.progress_pct));
+          const jPct = hasPct ? Math.max(0, Math.min(100, Number(jb.progress_pct))) : 0;
+          const gs = jb.gpu_snapshot || null;
+          const gpuMini = gs
+            ? `SM ${gs.util_pct}% · ${gs.vram_used_gb}G · ${gs.temp_c}°C`
+            : (jb.group || "");
+
+          const card = document.createElement("div");
+          card.className = `job-card${isSel ? " selected" : ""}${jst === "DONE" ? " done-card" : ""}`;
+          card.addEventListener("click", () => selectJob(jb.job_id));
+
+          let barHtml = "";
+          if (jst === "RUNNING" && !hasPct) {
+            barHtml = `<div class="job-bar-track"><div class="job-bar-fill indeterminate"></div></div>`;
+          } else {
+            barHtml = `<div class="job-bar-track"><div class="job-bar-fill ${jst}" style="width:${jPct.toFixed(1)}%;"></div></div>`;
+          }
+
+          let metricsLine = "";
+          if (jb.metrics && Object.keys(jb.metrics).length > 0) {
+            const parts = Object.entries(jb.metrics).slice(0, 5).map(([k, v]) => `${k}=${typeof v === "number" ? Number(v).toFixed(4).replace(/\.?0+$/, "") : v}`);
+            metricsLine = `<div class="job-metrics-strip">${escHtml(parts.join(" · "))}</div>`;
+          }
+
+          card.innerHTML = `
+            <div class="job-top">
+              <div class="job-title-wrap">
+                <span class="gpu-pill g${gIdx % 4}">${escHtml(jb.gpu_label || ("GPU #" + gIdx))}</span>
+                <span class="job-name">${escHtml(jb.name)}</span>
+              </div>
+              <div class="job-right">
+                <span class="job-pct ${jst}">${hasPct ? jPct.toFixed(1) + "%" : (jst === "RUNNING" ? "진행 중" : jst)}</span>
+                <span class="job-st-pill ${jst}">${jst}</span>
+              </div>
+            </div>
+            <div class="job-stage">
+              <span>${escHtml(jb.stage || "-")}</span>
+              <span>${isSel ? "🔎 선택됨" : ""}</span>
+            </div>
+            ${barHtml}
+            <div class="job-eta-row">
+              <div class="job-eta-cell">
+                <div class="job-eta-lbl">남은 시간</div>
+                <div class="job-eta-val rem-accent" data-job-rem="${escHtml(jb.job_id)}">${escHtml(jb.eta_remaining_str || "--")}</div>
+                <div class="job-eta-sub" data-job-elap="${escHtml(jb.job_id)}">경과 ${escHtml(jb.elapsed_str || "--")}</div>
+              </div>
+              <div class="job-eta-cell">
+                <div class="job-eta-lbl">예상 종료 (ETA)</div>
+                <div class="job-eta-val">${escHtml(jb.eta_at || "--")}</div>
+                <div class="job-eta-sub">${escHtml(gpuMini)}</div>
+              </div>
+            </div>
+            ${metricsLine}
+          `;
+          jobsList.appendChild(card);
+        });
+      } else {
+        jobsCard.classList.remove("active");
+      }
+
       // Error traceback card
       const errCard = document.getElementById("errCard");
-      if (st === "FAILED" && d.error_traceback) {
+      const errSrc = (selJob && selJob.error_traceback) || d.error_traceback;
+      if ((st === "FAILED" || (selJob && selJob.status === "FAILED")) && errSrc) {
         errCard.classList.add("active");
-        document.getElementById("errPre").textContent = d.error_traceback;
+        document.getElementById("errPre").textContent = errSrc;
       } else {
         errCard.classList.remove("active");
       }
 
-      // 4-Slot Multi-GPU Card (shown for A100 4x80GB)
+      // 3. 4-Slot Multi-GPU Card (shown for 4x A100)
       const gpusAll = d.gpus_all || [];
       const multiCard = document.getElementById("multiGpuCard");
       const slotGrid = document.getElementById("slotGrid");
       slotGrid.innerHTML = "";
       if (gpusAll.length > 1) {
         multiCard.classList.add("active");
-        const idleCnt = gpusAll.filter((x) => !x.busy).length;
-        document.getElementById("multiGpuSub").textContent = `총 ${gpusAll.length}개 중 유휴 ${idleCnt}개`;
+        const busyCnt = gpusAll.filter((x) => x.busy).length;
+        const idleCnt = gpusAll.length - busyCnt;
+        document.getElementById("multiGpuMode").textContent = `(${gpusAll.length}개 중 ${busyCnt}개 가동)`;
+        document.getElementById("multiGpuSub").textContent = idleCnt > 0 ? `유휴 ${idleCnt}개` : "전 슬롯 가동";
         gpusAll.forEach((gi) => {
+          const isSelGpu = selJob && selJob.gpu_indices && selJob.gpu_indices.includes(gi.index);
           const box = document.createElement("div");
-          box.className = `slot-box${gi.is_target_gpu ? " mine" : ""}`;
+          box.className = `slot-box${gi.is_target_gpu ? " mine" : ""}${isSelGpu ? " selected" : ""}`;
+          if (gi.job_id) {
+            box.addEventListener("click", () => selectJob(gi.job_id));
+          }
           const tagCls = gi.is_target_gpu ? "mine" : (gi.busy ? "other" : "idle");
-          const tagTxt = gi.is_target_gpu ? "🎯 내 학습" : (gi.busy ? "타 작업 중" : "🟢 유휴");
+          const tagTxt = gi.is_target_gpu ? "🎯 작업 중" : (gi.busy ? "⚡ 사용 중" : "🟢 유휴");
+          const jobLine = gi.job_name
+            ? `<div class="slot-job">${escHtml(gi.job_name)}</div>`
+            : `<div class="slot-job" style="color:var(--muted);font-weight:400;">대기 중</div>`;
+          const pctPart = gi.job_pct != null ? `${Number(gi.job_pct).toFixed(1)}% · ` : "";
+          const etaLine = gi.job_eta_str
+            ? `<div class="slot-eta">${pctPart}남음 ${escHtml(gi.job_eta_str)}</div>`
+            : "";
           box.innerHTML = `
             <div class="slot-head">
               <span>GPU #${gi.index}</span>
               <span class="slot-tag ${tagCls}">${tagTxt}</span>
             </div>
-            <div class="slot-meta">사용률 ${gi.util_pct}% · VRAM ${gi.vram_used_gb}/${gi.vram_total_gb}G · ${gi.temp_c}°C</div>
+            ${jobLine}
+            ${etaLine}
+            <div class="slot-meta">SM ${gi.util_pct}% · ${gi.vram_used_gb}/${gi.vram_total_gb}G · ${gi.temp_c}°C</div>
           `;
           slotGrid.appendChild(box);
         });
@@ -774,8 +1054,9 @@
       const actEl = document.getElementById("activityAlert");
       const srvLabel = SERVERS[state.activeServer].label;
       if (act.gpu_conflict) {
+        const cg = Array.isArray(act.conflict_gpus) && act.conflict_gpus.length ? ` (GPU #${act.conflict_gpus.join(", #")})` : "";
         actEl.className = "activity-alert conflict active";
-        actEl.textContent = `⚠️ ${srvLabel} 학습 슬롯 중복 감지: 동일 GPU에 독립 프로세스 ${act.independent_gpu_jobs}개 동시 실행 중`;
+        actEl.textContent = `⚠️ ${srvLabel} GPU 슬롯 중복 감지${cg}: 동일 GPU에 독립 프로세스 ${act.independent_gpu_jobs}개 동시 실행 중`;
       } else if (act.viewer_active) {
         const parts = [];
         if (act.anydesk_active) parts.push("원격 데스크톱");
@@ -786,42 +1067,37 @@
         actEl.className = "activity-alert";
       }
 
-      // Target GPU Gauges
-      const g = d.gpu || {};
-      if (g.available) {
-        document.getElementById("gpuName").textContent = g.name || "GPU";
-        document.getElementById("gpuFan").textContent = g.fan_pct != null ? `Fan ${g.fan_pct}%` : "서버 쿨링";
-        document.getElementById("gpuUtil").textContent = `${g.util_pct}%`;
-        document.getElementById("gpuUtilBar").style.width = `${Math.min(100, g.util_pct)}%`;
-
-        document.getElementById("gpuVram").textContent = `${g.vram_used_gb} / ${g.vram_total_gb}G`;
-        document.getElementById("gpuVramBar").style.width = `${Math.min(100, g.vram_pct)}%`;
-
-        const temp = Number(g.temp_c || 0);
-        document.getElementById("gpuTemp").textContent = `${temp}°C`;
-        const tBar = document.getElementById("gpuTempBar");
-        tBar.style.width = `${Math.min(100, temp)}%`;
-        tBar.className = `mini-fill ${temp >= 80 ? "hot" : (temp >= 70 ? "warn" : "good")}`;
-
-        document.getElementById("gpuPower").textContent = `${g.power_w} / ${g.power_limit_w}W`;
-        document.getElementById("gpuPowerBar").style.width = `${Math.min(100, g.power_pct || 0)}%`;
+      // 4. Target GPU Gauges (selected job's GPU if chosen, else aggregate/primary)
+      if (selJob && selJob.gpu_snapshot && selJob.gpu_snapshot.available) {
+        const sg = Object.assign({}, selJob.gpu_snapshot, { name: `${selJob.gpu_snapshot.name} (${selJob.gpu_label} · ${selJob.name})` });
+        renderGpuCard(sg);
+      } else {
+        renderGpuCard(d.gpu || {});
       }
 
-      // Metric chips
+      // 5. Inspect banner, Metric chips, Chart & Terminal Logs (linked to selected job if chosen)
+      const inspectBanner = document.getElementById("inspectBanner");
+      if (selJob) {
+        inspectBanner.classList.add("active");
+        document.getElementById("inspectBannerText").textContent = `🔎 ${selJob.gpu_label} · ${selJob.name} 상세 그래프 및 로그 표시 중`;
+        document.getElementById("logTitle").textContent = `🖥 ${selJob.gpu_label} · ${selJob.name} 최근 로그`;
+      } else {
+        inspectBanner.classList.remove("active");
+        document.getElementById("logTitle").textContent = "🖥 최근 터미널 로그 (마지막 30줄)";
+      }
+
       const chipsEl = document.getElementById("metricChips");
       chipsEl.innerHTML = "";
-      const m = d.latest_metrics || {};
+      const m = (selJob && selJob.metrics && Object.keys(selJob.metrics).length) ? selJob.metrics : (d.latest_metrics || {});
       Object.entries(m).forEach(([k, v]) => {
         const span = document.createElement("span");
         span.className = "chip";
-        span.innerHTML = `${k}<strong>${typeof v === "number" ? Number(v).toFixed(4).replace(/\.?0+$/, "") : v}</strong>`;
+        span.innerHTML = `${escHtml(k)}<strong>${escHtml(typeof v === "number" ? Number(v).toFixed(4).replace(/\.?0+$/, "") : v)}</strong>`;
         chipsEl.appendChild(span);
       });
 
-      // Terminal Logs (30 lines)
-      const logs = d.recent_logs || [];
-      const logBox = document.getElementById("logBox");
-      logBox.textContent = logs.length ? logs.join("\n") : "(최근 로그 없음)";
+      const logs = (selJob && Array.isArray(selJob.recent_logs) && selJob.recent_logs.length) ? selJob.recent_logs : (d.recent_logs || []);
+      document.getElementById("logBox").textContent = logs.length ? logs.join("\n") : "(최근 로그 없음)";
 
       drawChart();
       tickSecond();
@@ -840,8 +1116,10 @@
       ctx.clearRect(0, 0, w, h);
 
       const d = state.data;
+      const selJob = getSelectedJob(d);
       const isLoss = state.chartTab === "loss";
-      const rawSeries = d ? (isLoss ? (d.loss_history || []) : (d.val_history || [])) : [];
+      const src = selJob || d;
+      const rawSeries = src ? (isLoss ? (src.loss_history || []) : (src.val_history || [])) : [];
       const pts = rawSeries
         .map((p, idx) => ({
           xLabel: p.label || (isLoss ? `s${p.step ?? idx + 1}` : `ep${p.epoch ?? idx + 1}`),
@@ -930,6 +1208,8 @@
     function tickSecond() {
       const nowSec = Date.now() / 1000;
       const meta = state.fetchMeta[state.activeServer] || {};
+      const dtSinceFetch = meta.clientTs != null ? Math.max(0, nowSec - meta.clientTs) : 0;
+
       if (meta.hbTs) {
         const age = Math.max(0, Math.round(nowSec - meta.hbTs));
         const dot = document.getElementById("hbDot");
@@ -946,6 +1226,7 @@
           txt.textContent = `LIVE (${srvLabel}) · ${age}초 전`;
         }
       }
+
       if (state.data) {
         const st = (state.data.status || "").toUpperCase();
         if (st === "DONE") {
@@ -953,11 +1234,31 @@
         } else if (st === "FAILED") {
           document.getElementById("remTimeText").textContent = "오류 중단";
         } else if (meta.etaRem != null && meta.clientTs != null) {
-          const rem = Math.max(0, meta.etaRem - (nowSec - meta.clientTs));
+          const rem = Math.max(0, meta.etaRem - dtSinceFetch);
           document.getElementById("remTimeText").textContent = fmtCountdown(rem);
         } else {
           document.getElementById("remTimeText").textContent = state.data.eta_remaining_str || "--";
         }
+
+        if (st === "RUNNING" && meta.elapsedSec != null && meta.clientTs != null) {
+          document.getElementById("elapsedText").textContent = `경과: ${fmtCountdown(meta.elapsedSec + dtSinceFetch)}`;
+        }
+
+        // Live 1-second countdown for EVERY individual job card!
+        const jobs = Array.isArray(state.data.jobs) ? state.data.jobs : [];
+        jobs.forEach((jb) => {
+          const jst = (jb.status || "").toUpperCase();
+          if (jst !== "RUNNING") return;
+          const remEl = document.querySelector(`[data-job-rem="${CSS.escape(jb.job_id)}"]`);
+          if (remEl && jb.eta_remaining_sec != null && meta.clientTs != null) {
+            const rem = Math.max(0, Number(jb.eta_remaining_sec) - dtSinceFetch);
+            remEl.textContent = fmtCountdown(rem);
+          }
+          const elapEl = document.querySelector(`[data-job-elap="${CSS.escape(jb.job_id)}"]`);
+          if (elapEl && jb.elapsed_sec != null && meta.clientTs != null) {
+            elapEl.textContent = `경과 ${fmtCountdown(Number(jb.elapsed_sec) + dtSinceFetch)}`;
+          }
+        });
       }
     }
 
@@ -984,6 +1285,14 @@
 
     document.getElementById("srvTab4090").addEventListener("click", () => switchServer("4090"));
     document.getElementById("srvTabA100").addEventListener("click", () => switchServer("a100"));
+    document.getElementById("resetJobSelBtn").addEventListener("click", () => {
+      state.selectedJobId[state.activeServer] = null;
+      renderDashboard();
+    });
+    document.getElementById("inspectResetBtn").addEventListener("click", () => {
+      state.selectedJobId[state.activeServer] = null;
+      renderDashboard();
+    });
     document.getElementById("cfgMode").addEventListener("change", syncModalFields);
     document.getElementById("settingsBtn").addEventListener("click", openModal);
     document.getElementById("refreshBtn").addEventListener("click", () => fetchTelemetry());
