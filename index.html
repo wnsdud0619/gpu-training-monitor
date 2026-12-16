@@ -117,6 +117,24 @@
       background: linear-gradient(160deg, #131c31 0%, #0f172a 100%);
       border-color: #263554;
     }
+    .hero-job-tabs {
+      display: none; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .hero-job-tabs.active { display: flex; }
+    .hero-jtab {
+      background: rgba(9, 13, 22, 0.72); border: 1px solid #1e293b; color: var(--muted);
+      border-radius: 9px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+      transition: all 0.16s ease;
+    }
+    .hero-jtab:hover { border-color: rgba(56, 189, 248, 0.45); color: #e2e8f0; }
+    .hero-jtab.active {
+      background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.7);
+      color: #f8fafc; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.22);
+    }
+    .hero-jtab .jt-pct { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .hero-jtab.done-tab .jt-pct { color: var(--green); }
     .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .exp-title { font-size: 17px; font-weight: 700; word-break: break-word; }
     .exp-stage { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
@@ -447,8 +465,9 @@
     <!-- Activity / Interference Alert Banner -->
     <div class="activity-alert" id="activityAlert"></div>
 
-    <!-- 1. Hero Overall Progress + Countdown + ETA -->
+    <!-- 1. Hero Overall / Selected-Job Progress + Countdown + ETA -->
     <div class="card hero-card">
+      <div class="hero-job-tabs" id="heroJobTabs"></div>
       <div class="exp-header">
         <div>
           <div class="exp-title" id="expName">학습 상태 불러오는 중...</div>
@@ -871,23 +890,79 @@
       const runningJobs = jobs.filter((j) => (j.status || "").toUpperCase() === "RUNNING");
       const selJob = getSelectedJob(d);
 
-      const st = (d.status || "IDLE").toUpperCase();
-      document.getElementById("expName").textContent = d.experiment_name || "Idle";
-      document.getElementById("expStage").textContent = d.stage || "-";
+      // 1. Hero Job Switcher Tabs (click directly inside Hero card OR click any job card / GPU slot below!)
+      const heroTabs = document.getElementById("heroJobTabs");
+      heroTabs.innerHTML = "";
+      if (jobs.length > 0) {
+        heroTabs.classList.add("active");
+        const ovBtn = document.createElement("button");
+        ovBtn.type = "button";
+        ovBtn.className = `hero-jtab${!selJob ? " active" : ""}`;
+        ovBtn.innerHTML = `<span>📊 전체 큐</span><span class="jt-pct">${Number(d.progress_pct || 0).toFixed(1)}%</span>`;
+        ovBtn.addEventListener("click", () => {
+          state.selectedJobId[state.activeServer] = null;
+          renderDashboard();
+        });
+        heroTabs.appendChild(ovBtn);
+
+        jobs.forEach((jb) => {
+          const jst = (jb.status || "IDLE").toUpperCase();
+          const hasP = jb.progress_pct != null && !isNaN(Number(jb.progress_pct));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `hero-jtab${selJob && selJob.job_id === jb.job_id ? " active" : ""}${jst === "DONE" ? " done-tab" : ""}`;
+          const shortLbl = (jb.name || "").replace(/\s*\(s\d+\)$/, "");
+          const pctTxt = hasP ? `${Number(jb.progress_pct).toFixed(1)}%` : (jst === "RUNNING" ? "실행" : jst);
+          btn.innerHTML = `<span>${escHtml(jb.gpu_label || "GPU")} · ${escHtml(shortLbl)}</span><span class="jt-pct">${pctTxt}</span>`;
+          btn.addEventListener("click", () => {
+            state.selectedJobId[state.activeServer] = jb.job_id;
+            renderDashboard();
+          });
+          heroTabs.appendChild(btn);
+        });
+      } else {
+        heroTabs.classList.remove("active");
+      }
+
+      // Hero card displays selected job if clicked, otherwise overall server/queue summary
+      const st = ((selJob ? selJob.status : d.status) || "IDLE").toUpperCase();
+      document.getElementById("expName").textContent = selJob
+        ? `${selJob.gpu_label} · ${selJob.name}`
+        : (d.experiment_name || "Idle");
+      document.getElementById("expStage").textContent = selJob
+        ? `${selJob.group || ""} · ${selJob.stage || "-"}`
+        : (d.stage || "-");
 
       const badge = document.getElementById("statusBadge");
-      badge.textContent = runningJobs.length > 1 ? `RUNNING (${runningJobs.length}개)` : st;
+      badge.textContent = (!selJob && runningJobs.length > 1) ? `RUNNING (${runningJobs.length}개)` : st;
       badge.className = `status-badge ${st}`;
 
-      const pct = Math.max(0, Math.min(100, Number(d.progress_pct || 0)));
-      document.getElementById("bigPct").textContent = `${pct.toFixed(1)}%`;
+      const heroHasPct = selJob
+        ? (selJob.progress_pct != null && !isNaN(Number(selJob.progress_pct)))
+        : true;
+      const pct = heroHasPct
+        ? Math.max(0, Math.min(100, Number((selJob ? selJob.progress_pct : d.progress_pct) || 0)))
+        : 0;
+      document.getElementById("bigPct").textContent = heroHasPct ? `${pct.toFixed(1)}%` : "진행 중";
 
       const fill = document.getElementById("progressFill");
-      fill.style.width = `${pct}%`;
-      fill.className = `progress-fill ${st}`;
+      if (selJob && !heroHasPct && st === "RUNNING") {
+        fill.style.width = "38%";
+        fill.className = "progress-fill job-bar-fill indeterminate";
+      } else {
+        fill.style.width = `${pct}%`;
+        fill.className = `progress-fill ${st}`;
+      }
 
       let epStr = "";
-      if (runningJobs.length > 1 && d.pipeline && d.pipeline.enabled) {
+      if (selJob) {
+        if (selJob.total_epochs) {
+          epStr = `Epoch ${selJob.epoch ?? 0}/${selJob.total_epochs}`;
+          if (selJob.total_steps) epStr += ` · Step ${Number(selJob.step || 0).toLocaleString()}/${Number(selJob.total_steps).toLocaleString()}`;
+        } else {
+          epStr = selJob.stage || (st === "DONE" ? "완료" : "실행 중");
+        }
+      } else if (runningJobs.length > 1 && d.pipeline && d.pipeline.enabled) {
         epStr = `전체 ${d.pipeline.done_stages ?? 0}/${d.pipeline.total_stages ?? 0} 완료 · ${runningJobs.length}개 동시 실행`;
       } else {
         epStr = d.total_epochs ? `Epoch ${d.epoch ?? 0}/${d.total_epochs}` : (st === "DONE" ? "전체 완료" : "실행 중");
@@ -895,11 +970,15 @@
       }
       document.getElementById("epStepText").textContent = epStr;
 
-      document.getElementById("remTimeLabel").textContent = runningJobs.length > 1 ? "전체 큐 남은 예상 시간" : "남은 예상 시간";
-      document.getElementById("etaClockLabel").textContent = runningJobs.length > 1 ? "전체 예상 종료 시각 (ETA)" : "예상 종료 시각 (ETA)";
-      document.getElementById("etaClockText").textContent = d.eta_at || "--";
-      document.getElementById("elapsedText").textContent = `경과: ${d.elapsed_str || "--"}`;
-      document.getElementById("startedAtText").textContent = `시작: ${(d.started_at || "-").slice(5, 16)}`;
+      document.getElementById("remTimeLabel").textContent = selJob
+        ? `${selJob.gpu_label} 남은 예상 시간`
+        : (runningJobs.length > 1 ? "전체 큐 남은 예상 시간" : "남은 예상 시간");
+      document.getElementById("etaClockLabel").textContent = selJob
+        ? `${selJob.gpu_label} 예상 종료 시각 (ETA)`
+        : (runningJobs.length > 1 ? "전체 예상 종료 시각 (ETA)" : "예상 종료 시각 (ETA)");
+      document.getElementById("etaClockText").textContent = (selJob ? selJob.eta_at : d.eta_at) || "--";
+      document.getElementById("elapsedText").textContent = `경과: ${(selJob ? selJob.elapsed_str : d.elapsed_str) || "--"}`;
+      document.getElementById("startedAtText").textContent = `시작: ${((selJob ? selJob.started_at : d.started_at) || "-").slice(5, 16)}`;
 
       // Pipeline banner + completed phases
       const pipe = d.pipeline || {};
@@ -1228,20 +1307,25 @@
       }
 
       if (state.data) {
-        const st = (state.data.status || "").toUpperCase();
+        const selJob = getSelectedJob(state.data);
+        const heroSrc = selJob || state.data;
+        const st = (heroSrc.status || "").toUpperCase();
+        const heroEtaRem = selJob ? selJob.eta_remaining_sec : meta.etaRem;
+        const heroElapsed = selJob ? selJob.elapsed_sec : meta.elapsedSec;
+
         if (st === "DONE") {
           document.getElementById("remTimeText").textContent = "완료됨";
         } else if (st === "FAILED") {
           document.getElementById("remTimeText").textContent = "오류 중단";
-        } else if (meta.etaRem != null && meta.clientTs != null) {
-          const rem = Math.max(0, meta.etaRem - dtSinceFetch);
+        } else if (heroEtaRem != null && meta.clientTs != null) {
+          const rem = Math.max(0, Number(heroEtaRem) - dtSinceFetch);
           document.getElementById("remTimeText").textContent = fmtCountdown(rem);
         } else {
-          document.getElementById("remTimeText").textContent = state.data.eta_remaining_str || "--";
+          document.getElementById("remTimeText").textContent = heroSrc.eta_remaining_str || "--";
         }
 
-        if (st === "RUNNING" && meta.elapsedSec != null && meta.clientTs != null) {
-          document.getElementById("elapsedText").textContent = `경과: ${fmtCountdown(meta.elapsedSec + dtSinceFetch)}`;
+        if (st === "RUNNING" && heroElapsed != null && meta.clientTs != null) {
+          document.getElementById("elapsedText").textContent = `경과: ${fmtCountdown(Number(heroElapsed) + dtSinceFetch)}`;
         }
 
         // Live 1-second countdown for EVERY individual job card!
