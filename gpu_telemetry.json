@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797403164.44,
-  "heartbeat_iso": "2026-12-16T15:39:24+09:00",
-  "heartbeat_display": "12/16 15:39:24",
+  "heartbeat_ts": 1797403184.44,
+  "heartbeat_iso": "2026-12-16T15:39:44+09:00",
+  "heartbeat_display": "12/16 15:39:44",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 6/51] p32_val_hu2019_w200_s42 (ep 4/4, step 5485/5496)",
+  "stage": "[Run 7/51] p32_val_egssi_w050_s42 (ep 1/4, step 0/5496)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,29 +13,29 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-16 15:39:12",
-  "epoch": 6,
+  "updated_at": "2026-12-16 15:39:42",
+  "epoch": 7,
   "total_epochs": 51,
-  "step": 24477,
+  "step": 24600,
   "total_steps": 773900,
-  "progress_pct": 3.16,
-  "elapsed_sec": 24071.7,
+  "progress_pct": 3.18,
+  "elapsed_sec": 24101.7,
   "elapsed_str": "6h 41m",
-  "eta_remaining_sec": 748869.5,
-  "eta_remaining_str": "208h 01m",
-  "eta_at": "12/25 07:40",
-  "eta_full": "2026-12-25 07:40:21",
+  "eta_remaining_sec": 747586.8,
+  "eta_remaining_str": "207h 39m",
+  "eta_at": "12/25 07:19",
+  "eta_full": "2026-12-25 07:19:28",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.9603,
-    "run_idx": 6.0,
-    "sub_step": 5485.0,
-    "sec_per_step": 0.695,
-    "val_error": 15.724636,
-    "val_bf1_2px": 0.5713,
-    "val_dbe_comp": 15.72
+    "train_loss": 4.2791,
+    "run_idx": 7.0,
+    "sub_step": 0.0,
+    "sec_per_step": 4.276,
+    "val_error": 14.747325,
+    "val_bf1_2px": 0.5735,
+    "val_dbe_comp": 14.75
   },
   "loss_history": [
     {
@@ -999,12 +999,6 @@
       "ts": 1797380902.23
     },
     {
-      "step": 24394,
-      "epoch": 6,
-      "loss": 2.1226,
-      "ts": 1797402863.33
-    },
-    {
       "step": 24405,
       "epoch": 6,
       "loss": 1.8677,
@@ -1117,6 +1111,12 @@
       "epoch": 6,
       "loss": 1.9603,
       "ts": 1797403053.47
+    },
+    {
+      "step": 24600,
+      "epoch": 7,
+      "loss": 4.2791,
+      "ts": 1797403177.73
     }
   ],
   "val_history": [
@@ -1169,6 +1169,16 @@
         "val_dbe_comp": 15.72
       },
       "ts": 1797399200.5
+    },
+    {
+      "epoch": 6,
+      "step": 24600,
+      "val_error": 14.747325,
+      "metrics": {
+        "val_bf1_2px": 0.5735,
+        "val_dbe_comp": 14.75
+      },
+      "ts": 1797403167.72
     }
   ],
   "recent_logs": [
@@ -1188,27 +1198,29 @@
     "==> [VAL DONE 4/51] p32_val_hu2019_w050_s42 (w=0.50): Val(TTA) d1=0.9856 Dc=16.71 BF1=0.5657 Fo=29.74% TNorm=10.79",
     "==> [TRAIN 5/51] p32_val_hu2019_w100_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_hu2019_w100_s42 --out_root ~/Documents/AdaBins/novelty_v2/r",
     "==> [VAL DONE 5/51] p32_val_hu2019_w100_s42 (w=1.00): Val(TTA) d1=0.9853 Dc=15.72 BF1=0.5713 Fo=29.08% TNorm=10.47",
-    "==> [TRAIN 6/51] p32_val_hu2019_w200_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_hu2019_w200_s42 --out_root ~/Documents/AdaBins/novelty_v2/r"
+    "==> [TRAIN 6/51] p32_val_hu2019_w200_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_hu2019_w200_s42 --out_root ~/Documents/AdaBins/novelty_v2/r",
+    "==> [VAL DONE 6/51] p32_val_hu2019_w200_s42 (w=2.00): Val(TTA) d1=0.9850 Dc=14.75 BF1=0.5735 Fo=28.97% TNorm=9.90",
+    "==> [TRAIN 7/51] p32_val_egssi_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 6.0,
-    "vram_used_mib": 755,
+    "util_pct": 95.0,
+    "vram_used_mib": 14932,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.74,
+    "vram_used_gb": 14.58,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.1,
-    "temp_c": 45,
-    "power_w": 24,
+    "vram_pct": 60.8,
+    "temp_c": 59,
+    "power_w": 359,
     "power_limit_w": 380,
-    "power_pct": 6.4,
-    "fan_pct": 0
+    "power_pct": 94.4,
+    "fan_pct": 64
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
