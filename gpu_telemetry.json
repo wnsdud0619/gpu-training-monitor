@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797379363.96,
-  "heartbeat_iso": "2026-12-16T09:02:43+09:00",
-  "heartbeat_display": "12/16 09:02:43",
+  "heartbeat_ts": 1797379383.96,
+  "heartbeat_iso": "2026-12-16T09:03:03+09:00",
+  "heartbeat_display": "12/16 09:03:03",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 1/51] p32_val_midas_w025_s42 (ep 1/4, step 345/5496)",
+  "stage": "[Run 1/51] p32_val_midas_w025_s42 (ep 1/4, step 375/5496)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,15 +13,15 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-16 09:02:41",
+  "updated_at": "2026-12-16 09:03:01",
   "epoch": 1,
   "total_epochs": 51,
-  "step": 257,
+  "step": 280,
   "total_steps": 773900,
-  "progress_pct": 0.03,
-  "elapsed_sec": 280.7,
-  "elapsed_str": "4m 41s",
-  "eta_remaining_sec": 773619.3,
+  "progress_pct": 0.04,
+  "elapsed_sec": 300.7,
+  "elapsed_str": "5m 01s",
+  "eta_remaining_sec": 773599.3,
   "eta_remaining_str": "214h 53m",
   "eta_at": "12/25 07:56",
   "eta_full": "2026-12-25 07:56:20",
@@ -29,10 +29,10 @@
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 2.4725,
+    "train_loss": 2.9156,
     "run_idx": 1.0,
-    "sub_step": 345.0,
-    "sec_per_step": 0.709
+    "sub_step": 375.0,
+    "sec_per_step": 0.71
   },
   "loss_history": [
     {
@@ -190,6 +190,18 @@
       "epoch": 1,
       "loss": 2.4725,
       "ts": 1797379361.1
+    },
+    {
+      "step": 269,
+      "epoch": 1,
+      "loss": 2.3985,
+      "ts": 1797379371.11
+    },
+    {
+      "step": 280,
+      "epoch": 1,
+      "loss": 2.9156,
+      "ts": 1797379381.12
     }
   ],
   "val_history": [],
@@ -202,16 +214,16 @@
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 92.0,
+    "util_pct": 96.0,
     "vram_used_mib": 14419,
     "vram_total_mib": 24564,
     "vram_used_gb": 14.08,
     "vram_total_gb": 24.0,
     "vram_pct": 58.7,
-    "temp_c": 62,
+    "temp_c": 65,
     "power_w": 355,
     "power_limit_w": 380,
-    "power_pct": 93.5,
+    "power_pct": 93.3,
     "fan_pct": 69
   },
   "activity": {
