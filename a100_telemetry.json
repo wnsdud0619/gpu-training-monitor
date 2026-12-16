@@ -2,9 +2,9 @@
   "schema_version": 2,
   "server_id": "a100",
   "server_label": "NVIDIA A100 Server (3개 작업 · 4x 80GB)",
-  "heartbeat_ts": 1797433814.71,
-  "heartbeat_iso": "2026-12-17T00:10:14+09:00",
-  "heartbeat_display": "12/17 00:10:14",
+  "heartbeat_ts": 1797433834.71,
+  "heartbeat_iso": "2026-12-17T00:10:34+09:00",
+  "heartbeat_display": "12/17 00:10:34",
   "experiment_name": "Calib-Depth Seed 2026 (3x A100 병렬)",
   "stage": "Wave 1/8 · GPU 1,2,3 동시 실행 (완료 0/24 · 대기 21)",
   "config": {
@@ -14,16 +14,16 @@
     "multi_job": true
   },
   "status": "RUNNING",
-  "started_at": "2026-12-16 17:47:22",
-  "updated_at": "2026-12-17 00:10:14",
+  "started_at": "2026-12-16 17:47:21",
+  "updated_at": "2026-12-17 00:10:34",
   "epoch": 25,
   "total_epochs": 25,
-  "step": 122,
+  "step": 172,
   "total_steps": 1447,
-  "progress_pct": 11.6,
-  "elapsed_sec": 22972.0,
-  "elapsed_str": "6시간 22분",
-  "eta_remaining_sec": 168024.0,
+  "progress_pct": 11.62,
+  "elapsed_sec": 22993.0,
+  "elapsed_str": "6시간 23분",
+  "eta_remaining_sec": 168003.3,
   "eta_remaining_str": "1일 22시간 40분",
   "eta_at": "12/18 22:50",
   "eta_full": "12/18 22:50",
@@ -32,7 +32,7 @@
     "name": "Calib-Depth Seed 2026 전체 큐 (3x A100 병렬 · 완료 0/24 + Exp 4)",
     "done_stages": 0,
     "total_stages": 25,
-    "overall_pct": 11.6,
+    "overall_pct": 11.62,
     "overall_eta_at": "12/18 22:50",
     "overall_eta_str": "1일 22시간 40분",
     "completed_phases": []
@@ -47,17 +47,17 @@
       "pid": 1619363,
       "name": "exp1_branch_a (s2026)",
       "group": "Calib-Depth Suite (Seed 2026)",
-      "stage": "Ep 25/25 · Step 122/1,447",
+      "stage": "Ep 25/25 · Step 172/1,447",
       "status": "RUNNING",
       "epoch": 25,
       "total_epochs": 25,
-      "step": 122,
+      "step": 172,
       "total_steps": 1447,
-      "progress_pct": 96.34,
-      "elapsed_sec": 22969.7,
-      "elapsed_str": "6시간 22분",
-      "eta_remaining_sec": 817.5,
-      "eta_remaining_str": "13분 38초",
+      "progress_pct": 96.48,
+      "elapsed_sec": 22989.7,
+      "elapsed_str": "6시간 23분",
+      "eta_remaining_sec": 797.4,
+      "eta_remaining_str": "13분 17초",
       "eta_at": "12/17 00:23",
       "started_at": "2026-12-16 17:47:25",
       "metrics": {
@@ -65,12 +65,12 @@
         "Val_REL": 0.0463,
         "Val_a1": 0.9842,
         "Val_RMS": 2.194,
-        "loss": 1.566,
-        "si": 0.44,
-        "gcc": 0.0288,
+        "loss": 1.544,
+        "si": 0.457,
+        "gcc": 0.0275,
         "bestREL": 0.0463
       },
-      "metrics_str": "loss=1.566 si=0.440 gcc=0.0288 bestREL=0.0463",
+      "metrics_str": "loss=1.544 si=0.457 gcc=0.0275 bestREL=0.0463",
       "loss_history": [
         {
           "step": 1,
@@ -217,10 +217,10 @@
           "loss": 1.799
         },
         {
-          "step": 122,
+          "step": 172,
           "epoch": 25,
           "label": "E25*",
-          "loss": 1.566
+          "loss": 1.544
         }
       ],
       "val_history": [
@@ -378,9 +378,9 @@
         "vram_total_gb": 80.0,
         "vram_pct": 21.6,
         "temp_c": 63,
-        "power_w": 257,
+        "power_w": 279,
         "power_limit_w": 300,
-        "power_pct": 85.7,
+        "power_pct": 93.1,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -388,8 +388,8 @@
         "job_id": "gpu1_exp1_branch_a_s2026",
         "job_name": "exp1_branch_a (s2026)",
         "job_status": "RUNNING",
-        "job_pct": 96.34,
-        "job_eta_str": "13분 38초",
+        "job_pct": 96.48,
+        "job_eta_str": "13분 17초",
         "job_eta_at": "12/17 00:23"
       }
     },
@@ -402,17 +402,17 @@
       "pid": 1619364,
       "name": "exp1_branch_a_plus (s2026)",
       "group": "Calib-Depth Suite (Seed 2026)",
-      "stage": "Ep 25/25 · Step 322/1,447",
+      "stage": "Ep 25/25 · Step 372/1,447",
       "status": "RUNNING",
       "epoch": 25,
       "total_epochs": 25,
-      "step": 322,
+      "step": 372,
       "total_steps": 1447,
-      "progress_pct": 96.89,
-      "elapsed_sec": 22969.7,
-      "elapsed_str": "6시간 22분",
-      "eta_remaining_sec": 700.2,
-      "eta_remaining_str": "11분 40초",
+      "progress_pct": 97.03,
+      "elapsed_sec": 22989.7,
+      "elapsed_str": "6시간 23분",
+      "eta_remaining_sec": 680.2,
+      "eta_remaining_str": "11분 20초",
       "eta_at": "12/17 00:21",
       "started_at": "2026-12-16 17:47:25",
       "metrics": {
@@ -420,12 +420,12 @@
         "Val_REL": 0.0493,
         "Val_a1": 0.9802,
         "Val_RMS": 2.281,
-        "loss": 2.495,
-        "si": 0.839,
-        "gcc": 0.0405,
+        "loss": 2.508,
+        "si": 0.894,
+        "gcc": 0.0372,
         "bestREL": 0.0492
       },
-      "metrics_str": "loss=2.495 si=0.839 gcc=0.0405 bestREL=0.0492",
+      "metrics_str": "loss=2.508 si=0.894 gcc=0.0372 bestREL=0.0492",
       "loss_history": [
         {
           "step": 1,
@@ -572,10 +572,10 @@
           "loss": 2.509
         },
         {
-          "step": 322,
+          "step": 372,
           "epoch": 25,
           "label": "E25*",
-          "loss": 2.495
+          "loss": 2.508
         }
       ],
       "val_history": [
@@ -733,9 +733,9 @@
         "vram_total_gb": 80.0,
         "vram_pct": 21.6,
         "temp_c": 64,
-        "power_w": 324,
+        "power_w": 280,
         "power_limit_w": 300,
-        "power_pct": 107.9,
+        "power_pct": 93.3,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -743,8 +743,8 @@
         "job_id": "gpu2_exp1_branch_a_plus_s2026",
         "job_name": "exp1_branch_a_plus (s2026)",
         "job_status": "RUNNING",
-        "job_pct": 96.89,
-        "job_eta_str": "11분 40초",
+        "job_pct": 97.03,
+        "job_eta_str": "11분 20초",
         "job_eta_at": "12/17 00:21"
       }
     },
@@ -757,17 +757,17 @@
       "pid": 1619365,
       "name": "exp1_branch_b (s2026)",
       "group": "Calib-Depth Suite (Seed 2026)",
-      "stage": "Ep 25/25 · Step 272/1,447",
+      "stage": "Ep 25/25 · Step 322/1,447",
       "status": "RUNNING",
       "epoch": 25,
       "total_epochs": 25,
-      "step": 272,
+      "step": 322,
       "total_steps": 1447,
-      "progress_pct": 96.75,
-      "elapsed_sec": 22969.7,
-      "elapsed_str": "6시간 22분",
-      "eta_remaining_sec": 718.7,
-      "eta_remaining_str": "11분 59초",
+      "progress_pct": 96.89,
+      "elapsed_sec": 22989.7,
+      "elapsed_str": "6시간 23분",
+      "eta_remaining_sec": 698.6,
+      "eta_remaining_str": "11분 39초",
       "eta_at": "12/17 00:22",
       "started_at": "2026-12-16 17:47:25",
       "metrics": {
@@ -775,12 +775,12 @@
         "Val_REL": 0.0531,
         "Val_a1": 0.9755,
         "Val_RMS": 2.402,
-        "loss": 2.709,
-        "si": 0.934,
-        "gcc": 0.0424,
+        "loss": 3.253,
+        "si": 1.104,
+        "gcc": 0.0528,
         "bestREL": 0.0527
       },
-      "metrics_str": "loss=2.709 si=0.934 gcc=0.0424 bestREL=0.0527",
+      "metrics_str": "loss=3.253 si=1.104 gcc=0.0528 bestREL=0.0527",
       "loss_history": [
         {
           "step": 1,
@@ -927,10 +927,10 @@
           "loss": 3.266
         },
         {
-          "step": 272,
+          "step": 322,
           "epoch": 25,
           "label": "E25*",
-          "loss": 2.709
+          "loss": 3.253
         }
       ],
       "val_history": [
@@ -1088,9 +1088,9 @@
         "vram_total_gb": 80.0,
         "vram_pct": 21.6,
         "temp_c": 65,
-        "power_w": 324,
+        "power_w": 287,
         "power_limit_w": 300,
-        "power_pct": 108.1,
+        "power_pct": 95.8,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -1098,8 +1098,8 @@
         "job_id": "gpu3_exp1_branch_b_s2026",
         "job_name": "exp1_branch_b (s2026)",
         "job_status": "RUNNING",
-        "job_pct": 96.75,
-        "job_eta_str": "11분 59초",
+        "job_pct": 96.89,
+        "job_eta_str": "11분 39초",
         "job_eta_at": "12/17 00:22"
       }
     },
@@ -1218,7 +1218,7 @@
         "temp_c": 36,
         "power_w": 64,
         "power_limit_w": 300,
-        "power_pct": 21.4,
+        "power_pct": 21.3,
         "fan_pct": null,
         "is_target_gpu": false,
         "busy": false,
@@ -1237,9 +1237,9 @@
     "Val_REL": 0.0463,
     "Val_a1": 0.9842,
     "Val_RMS": 2.194,
-    "loss": 1.566,
-    "si": 0.44,
-    "gcc": 0.0288,
+    "loss": 1.544,
+    "si": 0.457,
+    "gcc": 0.0275,
     "bestREL": 0.0463,
     "Seed2026_Done": "0/24",
     "Active_GPUs": 3
@@ -1390,10 +1390,10 @@
       "loss": 1.799
     },
     {
-      "step": 122,
+      "step": 172,
       "epoch": 25,
       "label": "E25*",
-      "loss": 1.566
+      "loss": 1.544
     }
   ],
   "val_history": [
@@ -1560,9 +1560,9 @@
     "vram_total_gb": 240.0,
     "vram_pct": 21.6,
     "temp_c": 65,
-    "power_w": 905,
+    "power_w": 846,
     "power_limit_w": 900,
-    "power_pct": 100.6,
+    "power_pct": 94.0,
     "fan_pct": null
   },
   "gpus_all": [
@@ -1579,7 +1579,7 @@
       "temp_c": 36,
       "power_w": 64,
       "power_limit_w": 300,
-      "power_pct": 21.4,
+      "power_pct": 21.3,
       "fan_pct": null,
       "is_target_gpu": false,
       "busy": false,
@@ -1602,9 +1602,9 @@
       "vram_total_gb": 80.0,
       "vram_pct": 21.6,
       "temp_c": 63,
-      "power_w": 257,
+      "power_w": 279,
       "power_limit_w": 300,
-      "power_pct": 85.7,
+      "power_pct": 93.1,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -1612,8 +1612,8 @@
       "job_id": "gpu1_exp1_branch_a_s2026",
       "job_name": "exp1_branch_a (s2026)",
       "job_status": "RUNNING",
-      "job_pct": 96.34,
-      "job_eta_str": "13분 38초",
+      "job_pct": 96.48,
+      "job_eta_str": "13분 17초",
       "job_eta_at": "12/17 00:23"
     },
     {
@@ -1627,9 +1627,9 @@
       "vram_total_gb": 80.0,
       "vram_pct": 21.6,
       "temp_c": 64,
-      "power_w": 324,
+      "power_w": 280,
       "power_limit_w": 300,
-      "power_pct": 107.9,
+      "power_pct": 93.3,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -1637,8 +1637,8 @@
       "job_id": "gpu2_exp1_branch_a_plus_s2026",
       "job_name": "exp1_branch_a_plus (s2026)",
       "job_status": "RUNNING",
-      "job_pct": 96.89,
-      "job_eta_str": "11분 40초",
+      "job_pct": 97.03,
+      "job_eta_str": "11분 20초",
       "job_eta_at": "12/17 00:21"
     },
     {
@@ -1652,9 +1652,9 @@
       "vram_total_gb": 80.0,
       "vram_pct": 21.6,
       "temp_c": 65,
-      "power_w": 324,
+      "power_w": 287,
       "power_limit_w": 300,
-      "power_pct": 108.1,
+      "power_pct": 95.8,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -1662,8 +1662,8 @@
       "job_id": "gpu3_exp1_branch_b_s2026",
       "job_name": "exp1_branch_b (s2026)",
       "job_status": "RUNNING",
-      "job_pct": 96.75,
-      "job_eta_str": "11분 59초",
+      "job_pct": 96.89,
+      "job_eta_str": "11분 39초",
       "job_eta_at": "12/17 00:22"
     }
   ],
