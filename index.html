@@ -296,6 +296,19 @@
       background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--accent); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
+    .dismiss-job-btn {
+      background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1; border-radius: 7px; padding: 2px 7px; font-size: 11px; font-weight: 700;
+      cursor: pointer; line-height: 1.3; transition: all 0.15s ease;
+    }
+    .dismiss-job-btn:hover {
+      background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;
+    }
+    .subtle-act-btn {
+      background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .subtle-act-btn:hover { color: #e2e8f0; border-color: rgba(148, 163, 184, 0.45); }
     .inspect-banner {
       display: none; font-size: 11.5px; color: #7dd3fc; margin-bottom: 8px;
       background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
@@ -514,8 +527,10 @@
     <div class="card jobs-card" id="jobsCard">
       <div class="sec-head">
         <div class="sec-title">📋 작업별 진행률 · 남은 시간</div>
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
           <span class="sec-sub" id="jobsSub">0개 작업</span>
+          <button class="subtle-act-btn" id="clearDoneJobsBtn" style="display:none;" type="button" title="완료된 항목 숨기기">완료 숨기기</button>
+          <button class="subtle-act-btn" id="restoreDoneJobsBtn" style="display:none;" type="button" title="숨긴 완료 항목 다시 보기">숨김 복원</button>
           <button class="reset-sel-btn" id="resetJobSelBtn" style="display:none;" type="button">전체 요약</button>
         </div>
       </div>
@@ -645,7 +660,64 @@
 
     const LS_KEY = "agy_gpu_monitor_cfg_v2";
     const LS_SRV_KEY = "agy_gpu_monitor_active_srv";
+    const LS_DISMISSED_KEY = "agy_gpu_monitor_dismissed_jobs_v1";
+    const DONE_TTL_SEC = 86400; // Auto-hide completed (DONE) jobs older than 1 day (24h)
     const POLL_MS = 22000;
+
+    function loadDismissedJobs() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_DISMISSED_KEY) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveDismissedJobs(setObj) {
+      try {
+        localStorage.setItem(LS_DISMISSED_KEY, JSON.stringify(Array.from(setObj).slice(-100)));
+      } catch (_) {}
+    }
+
+    function jobDismissKey(srvKey, jb) {
+      const stamp = jb.updated_at || jb.eta_at || jb.started_at || "";
+      return `${srvKey}::${jb.job_id || jb.name || ""}::${stamp}`;
+    }
+
+    function parseJobCompletedTs(jb) {
+      if (jb.completed_ts != null && !isNaN(Number(jb.completed_ts))) return Number(jb.completed_ts);
+      const raw = String(jb.updated_at || jb.eta_at || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}$/.test(raw)) {
+        const ms = Date.parse(raw.replace(" ", "T") + "+09:00");
+        if (!isNaN(ms)) return ms / 1000;
+      }
+      return null;
+    }
+
+    function isDoneJobExpired(jb, nowSec) {
+      if ((jb.status || "").toUpperCase() !== "DONE") return false;
+      const cts = parseJobCompletedTs(jb);
+      return cts != null && (nowSec - cts) >= DONE_TTL_SEC;
+    }
+
+    function getVisibleJobs(d, srvKey = state.activeServer) {
+      const raw = Array.isArray(d && d.jobs) ? d.jobs : [];
+      const nowSec = Date.now() / 1000;
+      let dismissedCount = 0;
+      const visible = [];
+      raw.forEach((jb) => {
+        const jst = (jb.status || "").toUpperCase();
+        if (jst === "DONE") {
+          if (isDoneJobExpired(jb, nowSec)) return;
+          if (state.dismissedJobs.has(jobDismissKey(srvKey, jb))) {
+            dismissedCount += 1;
+            return;
+          }
+        }
+        visible.push(jb);
+      });
+      return { visible, dismissedCount };
+    }
 
     function detectInitialServer() {
       const params = new URLSearchParams(window.location.hash.replace(/^#/, "") || window.location.search);
@@ -666,6 +738,7 @@
         "a100": { hbTs: null, etaRem: null, elapsedSec: null, clientTs: null }
       },
       selectedJobId: { "4090": null, "a100": null },
+      dismissedJobs: loadDismissedJobs(),
       data: null,
       chartTab: "loss"
     };
@@ -853,11 +926,42 @@
       renderDashboard();
     }
 
+    function dismissJob(jb) {
+      const key = jobDismissKey(state.activeServer, jb);
+      state.dismissedJobs.add(key);
+      saveDismissedJobs(state.dismissedJobs);
+      if (state.selectedJobId[state.activeServer] === jb.job_id) {
+        state.selectedJobId[state.activeServer] = null;
+      }
+      renderDashboard();
+    }
+
+    function dismissAllDoneJobs() {
+      const { visible } = getVisibleJobs(state.data, state.activeServer);
+      visible.forEach((jb) => {
+        if ((jb.status || "").toUpperCase() === "DONE") {
+          state.dismissedJobs.add(jobDismissKey(state.activeServer, jb));
+          if (state.selectedJobId[state.activeServer] === jb.job_id) {
+            state.selectedJobId[state.activeServer] = null;
+          }
+        }
+      });
+      saveDismissedJobs(state.dismissedJobs);
+      renderDashboard();
+    }
+
+    function restoreDismissedDoneJobs() {
+      const raw = Array.isArray(state.data && state.data.jobs) ? state.data.jobs : [];
+      raw.forEach((jb) => state.dismissedJobs.delete(jobDismissKey(state.activeServer, jb)));
+      saveDismissedJobs(state.dismissedJobs);
+      renderDashboard();
+    }
+
     function getSelectedJob(d) {
-      const jobs = Array.isArray(d && d.jobs) ? d.jobs : [];
+      const { visible } = getVisibleJobs(d, state.activeServer);
       const selId = state.selectedJobId[state.activeServer];
       if (!selId) return null;
-      const found = jobs.find((j) => j.job_id === selId) || null;
+      const found = visible.find((j) => j.job_id === selId) || null;
       if (!found) state.selectedJobId[state.activeServer] = null;
       return found;
     }
@@ -886,8 +990,9 @@
       const d = state.data;
       if (!d) return;
 
-      const jobs = Array.isArray(d.jobs) ? d.jobs : [];
+      const { visible: jobs, dismissedCount } = getVisibleJobs(d, state.activeServer);
       const runningJobs = jobs.filter((j) => (j.status || "").toUpperCase() === "RUNNING");
+      const doneJobs = jobs.filter((j) => (j.status || "").toUpperCase() === "DONE");
       const selJob = getSelectedJob(d);
 
       // 1. Hero Job Switcher Tabs (click directly inside Hero card OR click any job card / GPU slot below!)
@@ -1006,11 +1111,18 @@
       const jobsCard = document.getElementById("jobsCard");
       const jobsList = document.getElementById("jobsList");
       const resetSelBtn = document.getElementById("resetJobSelBtn");
+      const clearDoneBtn = document.getElementById("clearDoneJobsBtn");
+      const restoreDoneBtn = document.getElementById("restoreDoneJobsBtn");
       jobsList.innerHTML = "";
-      if (jobs.length > 0) {
+      if (jobs.length > 0 || dismissedCount > 0) {
         jobsCard.classList.add("active");
-        document.getElementById("jobsSub").textContent = `실행 중 ${runningJobs.length}개 / 총 ${jobs.length}개`;
+        document.getElementById("jobsSub").textContent = doneJobs.length > 0
+          ? `실행 중 ${runningJobs.length}개 · 완료 ${doneJobs.length}개`
+          : `실행 중 ${runningJobs.length}개`;
         resetSelBtn.style.display = selJob ? "inline-block" : "none";
+        clearDoneBtn.style.display = doneJobs.length > 0 ? "inline-block" : "none";
+        restoreDoneBtn.style.display = dismissedCount > 0 ? "inline-block" : "none";
+        if (dismissedCount > 0) restoreDoneBtn.textContent = `숨김 복원 (${dismissedCount})`;
 
         jobs.forEach((jb) => {
           const jst = (jb.status || "IDLE").toUpperCase();
@@ -1040,6 +1152,10 @@
             metricsLine = `<div class="job-metrics-strip">${escHtml(parts.join(" · "))}</div>`;
           }
 
+          const dismissHtml = jst === "DONE"
+            ? `<button type="button" class="dismiss-job-btn" data-dismiss-job="${escHtml(jb.job_id)}" title="완료된 작업 숨기기">✕</button>`
+            : "";
+
           card.innerHTML = `
             <div class="job-top">
               <div class="job-title-wrap">
@@ -1049,6 +1165,7 @@
               <div class="job-right">
                 <span class="job-pct ${jst}">${hasPct ? jPct.toFixed(1) + "%" : (jst === "RUNNING" ? "진행 중" : jst)}</span>
                 <span class="job-st-pill ${jst}">${jst}</span>
+                ${dismissHtml}
               </div>
             </div>
             <div class="job-stage">
@@ -1070,6 +1187,15 @@
             </div>
             ${metricsLine}
           `;
+          if (jst === "DONE") {
+            const dBtn = card.querySelector(".dismiss-job-btn");
+            if (dBtn) {
+              dBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                dismissJob(jb);
+              });
+            }
+          }
           jobsList.appendChild(card);
         });
       } else {
@@ -1373,6 +1499,8 @@
       state.selectedJobId[state.activeServer] = null;
       renderDashboard();
     });
+    document.getElementById("clearDoneJobsBtn").addEventListener("click", dismissAllDoneJobs);
+    document.getElementById("restoreDoneJobsBtn").addEventListener("click", restoreDismissedDoneJobs);
     document.getElementById("inspectResetBtn").addEventListener("click", () => {
       state.selectedJobId[state.activeServer] = null;
       renderDashboard();
