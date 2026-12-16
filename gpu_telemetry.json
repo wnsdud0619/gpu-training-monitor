@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797380503.98,
-  "heartbeat_iso": "2026-12-16T09:21:43+09:00",
-  "heartbeat_display": "12/16 09:21:43",
+  "heartbeat_ts": 1797380523.99,
+  "heartbeat_iso": "2026-12-16T09:22:03+09:00",
+  "heartbeat_display": "12/16 09:22:03",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 1/51] p32_val_midas_w025_s42 (ep 2/4, step 1950/5496)",
+  "stage": "[Run 1/51] p32_val_midas_w025_s42 (ep 2/4, step 1975/5496)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -13,25 +13,25 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-16 09:21:41",
+  "updated_at": "2026-12-16 09:22:01",
   "epoch": 1,
   "total_epochs": 51,
-  "step": 1455,
+  "step": 1473,
   "total_steps": 773900,
   "progress_pct": 0.19,
-  "elapsed_sec": 1421.6,
-  "elapsed_str": "23m 42s",
-  "eta_remaining_sec": 772356.3,
-  "eta_remaining_str": "214h 32m",
-  "eta_at": "12/25 07:54",
-  "eta_full": "2026-12-25 07:54:18",
+  "elapsed_sec": 1441.6,
+  "elapsed_str": "24m 02s",
+  "eta_remaining_sec": 772386.3,
+  "eta_remaining_str": "214h 33m",
+  "eta_at": "12/25 07:55",
+  "eta_full": "2026-12-25 07:55:08",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.8644,
+    "train_loss": 1.9666,
     "run_idx": 1.0,
-    "sub_step": 1950.0,
+    "sub_step": 1975.0,
     "sec_per_step": 0.709
   },
   "loss_history": [
@@ -874,6 +874,18 @@
       "epoch": 1,
       "loss": 1.8644,
       "ts": 1797380501.93
+    },
+    {
+      "step": 1462,
+      "epoch": 1,
+      "loss": 1.7951,
+      "ts": 1797380511.93
+    },
+    {
+      "step": 1473,
+      "epoch": 1,
+      "loss": 1.9666,
+      "ts": 1797380521.94
     }
   ],
   "val_history": [],
@@ -886,17 +898,17 @@
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 96.0,
+    "util_pct": 99.0,
     "vram_used_mib": 14418,
     "vram_total_mib": 24564,
     "vram_used_gb": 14.08,
     "vram_total_gb": 24.0,
     "vram_pct": 58.7,
-    "temp_c": 66,
+    "temp_c": 63,
     "power_w": 353,
     "power_limit_w": 380,
-    "power_pct": 92.8,
-    "fan_pct": 72
+    "power_pct": 92.9,
+    "fan_pct": 73
   },
   "activity": {
     "independent_gpu_jobs": 1,
