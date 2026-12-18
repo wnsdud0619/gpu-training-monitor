@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797597169.1,
-  "heartbeat_iso": "2026-12-18T21:32:49+09:00",
-  "heartbeat_display": "12/18 21:32:49",
+  "heartbeat_ts": 1797597189.1,
+  "heartbeat_iso": "2026-12-18T21:33:09+09:00",
+  "heartbeat_display": "12/18 21:33:09",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 22/38] p4_abl_local_dyspn_s42 (ep 7/12, step 9110/16488) · A100 협업 반영 (Stage3 4/13, 4GPU)",
+  "stage": "[Run 22/38] p4_abl_local_dyspn_s42 (ep 7/12, step 9130/16488) · A100 협업 반영 (Stage3 4/13, 4GPU)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -15,34 +15,34 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-18 21:32:42",
+  "updated_at": "2026-12-18 21:33:00",
   "epoch": 22,
   "total_epochs": 38,
-  "step": 221208,
+  "step": 221232,
   "total_steps": 532400,
   "progress_pct": 41.55,
-  "elapsed_sec": 218082.0,
-  "elapsed_str": "60h 34m",
-  "eta_remaining_sec": 306794.4,
-  "eta_remaining_str": "85h 13m",
-  "eta_at": "12/22 10:46",
-  "eta_full": "2026-12-22 10:46:03",
+  "elapsed_sec": 218100.5,
+  "elapsed_str": "60h 35m",
+  "eta_remaining_sec": 306763.5,
+  "eta_remaining_str": "85h 12m",
+  "eta_at": "12/22 10:45",
+  "eta_full": "2026-12-22 10:45:52",
   "pipeline": {
     "enabled": true,
     "name": "Tier B 전체 합산 (4090 38개 + A100 Stage3 13개)",
     "done_stages": 25,
     "total_stages": 51,
-    "overall_pct": 39.19,
-    "overall_eta_at": "12/22 10:46",
+    "overall_pct": 39.22,
+    "overall_eta_at": "12/22 10:45",
     "completed_phases": [
       "Stage 1 경쟁 손실 튜닝+3-seed 완료 (18/18)",
       "A100 Stage 3 협업 오프로드 (4/13 완료 · 4×A100 가동 · 4090 약 67.1h 단축)"
     ]
   },
   "latest_metrics": {
-    "train_loss": 1.9478,
+    "train_loss": 2.0192,
     "run_idx": 22.0,
-    "sub_step": 9110.0,
+    "sub_step": 9130.0,
     "sec_per_step": 1.141,
     "val_error": 12.723673,
     "val_bf1_2px": 0.5718,
@@ -1013,18 +1013,6 @@
       "ts": 1797380902.23
     },
     {
-      "step": 221016,
-      "epoch": 22,
-      "loss": 2.0467,
-      "ts": 1797596970.68
-    },
-    {
-      "step": 221028,
-      "epoch": 22,
-      "loss": 1.7425,
-      "ts": 1797596980.69
-    },
-    {
       "step": 221040,
       "epoch": 22,
       "loss": 2.2958,
@@ -1131,6 +1119,18 @@
       "epoch": 22,
       "loss": 1.9478,
       "ts": 1797597160.81
+    },
+    {
+      "step": 221220,
+      "epoch": 22,
+      "loss": 1.8115,
+      "ts": 1797597170.82
+    },
+    {
+      "step": 221232,
+      "epoch": 22,
+      "loss": 2.0192,
+      "ts": 1797597180.83
     }
   ],
   "val_history": [
