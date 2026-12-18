@@ -2,9 +2,9 @@
   "schema_version": 2,
   "server_id": "a100",
   "server_label": "NVIDIA A100 Server (4개 작업 · 4x 80GB)",
-  "heartbeat_ts": 1797601332.3,
-  "heartbeat_iso": "2026-12-18T22:42:12+09:00",
-  "heartbeat_display": "12/18 22:42:12",
+  "heartbeat_ts": 1797601352.3,
+  "heartbeat_iso": "2026-12-18T22:42:32+09:00",
+  "heartbeat_display": "12/18 22:42:32",
   "experiment_name": "PAR-Depth TCSVT (4× A100 병렬 풀)",
   "stage": "Stage3(UDv2) 4/13 · DA2-B 0/9 · 전체 4/34 (4GPU 병렬)",
   "config": {
@@ -14,8 +14,8 @@
     "multi_job": true
   },
   "status": "RUNNING",
-  "started_at": "2026-12-18 20:13:17",
-  "updated_at": "2026-12-18 22:42:12",
+  "started_at": "2026-12-18 20:13:18",
+  "updated_at": "2026-12-18 22:42:32",
   "epoch": 4,
   "total_epochs": 34,
   "step": 0,
@@ -57,12 +57,12 @@
       "step": 8905,
       "total_steps": 16488,
       "progress_pct": 54.01,
-      "elapsed_sec": 8935.0,
-      "elapsed_str": "2시간 28분",
+      "elapsed_sec": 8954.0,
+      "elapsed_str": "2시간 29분",
       "eta_remaining_sec": 7496.6,
       "eta_remaining_str": "2시간 04분",
       "eta_at": "12/19 00:47",
-      "started_at": "2026-12-18 20:13:17",
+      "started_at": "2026-12-18 20:13:18",
       "metrics": {
         "loss": 1.8604,
         "sec/step": 0.99
@@ -71,7 +71,6 @@
       "loss_history": [],
       "val_history": [],
       "recent_logs": [
-        "[p2_ud_egssi_s43] ep 7/12:  37%|███▋      | 2021/5496 [08:31<14:17,  4.05it/s]",
         "[p2_ud_egssi_s43] ep 7/12:  38%|███▊      | 2082/5496 [08:34<14:02,  4.05it/s]",
         "[p2_ud_egssi_s43] ep 7/12:  39%|███▉      | 2143/5496 [08:49<13:46,  4.06it/s]",
         "[p2_ud_egssi_s43] ep 7/12:  39%|███▉      | 2143/5496 [09:01<13:46,  4.06it/s]",
@@ -90,22 +89,23 @@
         "[p2_ud_egssi_s43] ep 7/12:  49%|████▉     | 2695/5496 [11:05<11:29,  4.06it/s]",
         "[p2_ud_egssi_s43] ep 7/12:  50%|█████     | 2757/5496 [11:20<11:13,  4.07it/s]",
         "[p2_ud_egssi_s43] ep 7/12:  50%|█████     | 2757/5496 [11:31<11:13,  4.07it/s]",
-        "[p2_ud_egssi_s43] ep 7/12:  51%|█████▏    | 2818/5496 [11:35<11:00,  4.06it/s]"
+        "[p2_ud_egssi_s43] ep 7/12:  51%|█████▏    | 2818/5496 [11:35<11:00,  4.06it/s]",
+        "[p2_ud_egssi_s43] ep 7/12:  52%|█████▏    | 2879/5496 [11:50<10:44,  4.06it/s]"
       ],
       "gpu_snapshot": {
         "available": true,
         "index": 0,
         "name": "A100 80GB PCIe",
-        "util_pct": 98.0,
+        "util_pct": 92.0,
         "vram_used_mib": 19614,
         "vram_total_mib": 81920,
         "vram_used_gb": 19.15,
         "vram_total_gb": 80.0,
         "vram_pct": 23.9,
         "temp_c": 65,
-        "power_w": 270,
+        "power_w": 334,
         "power_limit_w": 300,
-        "power_pct": 90.1,
+        "power_pct": 111.3,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -115,7 +115,7 @@
         "job_status": "RUNNING",
         "job_pct": 58.33,
         "job_eta_str": "1시간 46분",
-        "job_eta_at": "12/19 00:28"
+        "job_eta_at": "12/19 00:29"
       }
     },
     {
@@ -134,12 +134,12 @@
       "step": 5115,
       "total_steps": 16488,
       "progress_pct": 31.02,
-      "elapsed_sec": 5276.0,
-      "elapsed_str": "1시간 27분",
+      "elapsed_sec": 5295.0,
+      "elapsed_str": "1시간 28분",
       "eta_remaining_sec": 11468.5,
       "eta_remaining_str": "3시간 11분",
       "eta_at": "12/19 01:53",
-      "started_at": "2026-12-18 21:14:16",
+      "started_at": "2026-12-18 21:14:17",
       "metrics": {
         "loss": 1.9927,
         "sec/step": 1.01
@@ -148,7 +148,6 @@
       "loss_history": [],
       "val_history": [],
       "recent_logs": [
-        "[p2_ud_egssi_s44] ep 4/12:  61%|██████    | 3350/5496 [14:23<09:04,  3.94it/s]",
         "[p2_ud_egssi_s44] ep 4/12:  62%|██████▏   | 3409/5496 [14:24<08:50,  3.94it/s]",
         "[p2_ud_egssi_s44] ep 4/12:  63%|██████▎   | 3469/5496 [14:39<08:34,  3.94it/s]",
         "[p2_ud_egssi_s44] ep 4/12:  63%|██████▎   | 3469/5496 [14:53<08:34,  3.94it/s]",
@@ -167,22 +166,23 @@
         "[p2_ud_egssi_s44] ep 4/12:  73%|███████▎  | 4009/5496 [16:56<06:15,  3.96it/s]",
         "[p2_ud_egssi_s44] ep 4/12:  74%|███████▍  | 4069/5496 [17:11<06:00,  3.96it/s]",
         "[p2_ud_egssi_s44] ep 4/12:  74%|███████▍  | 4069/5496 [17:23<06:00,  3.96it/s]",
-        "[p2_ud_egssi_s44] ep 4/12:  75%|███████▌  | 4129/5496 [17:26<05:45,  3.95it/s]"
+        "[p2_ud_egssi_s44] ep 4/12:  75%|███████▌  | 4129/5496 [17:26<05:45,  3.95it/s]",
+        "[p2_ud_egssi_s44] ep 4/12:  76%|███████▌  | 4189/5496 [17:42<05:31,  3.95it/s]"
       ],
       "gpu_snapshot": {
         "available": true,
         "index": 1,
         "name": "A100 80GB PCIe",
-        "util_pct": 90.0,
+        "util_pct": 94.0,
         "vram_used_mib": 19554,
         "vram_total_mib": 81920,
         "vram_used_gb": 19.1,
         "vram_total_gb": 80.0,
         "vram_pct": 23.9,
         "temp_c": 62,
-        "power_w": 110,
+        "power_w": 339,
         "power_limit_w": 300,
-        "power_pct": 36.8,
+        "power_pct": 113.0,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -191,8 +191,8 @@
         "job_name": "train_v8.py",
         "job_status": "RUNNING",
         "job_pct": 33.33,
-        "job_eta_str": "2시간 55분",
-        "job_eta_at": "12/19 01:38"
+        "job_eta_str": "2시간 56분",
+        "job_eta_at": "12/19 01:39"
       }
     },
     {
@@ -211,12 +211,12 @@
       "step": 4740,
       "total_steps": 16488,
       "progress_pct": 28.75,
-      "elapsed_sec": 5215.0,
-      "elapsed_str": "1시간 26분",
+      "elapsed_sec": 5234.0,
+      "elapsed_str": "1시간 27분",
       "eta_remaining_sec": 12805.3,
       "eta_remaining_str": "3시간 33분",
       "eta_at": "12/19 02:15",
-      "started_at": "2026-12-18 21:15:17",
+      "started_at": "2026-12-18 21:15:18",
       "metrics": {
         "loss": 2.1636,
         "sec/step": 1.09
@@ -225,7 +225,6 @@
       "loss_history": [],
       "val_history": [],
       "recent_logs": [
-        "[p2_ud_ptloss_s42] ep 4/12:  35%|███▍      | 1904/5496 [08:48<16:07,  3.71it/s]",
         "[p2_ud_ptloss_s42] ep 4/12:  36%|███▌      | 1960/5496 [08:50<15:51,  3.71it/s]",
         "[p2_ud_ptloss_s42] ep 4/12:  37%|███▋      | 2016/5496 [09:05<15:36,  3.72it/s]",
         "[p2_ud_ptloss_s42] ep 4/12:  37%|███▋      | 2016/5496 [09:18<15:36,  3.72it/s]",
@@ -244,7 +243,8 @@
         "[p2_ud_ptloss_s42] ep 4/12:  46%|████▌     | 2519/5496 [11:21<13:28,  3.68it/s]",
         "[p2_ud_ptloss_s42] ep 4/12:  47%|████▋     | 2575/5496 [11:36<13:12,  3.68it/s]",
         "[p2_ud_ptloss_s42] ep 4/12:  47%|████▋     | 2575/5496 [11:48<13:12,  3.68it/s]",
-        "[p2_ud_ptloss_s42] ep 4/12:  48%|████▊     | 2631/5496 [11:51<12:56,  3.69it/s]"
+        "[p2_ud_ptloss_s42] ep 4/12:  48%|████▊     | 2631/5496 [11:51<12:56,  3.69it/s]",
+        "[p2_ud_ptloss_s42] ep 4/12:  49%|████▉     | 2687/5496 [12:06<12:40,  3.70it/s]"
       ],
       "gpu_snapshot": {
         "available": true,
@@ -257,9 +257,9 @@
         "vram_total_gb": 80.0,
         "vram_pct": 23.9,
         "temp_c": 62,
-        "power_w": 314,
+        "power_w": 197,
         "power_limit_w": 300,
-        "power_pct": 104.5,
+        "power_pct": 65.6,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -268,8 +268,8 @@
         "job_name": "train_v8.py",
         "job_status": "RUNNING",
         "job_pct": 33.33,
-        "job_eta_str": "2시간 53분",
-        "job_eta_at": "12/19 01:36"
+        "job_eta_str": "2시간 54분",
+        "job_eta_at": "12/19 01:37"
       }
     },
     {
@@ -288,12 +288,12 @@
       "step": 4265,
       "total_steps": 16488,
       "progress_pct": 25.87,
-      "elapsed_sec": 4600.0,
+      "elapsed_sec": 4619.0,
       "elapsed_str": "1시간 16분",
       "eta_remaining_sec": 12903.8,
       "eta_remaining_str": "3시간 35분",
       "eta_at": "12/19 02:17",
-      "started_at": "2026-12-18 21:25:32",
+      "started_at": "2026-12-18 21:25:33",
       "metrics": {
         "loss": 2.2352,
         "sec/step": 1.06
@@ -302,8 +302,6 @@
       "loss_history": [],
       "val_history": [],
       "recent_logs": [
-        "[p2_ud_ptloss_s43] ep 3/12: 100%|██████████| 5496/5496 [24:18<00:00,  3.77it/s]",
-        "[p2_ud_ptloss_s43] ep 4/12:   0%|          | 0/5496 [00:00<?, ?it/s]",
         "[p2_ud_ptloss_s43] ep 4/12:   1%|          | 57/5496 [00:15<24:08,  3.75it/s]",
         "[p2_ud_ptloss_s43] ep 4/12:   2%|▏         | 114/5496 [00:30<23:53,  3.75it/s]",
         "[p2_ud_ptloss_s43] ep 4/12:   2%|▏         | 114/5496 [00:42<23:53,  3.75it/s]",
@@ -321,22 +319,24 @@
         "[p2_ud_ptloss_s43] ep 4/12:  10%|█         | 570/5496 [02:42<21:39,  3.79it/s]",
         "[p2_ud_ptloss_s43] ep 4/12:  11%|█▏        | 627/5496 [02:45<21:25,  3.79it/s]",
         "[p2_ud_ptloss_s43] ep 4/12:  12%|█▏        | 684/5496 [03:00<21:10,  3.79it/s]",
-        "[p2_ud_ptloss_s43] ep 4/12:  12%|█▏        | 684/5496 [03:12<21:10,  3.79it/s]"
+        "[p2_ud_ptloss_s43] ep 4/12:  12%|█▏        | 684/5496 [03:12<21:10,  3.79it/s]",
+        "[p2_ud_ptloss_s43] ep 4/12:  13%|█▎        | 741/5496 [03:15<20:53,  3.79it/s]",
+        "[p2_ud_ptloss_s43] ep 4/12:  15%|█▍        | 798/5496 [03:30<20:40,  3.79it/s]"
       ],
       "gpu_snapshot": {
         "available": true,
         "index": 3,
         "name": "A100 80GB PCIe",
-        "util_pct": 91.0,
+        "util_pct": 89.0,
         "vram_used_mib": 19578,
         "vram_total_mib": 81920,
         "vram_used_gb": 19.12,
         "vram_total_gb": 80.0,
         "vram_pct": 23.9,
         "temp_c": 62,
-        "power_w": 295,
+        "power_w": 169,
         "power_limit_w": 300,
-        "power_pct": 98.4,
+        "power_pct": 56.4,
         "fan_pct": null,
         "is_target_gpu": true,
         "busy": true,
@@ -346,7 +346,7 @@
         "job_status": "RUNNING",
         "job_pct": 33.33,
         "job_eta_str": "2시간 33분",
-        "job_eta_at": "12/19 01:15"
+        "job_eta_at": "12/19 01:16"
       }
     }
   ],
@@ -354,7 +354,6 @@
   "loss_history": [],
   "val_history": [],
   "recent_logs": [
-    "[p2_ud_egssi_s43] ep 7/12:  30%|███       | 1653/5496 [06:48<15:47,  4.05it/s]",
     "[p2_ud_egssi_s43] ep 7/12:  30%|███       | 1653/5496 [07:01<15:47,  4.05it/s]",
     "[p2_ud_egssi_s43] ep 7/12:  31%|███       | 1714/5496 [07:03<15:32,  4.05it/s]",
     "[p2_ud_egssi_s43] ep 7/12:  32%|███▏      | 1776/5496 [07:18<15:16,  4.06it/s]",
@@ -383,21 +382,22 @@
     "[p2_ud_egssi_s43] ep 7/12:  49%|████▉     | 2695/5496 [11:05<11:29,  4.06it/s]",
     "[p2_ud_egssi_s43] ep 7/12:  50%|█████     | 2757/5496 [11:20<11:13,  4.07it/s]",
     "[p2_ud_egssi_s43] ep 7/12:  50%|█████     | 2757/5496 [11:31<11:13,  4.07it/s]",
-    "[p2_ud_egssi_s43] ep 7/12:  51%|█████▏    | 2818/5496 [11:35<11:00,  4.06it/s]"
+    "[p2_ud_egssi_s43] ep 7/12:  51%|█████▏    | 2818/5496 [11:35<11:00,  4.06it/s]",
+    "[p2_ud_egssi_s43] ep 7/12:  52%|█████▏    | 2879/5496 [11:50<10:44,  4.06it/s]"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "index": 0,
     "name": "A100 80GB (4/4개 가동 중)",
-    "util_pct": 92.0,
+    "util_pct": 91.0,
     "vram_used_gb": 76.49,
     "vram_total_gb": 320.0,
     "vram_pct": 23.9,
     "temp_c": 65,
-    "power_w": 989,
+    "power_w": 1039,
     "power_limit_w": 1200,
-    "power_pct": 82.4,
+    "power_pct": 86.6,
     "fan_pct": null
   },
   "gpus_all": [
@@ -405,16 +405,16 @@
       "available": true,
       "index": 0,
       "name": "A100 80GB PCIe",
-      "util_pct": 98.0,
+      "util_pct": 92.0,
       "vram_used_mib": 19614,
       "vram_total_mib": 81920,
       "vram_used_gb": 19.15,
       "vram_total_gb": 80.0,
       "vram_pct": 23.9,
       "temp_c": 65,
-      "power_w": 270,
+      "power_w": 334,
       "power_limit_w": 300,
-      "power_pct": 90.1,
+      "power_pct": 111.3,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -424,22 +424,22 @@
       "job_status": "RUNNING",
       "job_pct": 58.33,
       "job_eta_str": "1시간 46분",
-      "job_eta_at": "12/19 00:28"
+      "job_eta_at": "12/19 00:29"
     },
     {
       "available": true,
       "index": 1,
       "name": "A100 80GB PCIe",
-      "util_pct": 90.0,
+      "util_pct": 94.0,
       "vram_used_mib": 19554,
       "vram_total_mib": 81920,
       "vram_used_gb": 19.1,
       "vram_total_gb": 80.0,
       "vram_pct": 23.9,
       "temp_c": 62,
-      "power_w": 110,
+      "power_w": 339,
       "power_limit_w": 300,
-      "power_pct": 36.8,
+      "power_pct": 113.0,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -448,8 +448,8 @@
       "job_name": "train_v8.py",
       "job_status": "RUNNING",
       "job_pct": 33.33,
-      "job_eta_str": "2시간 55분",
-      "job_eta_at": "12/19 01:38"
+      "job_eta_str": "2시간 56분",
+      "job_eta_at": "12/19 01:39"
     },
     {
       "available": true,
@@ -462,9 +462,9 @@
       "vram_total_gb": 80.0,
       "vram_pct": 23.9,
       "temp_c": 62,
-      "power_w": 314,
+      "power_w": 197,
       "power_limit_w": 300,
-      "power_pct": 104.5,
+      "power_pct": 65.6,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -473,23 +473,23 @@
       "job_name": "train_v8.py",
       "job_status": "RUNNING",
       "job_pct": 33.33,
-      "job_eta_str": "2시간 53분",
-      "job_eta_at": "12/19 01:36"
+      "job_eta_str": "2시간 54분",
+      "job_eta_at": "12/19 01:37"
     },
     {
       "available": true,
       "index": 3,
       "name": "A100 80GB PCIe",
-      "util_pct": 91.0,
+      "util_pct": 89.0,
       "vram_used_mib": 19578,
       "vram_total_mib": 81920,
       "vram_used_gb": 19.12,
       "vram_total_gb": 80.0,
       "vram_pct": 23.9,
       "temp_c": 62,
-      "power_w": 295,
+      "power_w": 169,
       "power_limit_w": 300,
-      "power_pct": 98.4,
+      "power_pct": 56.4,
       "fan_pct": null,
       "is_target_gpu": true,
       "busy": true,
@@ -499,7 +499,7 @@
       "job_status": "RUNNING",
       "job_pct": 33.33,
       "job_eta_str": "2시간 33분",
-      "job_eta_at": "12/19 01:15"
+      "job_eta_at": "12/19 01:16"
     }
   ],
   "activity": {
