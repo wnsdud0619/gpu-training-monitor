@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797586688.85,
-  "heartbeat_iso": "2026-12-18T18:38:08+09:00",
-  "heartbeat_display": "12/18 18:38:08",
+  "heartbeat_ts": 1797586708.83,
+  "heartbeat_iso": "2026-12-18T18:38:28+09:00",
+  "heartbeat_display": "12/18 18:38:28",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Eval 21/51] p4_abl_no_rabins_s44: float32 NYU + iBims-1 + DIODE + SUN RGB-D · A100 협업 반영 (Stage3 0/13, 4GPU)",
+  "stage": "[Completed 21/51] p4_abl_no_rabins_s44 -> NYU Dc=12.72, BF1=0.5614 · A100 협업 반영 (Stage3 0/13, 4GPU)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -15,25 +15,25 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-18 18:38:07",
+  "updated_at": "2026-12-18 18:38:23",
   "epoch": 21,
   "total_epochs": 38,
-  "step": 209484,
+  "step": 210600,
   "total_steps": 532400,
-  "progress_pct": 39.35,
-  "elapsed_sec": 207607.2,
+  "progress_pct": 39.56,
+  "elapsed_sec": 207623.0,
   "elapsed_str": "57h 40m",
-  "eta_remaining_sec": 320100.5,
-  "eta_remaining_str": "88h 55m",
-  "eta_at": "12/22 11:33",
-  "eta_full": "2026-12-22 11:33:09",
+  "eta_remaining_sec": 317333.9,
+  "eta_remaining_str": "88h 08m",
+  "eta_at": "12/22 10:47",
+  "eta_full": "2026-12-22 10:47:22",
   "pipeline": {
     "enabled": true,
     "name": "Tier B 전체 합산 (4090 38개 + A100 Stage3 13개)",
     "done_stages": 20,
     "total_stages": 51,
-    "overall_pct": 32.65,
-    "overall_eta_at": "12/22 11:33",
+    "overall_pct": 32.83,
+    "overall_eta_at": "12/22 10:47",
     "completed_phases": [
       "Stage 1 경쟁 손실 튜닝+3-seed 완료 (18/18)",
       "A100 Stage 3 협업 오프로드 (0/13 완료 · 4×A100 가동 · 4090 약 67.1h 단축)"
@@ -44,12 +44,12 @@
     "run_idx": 21.0,
     "sub_step": 16476.0,
     "sec_per_step": 1.128,
-    "val_error": 12.715903,
+    "val_error": 12.723673,
     "val_bf1_2px": 0.5718,
     "val_dbe_comp": 14.92,
-    "nyu_bf1_2px": 0.5594,
+    "nyu_bf1_2px": 0.5614,
     "nyu_dbe_comp": 12.72,
-    "ibims_pe_plan": 1.477
+    "ibims_pe_plan": 1.49
   },
   "loss_history": [
     {
@@ -1344,10 +1344,20 @@
         "ibims_pe_plan": 1.477
       },
       "ts": 1797567089.12
+    },
+    {
+      "epoch": 21,
+      "step": 210600,
+      "val_error": 12.723673,
+      "metrics": {
+        "nyu_bf1_2px": 0.5614,
+        "nyu_dbe_comp": 12.72,
+        "ibims_pe_plan": 1.49
+      },
+      "ts": 1797586703.35
     }
   ],
   "recent_logs": [
-    "==> [TRAIN 7/51] p32_val_egssi_w050_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w050_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
     "==> [VAL DONE 7/51] p32_val_egssi_w050_s42 (w=0.50): Val(TTA) d1=0.9845 Dc=16.24 BF1=0.5720 Fo=29.38% TNorm=11.26",
     "==> [TRAIN 8/51] p32_val_egssi_w100_s42: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p32_val_egssi_w100_s42 --out_root ~/Documents/AdaBins/novelty_v2/run",
     "==> [VAL DONE 8/51] p32_val_egssi_w100_s42 (w=1.00): Val(TTA) d1=0.9849 Dc=16.44 BF1=0.5700 Fo=29.32% TNorm=11.13",
@@ -1376,27 +1386,28 @@
     "==> [FULL DONE 19/51] p4_abl_no_rabins_s42: NYU(TTA) d1=0.9837 Dc=12.51 BF1=0.5604 N=33.70 Fo=25.48% | iBims d1=0.9055 Da=2.162 Dc=8.86 PE=1.516 N=20.99",
     "==> [TRAIN 20/51] p4_abl_no_rabins_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_no_rabins_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_t",
     "==> [FULL DONE 20/51] p4_abl_no_rabins_s43: NYU(TTA) d1=0.9844 Dc=12.72 BF1=0.5594 N=33.68 Fo=25.84% | iBims d1=0.9013 Da=2.192 Dc=8.66 PE=1.477 N=21.21",
-    "==> [TRAIN 21/51] p4_abl_no_rabins_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_no_rabins_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_t"
+    "==> [TRAIN 21/51] p4_abl_no_rabins_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_no_rabins_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_t",
+    "==> [FULL DONE 21/51] p4_abl_no_rabins_s44: NYU(TTA) d1=0.9837 Dc=12.72 BF1=0.5614 N=33.68 Fo=25.45% | iBims d1=0.8978 Da=2.147 Dc=8.45 PE=1.490 N=21.15"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 3138,
+    "util_pct": 0.0,
+    "vram_used_mib": 3701,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.06,
+    "vram_used_gb": 3.61,
     "vram_total_gb": 24.0,
-    "vram_pct": 12.8,
+    "vram_pct": 15.1,
     "temp_c": 36,
-    "power_w": 25,
+    "power_w": 69,
     "power_limit_w": 380,
-    "power_pct": 6.5,
+    "power_pct": 18.2,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
