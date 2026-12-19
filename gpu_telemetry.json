@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797709932.46,
-  "heartbeat_iso": "2026-12-20T04:52:12+09:00",
-  "heartbeat_display": "12/20 04:52:12",
+  "heartbeat_ts": 1797709952.46,
+  "heartbeat_iso": "2026-12-20T04:52:32+09:00",
+  "heartbeat_display": "12/20 04:52:32",
   "experiment_name": "TierB_Canonical_C7_TunedLosses_Ablations_UniDepthV2",
-  "stage": "[Run 28/38] p4_abl_no_pmask_s42 (ep 6/12, step 7690/16488) · A100 협업 반영 (Stage3 13/13, 4GPU)",
+  "stage": "[Run 28/38] p4_abl_no_pmask_s42 (ep 6/12, step 7705/16488) · A100 협업 반영 (Stage3 13/13, 4GPU)",
   "config": {
     "git_commit": "4c82b54a7d",
     "canonical_config": "C7_alls12_ls070_k3",
@@ -15,24 +15,24 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-16 08:58:00",
-  "updated_at": "2026-12-20 04:52:09",
+  "updated_at": "2026-12-20 04:52:24",
   "epoch": 28,
   "total_epochs": 38,
-  "step": 332608,
+  "step": 332626,
   "total_steps": 532400,
-  "progress_pct": 62.47,
-  "elapsed_sec": 330848.9,
+  "progress_pct": 62.48,
+  "elapsed_sec": 330864.4,
   "elapsed_str": "91h 54m",
-  "eta_remaining_sec": 198735.3,
-  "eta_remaining_str": "55h 12m",
+  "eta_remaining_sec": 198716.0,
+  "eta_remaining_str": "55h 11m",
   "eta_at": "12/22 12:04",
-  "eta_full": "2026-12-22 12:04:27",
+  "eta_full": "2026-12-22 12:04:28",
   "pipeline": {
     "enabled": true,
     "name": "Tier B 전체 합산 (4090 38개 + A100 Stage3 13개)",
     "done_stages": 40,
     "total_stages": 51,
-    "overall_pct": 74.18,
+    "overall_pct": 74.19,
     "overall_eta_at": "12/22 12:04",
     "completed_phases": [
       "Stage 1 경쟁 손실 튜닝+3-seed 완료 (18/18)",
@@ -40,9 +40,9 @@
     ]
   },
   "latest_metrics": {
-    "train_loss": 2.8555,
+    "train_loss": 1.8917,
     "run_idx": 28.0,
-    "sub_step": 7690.0,
+    "sub_step": 7705.0,
     "sec_per_step": 1.143,
     "val_error": 12.668987,
     "val_bf1_2px": 0.5718,
@@ -1013,18 +1013,6 @@
       "ts": 1797380902.23
     },
     {
-      "step": 332417,
-      "epoch": 28,
-      "loss": 2.4086,
-      "ts": 1797709734.58
-    },
-    {
-      "step": 332423,
-      "epoch": 28,
-      "loss": 1.8373,
-      "ts": 1797709744.59
-    },
-    {
       "step": 332434,
       "epoch": 28,
       "loss": 2.4522,
@@ -1131,6 +1119,18 @@
       "epoch": 28,
       "loss": 2.8555,
       "ts": 1797709924.72
+    },
+    {
+      "step": 332620,
+      "epoch": 28,
+      "loss": 1.9499,
+      "ts": 1797709934.72
+    },
+    {
+      "step": 332626,
+      "epoch": 28,
+      "loss": 1.8917,
+      "ts": 1797709944.73
     }
   ],
   "val_history": [
@@ -1465,10 +1465,10 @@
     "vram_used_gb": 18.46,
     "vram_total_gb": 24.0,
     "vram_pct": 76.9,
-    "temp_c": 62,
-    "power_w": 352,
+    "temp_c": 60,
+    "power_w": 347,
     "power_limit_w": 380,
-    "power_pct": 92.5,
+    "power_pct": 91.4,
     "fan_pct": 71
   },
   "activity": {
