@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797947479.45,
-  "heartbeat_iso": "2026-12-22T22:51:19+09:00",
-  "heartbeat_display": "12/22 22:51:19",
+  "heartbeat_ts": 1797947499.44,
+  "heartbeat_iso": "2026-12-22T22:51:39+09:00",
+  "heartbeat_display": "12/22 22:51:39",
   "experiment_name": "PAR-Depth Phase 2 (4090: PA-DySPN+RGB 3s + T=2/NoQTail 4s)",
-  "stage": "[Done 1/7] p31_da2_padyspn_rgb_s42",
+  "stage": "[Run 2/7] p31_da2_padyspn_rgb_s43 (ep 1/12, step 5/16488)",
   "config": {
     "n_runs": 7,
     "git_commit": "7b8536a44da5e8305433f683904813532f313022",
@@ -12,26 +12,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-22 17:20:58",
-  "updated_at": "2026-12-22 22:51:19",
-  "epoch": 1,
+  "updated_at": "2026-12-22 22:51:39",
+  "epoch": 2,
   "total_epochs": 7,
-  "step": 18900,
+  "step": 18906,
   "total_steps": 129700,
-  "progress_pct": 14.57,
-  "elapsed_sec": 19820.5,
+  "progress_pct": 14.58,
+  "elapsed_sec": 19840.5,
   "elapsed_str": "5h 30m",
-  "eta_remaining_sec": 539263.0,
-  "eta_remaining_str": "149h 47m",
-  "eta_at": "12/29 04:39",
-  "eta_full": "2026-12-29 04:39:02",
+  "eta_remaining_sec": 539544.1,
+  "eta_remaining_str": "149h 52m",
+  "eta_at": "12/29 04:44",
+  "eta_full": "2026-12-29 04:44:03",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.5263,
-    "run_idx": 1.0,
-    "sub_step": 16475.0,
-    "sec_per_step": 1.14,
+    "train_loss": 5.5369,
+    "run_idx": 2.0,
+    "sub_step": 5.0,
+    "sec_per_step": 3.329,
     "val_error": 12.272986,
     "nyu_dbe_comp": 12.272986,
     "nyu_bf1": 0.559533,
@@ -1002,18 +1002,6 @@
     {
       "step": 18333,
       "epoch": 1,
-      "loss": 1.8229,
-      "ts": 1797946337.54
-    },
-    {
-      "step": 18333,
-      "epoch": 1,
-      "loss": 1.4786,
-      "ts": 1797946347.55
-    },
-    {
-      "step": 18333,
-      "epoch": 1,
       "loss": 1.5342,
       "ts": 1797946357.56
     },
@@ -1118,6 +1106,18 @@
       "epoch": 1,
       "loss": 1.5263,
       "ts": 1797946527.7
+    },
+    {
+      "step": 18900,
+      "epoch": 2,
+      "loss": 4.9728,
+      "ts": 1797947489.15
+    },
+    {
+      "step": 18906,
+      "epoch": 2,
+      "loss": 5.5369,
+      "ts": 1797947499.16
     }
   ],
   "val_history": [
@@ -1141,27 +1141,30 @@
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
     "  ck = torch.load(ckpt_path, map_location='cpu')",
     "~/Documents/AdaBins/novelty_v2/zeroshot/eval_zeroshot.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to cons",
-    "  ck = torch.load(ckpt_path, map_location='cpu')"
+    "  ck = torch.load(ckpt_path, map_location='cpu')",
+    "==> [DONE 1/7] p31_da2_padyspn_rgb_s42 | NYU Dc=12.27 BF1=0.5595 N=33.67 Fo=25.33% PanN=4.05deg | iBims Dc=9.04 N=20.83 PE=1.495",
+    "==> [START 2/7] p31_da2_padyspn_rgb_s43 (PA-DySPN (d=6,3,1,1) + raw-RGB (1-factor RGB control))",
+    "==> [TRAIN 2/7] p31_da2_padyspn_rgb_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p31_da2_padyspn_rgb_s43 --out_root ~/Documents/AdaBins/novelty_v2/ru"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 3.0,
-    "vram_used_mib": 740,
+    "util_pct": 92.0,
+    "vram_used_mib": 18841,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.72,
+    "vram_used_gb": 18.4,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.0,
-    "temp_c": 33,
-    "power_w": 24,
+    "vram_pct": 76.7,
+    "temp_c": 52,
+    "power_w": 349,
     "power_limit_w": 380,
-    "power_pct": 6.4,
+    "power_pct": 91.8,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
