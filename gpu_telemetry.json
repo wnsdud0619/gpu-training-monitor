@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1797987180.56,
-  "heartbeat_iso": "2026-12-23T09:53:00+09:00",
-  "heartbeat_display": "12/23 09:53:00",
+  "heartbeat_ts": 1797987200.55,
+  "heartbeat_iso": "2026-12-23T09:53:20+09:00",
+  "heartbeat_display": "12/23 09:53:20",
   "experiment_name": "PAR-Depth Phase 2 (4090: PA-DySPN+RGB 3s + T=2/NoQTail 4s)",
-  "stage": "[Eval 3/7] p31_da2_padyspn_rgb_s44: float32 NYU + iBims-1 + DIODE + SUN RGB-D",
+  "stage": "[Done 3/7] p31_da2_padyspn_rgb_s44",
   "config": {
     "n_runs": 7,
     "git_commit": "7b8536a44da5e8305433f683904813532f313022",
@@ -12,18 +12,18 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-22 17:20:58",
-  "updated_at": "2026-12-23 09:52:59",
+  "updated_at": "2026-12-23 09:53:14",
   "epoch": 3,
   "total_epochs": 7,
-  "step": 55566,
+  "step": 56700,
   "total_steps": 129700,
-  "progress_pct": 42.84,
-  "elapsed_sec": 59520.8,
+  "progress_pct": 43.72,
+  "elapsed_sec": 59535.8,
   "elapsed_str": "16h 32m",
-  "eta_remaining_sec": 79416.6,
-  "eta_remaining_str": "22h 03m",
-  "eta_at": "12/24 07:56",
-  "eta_full": "2026-12-24 07:56:36",
+  "eta_remaining_sec": 108681.9,
+  "eta_remaining_str": "30h 11m",
+  "eta_at": "12/24 16:04",
+  "eta_full": "2026-12-24 16:04:36",
   "pipeline": {
     "enabled": false
   },
@@ -32,11 +32,11 @@
     "run_idx": 3.0,
     "sub_step": 16476.0,
     "sec_per_step": 1.144,
-    "val_error": 12.465226,
-    "nyu_dbe_comp": 12.465226,
-    "nyu_bf1": 0.559277,
-    "pan_tnorm": 4.073822,
-    "ibims_norm": 21.018662
+    "val_error": 12.544944,
+    "nyu_dbe_comp": 12.544944,
+    "nyu_bf1": 0.558345,
+    "pan_tnorm": 4.068478,
+    "ibims_norm": 21.135413
   },
   "loss_history": [
     {
@@ -1144,6 +1144,18 @@
         "ibims_norm": 21.018662
       },
       "ts": 1797967320.88
+    },
+    {
+      "epoch": 3,
+      "step": 56700,
+      "val_error": 12.544944,
+      "metrics": {
+        "nyu_dbe_comp": 12.544944,
+        "nyu_bf1": 0.558345,
+        "pan_tnorm": 4.068478,
+        "ibims_norm": 21.135413
+      },
+      "ts": 1797987192.91
     }
   ],
   "recent_logs": [
@@ -1159,27 +1171,30 @@
     "==> [TRAIN 2/7] p31_da2_padyspn_rgb_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p31_da2_padyspn_rgb_s43 --out_root ~/Documents/AdaBins/novelty_v2/ru",
     "==> [DONE 2/7] p31_da2_padyspn_rgb_s43 | NYU Dc=12.47 BF1=0.5593 N=33.69 Fo=25.37% PanN=4.07deg | iBims Dc=9.30 N=21.02 PE=1.503",
     "==> [START 3/7] p31_da2_padyspn_rgb_s44 (PA-DySPN (d=6,3,1,1) + raw-RGB (1-factor RGB control))",
-    "==> [TRAIN 3/7] p31_da2_padyspn_rgb_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p31_da2_padyspn_rgb_s44 --out_root ~/Documents/AdaBins/novelty_v2/ru"
+    "==> [TRAIN 3/7] p31_da2_padyspn_rgb_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p31_da2_padyspn_rgb_s44 --out_root ~/Documents/AdaBins/novelty_v2/ru",
+    "==> [DONE 3/7] p31_da2_padyspn_rgb_s44 | NYU Dc=12.54 BF1=0.5583 N=33.69 Fo=25.58% PanN=4.07deg | iBims Dc=8.56 N=21.14 PE=1.490",
+    "==> [START 4/7] p4_abl_t2_s43 (PAR-Depth Ablation: Short Schedule T=2 (d=6,1))",
+    "==> [TRAIN 4/7] p4_abl_t2_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_t2_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_b --ar"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 6.0,
-    "vram_used_mib": 3140,
+    "util_pct": 1.0,
+    "vram_used_mib": 8915,
     "vram_total_mib": 24564,
-    "vram_used_gb": 3.07,
+    "vram_used_gb": 8.71,
     "vram_total_gb": 24.0,
-    "vram_pct": 12.8,
-    "temp_c": 33,
-    "power_w": 24,
+    "vram_pct": 36.3,
+    "temp_c": 34,
+    "power_w": 69,
     "power_limit_w": 380,
-    "power_pct": 6.3,
+    "power_pct": 18.2,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
