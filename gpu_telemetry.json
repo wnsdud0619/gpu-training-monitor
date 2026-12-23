@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "heartbeat_ts": 1798023541.62,
-  "heartbeat_iso": "2026-12-23T19:59:01+09:00",
-  "heartbeat_display": "12/23 19:59:01",
+  "heartbeat_ts": 1798023561.62,
+  "heartbeat_iso": "2026-12-23T19:59:21+09:00",
+  "heartbeat_display": "12/23 19:59:21",
   "experiment_name": "PAR-Depth Phase 2 (4090: PA-DySPN+RGB 3s + T=2/NoQTail 4s)",
-  "stage": "[Done 5/7] p4_abl_t2_s44",
+  "stage": "[Run 6/7] p4_abl_no_qtail_s43 (ep 1/12, step 5/16488)",
   "config": {
     "n_runs": 7,
     "git_commit": "7b8536a44da5e8305433f683904813532f313022",
@@ -12,26 +12,26 @@
   },
   "status": "RUNNING",
   "started_at": "2026-12-22 17:20:58",
-  "updated_at": "2026-12-23 19:59:00",
-  "epoch": 5,
+  "updated_at": "2026-12-23 19:59:20",
+  "epoch": 6,
   "total_epochs": 7,
-  "step": 91900,
+  "step": 91906,
   "total_steps": 129700,
   "progress_pct": 70.86,
-  "elapsed_sec": 95881.8,
+  "elapsed_sec": 95901.8,
   "elapsed_str": "26h 38m",
-  "eta_remaining_sec": 70346.1,
+  "eta_remaining_sec": 70337.4,
   "eta_remaining_str": "19h 32m",
   "eta_at": "12/24 15:31",
-  "eta_full": "2026-12-24 15:31:26",
+  "eta_full": "2026-12-24 15:31:37",
   "pipeline": {
     "enabled": false
   },
   "latest_metrics": {
-    "train_loss": 1.7016,
-    "run_idx": 5.0,
-    "sub_step": 16475.0,
-    "sec_per_step": 1.041,
+    "train_loss": 5.1061,
+    "run_idx": 6.0,
+    "sub_step": 5.0,
+    "sec_per_step": 3.13,
     "val_error": 12.345887,
     "nyu_dbe_comp": 12.345887,
     "nyu_bf1": 0.562311,
@@ -1002,18 +1002,6 @@
     {
       "step": 91372,
       "epoch": 5,
-      "loss": 1.5961,
-      "ts": 1798022404.37
-    },
-    {
-      "step": 91372,
-      "epoch": 5,
-      "loss": 1.663,
-      "ts": 1798022414.38
-    },
-    {
-      "step": 91372,
-      "epoch": 5,
       "loss": 1.5779,
       "ts": 1798022424.38
     },
@@ -1118,6 +1106,18 @@
       "epoch": 5,
       "loss": 1.7016,
       "ts": 1798022594.51
+    },
+    {
+      "step": 91900,
+      "epoch": 6,
+      "loss": 4.7038,
+      "ts": 1798023550.47
+    },
+    {
+      "step": 91906,
+      "epoch": 6,
+      "loss": 5.1061,
+      "ts": 1798023560.48
     }
   ],
   "val_history": [
@@ -1201,27 +1201,30 @@
     "==> [TRAIN 4/7] p4_abl_t2_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_t2_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_b --ar",
     "==> [DONE 4/7] p4_abl_t2_s43 | NYU Dc=12.52 BF1=0.5594 N=33.73 Fo=25.42% PanN=4.39deg | iBims Dc=8.51 N=21.33 PE=1.544",
     "==> [START 5/7] p4_abl_t2_s44 (PAR-Depth Ablation: Short Schedule T=2 (d=6,1))",
-    "==> [TRAIN 5/7] p4_abl_t2_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_t2_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_b --ar"
+    "==> [TRAIN 5/7] p4_abl_t2_s44: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_t2_s44 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt/tier_b --ar",
+    "==> [DONE 5/7] p4_abl_t2_s44 | NYU Dc=12.35 BF1=0.5623 N=33.72 Fo=25.63% PanN=4.42deg | iBims Dc=8.99 N=21.12 PE=1.537",
+    "==> [START 6/7] p4_abl_no_qtail_s43 (PAR-Depth Ablation: w/o Quantile & Tail (w_q=w_tail=0))",
+    "==> [TRAIN 6/7] p4_abl_no_qtail_s43: ~/miniconda3/envs/unidepth/bin/python ~/Documents/AdaBins/novelty_v2/train_v8.py --preset nyu --name p4_abl_no_qtail_s43 --out_root ~/Documents/AdaBins/novelty_v2/runs_tcsvt"
   ],
   "error_traceback": null,
   "gpu": {
     "available": true,
     "name": "RTX 4090",
-    "util_pct": 4.0,
-    "vram_used_mib": 740,
+    "util_pct": 100.0,
+    "vram_used_mib": 18823,
     "vram_total_mib": 24564,
-    "vram_used_gb": 0.72,
+    "vram_used_gb": 18.38,
     "vram_total_gb": 24.0,
-    "vram_pct": 3.0,
-    "temp_c": 36,
-    "power_w": 25,
+    "vram_pct": 76.6,
+    "temp_c": 52,
+    "power_w": 352,
     "power_limit_w": 380,
-    "power_pct": 6.5,
+    "power_pct": 92.6,
     "fan_pct": 0
   },
   "activity": {
     "independent_gpu_jobs": 1,
-    "compute_procs": 1,
+    "compute_procs": 2,
     "anydesk_active": true,
     "remote_ssh_sessions": 0,
     "gpu_conflict": false,
